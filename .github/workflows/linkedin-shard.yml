@@ -37,6 +37,8 @@ jobs:
           SHARD: shard-${{ inputs.slice }}.json
           LINKEDIN_PRIOR_GUARD: ${{ inputs.prior_guard != '{}' && inputs.prior_guard || '' }}
           LINKEDIN_MINUTES: ${{ github.event_name == 'workflow_dispatch' && '120' || '40' }}
+          LI_MIN_GAP: "2.2"
+          LI_MAX_GAP: "4.2"
         run: |
           read -r e0 e1 s0 s1 <<< "$BOUNDS"
           python -m scanner.pipeline --employer-start "$e0" --employer-end "$e1" --skill-start "$s0" --skill-end "$s1" --linkedin-shard-out "$SHARD"

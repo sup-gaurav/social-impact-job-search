@@ -56,6 +56,8 @@ class Scan:
         self.windows = self.scoring["windows"]
         self.li_http = Http(min_gap=float(os.environ.get("LI_MIN_GAP", 1.6)), max_gap=float(os.environ.get("LI_MAX_GAP", 3.2)))
         self.guard = linkedin.ThrottleGuard()
+        self.shard_throttle_events = 0
+        self.shard_aborted = False
         self.secondary_used = False
         self.details = {"read": 0, "failed": 0, "unread": 0}
         self.touched = set()
@@ -100,7 +102,7 @@ class Scan:
         # pages that share an employer's name but are not the employer (stadiums, fan pages, foreign branches)
         reject = re.compile(self.search["linkedin"].get("company_name_reject") or r"(?!)", re.I)
         for q in queries:
-            if budget.spent or self.guard.events or self.guard.aborted or stats["attempted"] >= 5:
+            if budget.spent or self.guard.aborted or stats["attempted"] >= 15:
                 break
             emp = employers[q["employer_id"]]
             entry = self.archive["learned"].setdefault(emp["id"], {})
@@ -190,12 +192,73 @@ class Scan:
             count += bool(probe["score"] and not probe["excluded"])
         return count
 
+    def warm_company_ids(self):
+        """Resolve LinkedIn f_C company IDs for employers missing a fresh cache entry."""
+        http = Http(min_gap=1.0, max_gap=1.8, timeout=20)
+        stale = self.started - timedelta(days=30)
+        reject = re.compile(self.search["linkedin"].get("company_name_reject") or r"(?!)", re.I)
+        resolved = empty = skipped = 0
+        stopped = None
+        for emp in self.employers["employers"]:
+            if emp.get("same_as"):
+                continue
+            entry = self.archive["learned"].setdefault(emp["id"], {})
+            checked = parse_iso(entry.get("ids_at")) if entry.get("ids_rule") == IDS_RULE else None
+            if checked and checked >= stale and entry.get("linkedin_ids"):
+                skipped += 1
+                continue
+            names = list(dict.fromkeys([emp["query"], emp["name"]]))
+            accept = lambda label, emp=emp: (not reject.search(label or "")  # noqa: E731
+                                             and (self.scorer.match_employer(label) or {}).get("id") == emp["id"])
+            try:
+                hits = linkedin.resolve_company_ids(http, names, accept)
+            except linkedin.Throttled as exc:
+                stopped = f"throttled: {exc}"
+                break
+            except ConnectionError as exc:
+                stopped = f"error: {str(exc)[:120]}"
+                break
+            entry["linkedin_ids"], entry["ids_at"], entry["ids_rule"] = hits, iso(self.started), IDS_RULE
+            if hits:
+                resolved += 1
+                print(f"   OK   {emp['name'][:36]:36} -> {[(h['id'], h['name']) for h in hits[:2]]}", flush=True)
+            else:
+                empty += 1
+                print(f"   MISS {emp['name'][:36]:36}", flush=True)
+        save_json(ARCHIVE, self.archive)
+        print(f"\nWarm summary: resolved={resolved} empty={empty} skipped_cached={skipped} requests={http.requests}" + (f" stopped={stopped}" if stopped else ""), flush=True)
+        return {"resolved": resolved, "empty": empty, "skipped": skipped, "stopped": stopped}
+
     # ------------------------------------------------------------ ATS
     def run_ats(self, budget):
         targets = [e for e in self.employers["employers"] if e.get("ats") and not e.get("same_as")]
         if self.args.max_queries:
             targets = targets[: self.args.max_queries]
         settings, terms = self.search["ats"], self.search["ats"]["search_terms"]
+        wd_targets = [e for e in targets if (e.get("ats") or {}).get("type") == "workday"]
+        other_targets = [e for e in targets if (e.get("ats") or {}).get("type") != "workday"]
+
+        def record(emp, rows, status, seen_at, requests_made):
+            status.update(name=emp["name"], type=emp["ats"]["type"], requests=requests_made,
+                          previously_verified=bool(emp["ats"].get("verified")))
+            self.ats_status[emp["id"]] = status
+            key = "ats:" + emp["id"]
+            src = self.archive["sources"].setdefault(key, {})
+            if status["state"] == "ok":
+                src.setdefault("first_ok", iso(seen_at))
+                src["last_ok"] = iso(seen_at)
+            for row in rows:
+                self.observe(row, seen_at, ats.posted_from_row(row, seen_at), key, assume_india=True)
+            print(f"   {emp['name'][:30]:30} {emp['ats']['type']:15} {status['state']} {status.get('returned', '')} {status.get('error', '')}", flush=True)
+
+        # Serialize Workday tenants with polite pacing to avoid WAF HTTP 429 bursts.
+        if wd_targets:
+            wd_http = Http(min_gap=1.5, max_gap=2.5, timeout=20)
+            for emp in wd_targets:
+                before = wd_http.requests
+                seen_at = now_utc()
+                rows, status = ats.scan_employer(wd_http, emp, terms, settings, budget)
+                record(emp, rows, status, seen_at, wd_http.requests - before)
 
         def work(emp):
             http = Http(min_gap=0.5, max_gap=1.1, timeout=20)
@@ -203,19 +266,10 @@ class Scan:
             rows, status = ats.scan_employer(http, emp, terms, settings, budget)
             return emp, rows, status, seen_at, http.requests
 
-        with ThreadPoolExecutor(max_workers=10) as pool:
-            for emp, rows, status, seen_at, requests_made in pool.map(work, targets):
-                status.update(name=emp["name"], type=emp["ats"]["type"], requests=requests_made,
-                              previously_verified=bool(emp["ats"].get("verified")))
-                self.ats_status[emp["id"]] = status
-                key = "ats:" + emp["id"]
-                src = self.archive["sources"].setdefault(key, {})
-                if status["state"] == "ok":
-                    src.setdefault("first_ok", iso(seen_at))
-                    src["last_ok"] = iso(seen_at)
-                for row in rows:
-                    self.observe(row, seen_at, ats.posted_from_row(row, seen_at), key, assume_india=True)
-                print(f"   {emp['name'][:30]:30} {emp['ats']['type']:15} {status['state']} {status.get('returned', '')} {status.get('error', '')}", flush=True)
+        if other_targets:
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                for emp, rows, status, seen_at, requests_made in pool.map(work, other_targets):
+                    record(emp, rows, status, seen_at, requests_made)
 
     # ------------------------------------------------------------ merge
     def merge(self):
@@ -448,7 +502,9 @@ class Scan:
         if finished:  # an offline rescore must preserve the original source counters
             self.sources.setdefault("linkedin", {}).update(
                 queries=len(li_queries), ok=li_ok, capped=sum(1 for q in li_queries if q.get("capped")),
-                throttle_events=self.guard.events, aborted=self.guard.aborted, requests=self.li_http.requests,
+                throttle_events=self.shard_throttle_events + self.guard.events,
+                aborted=self.shard_aborted or self.guard.aborted,
+                requests=self.li_http.requests,
                 state="not_run" if not li_queries else "ok" if li_ok == len(li_queries) else "partial" if li_ok else "failed",
             )
         self.sources["ats"] = {"configured": len(self.ats_status), "ok": ats_ok,
@@ -514,10 +570,9 @@ class Scan:
                 continue
             self.li_http.requests += shard["requests"]
             guard = shard["guard"]
-            self.guard.aborted |= guard["aborted"]
-            self.guard.cooled |= guard["cooled"]
-            self.guard.events = max(self.guard.events, guard["events"])
-            self.guard.strikes = guard["strikes"]
+            # Record shard throttle metrics for honest coverage without poisoning the fresh aggregator VM's guard.
+            self.shard_throttle_events += int(guard.get("events", 0))
+            self.shard_aborted |= bool(guard.get("aborted"))
             outcomes.update((q["id"], q) for q in fresh)
             for row in shard["observations"]:
                 key = (row["via"], row["job_id"])
@@ -533,6 +588,9 @@ class Scan:
 
     def run(self):
         args = self.args
+        if args.warm_company_ids:
+            self.warm_company_ids()
+            return
         if args.init or args.rescore:
             self.touched = set()
             status = load_json(DATA / "status.json")
@@ -650,6 +708,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--init", action="store_true", help="write site config and an empty state without scanning")
     parser.add_argument("--rescore", action="store_true", help="re-apply scoring to the archive without any network calls")
+    parser.add_argument("--warm-company-ids", action="store_true", help="resolve LinkedIn f_C company ids into state/archive.json and exit")
     parser.add_argument("--max-queries", type=int, default=0, help="limit queries per phase (smoke test")
     parser.add_argument("--max-details", type=int, default=int(os.environ.get("MAX_DETAILS", 220)))
     parser.add_argument("--no-secondary", action="store_true")

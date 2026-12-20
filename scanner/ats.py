@@ -7,9 +7,10 @@ zero vacancies.
 from __future__ import annotations
 
 import re
+import time
 from datetime import datetime, timedelta, timezone
 
-from .common import Budget, Http, clean_text, iso, now_utc, parse_iso, relative_bounds
+from .common import Budget, Http, Throttled, clean_text, iso, now_utc, parse_iso, relative_bounds
 
 INDIA = re.compile(
     r"india|mumbai|bengaluru|bangalore|pune|gurugram|gurgaon|delhi|noida|hyderabad|chennai|kolkata|"
@@ -57,11 +58,20 @@ def workday(http: Http, emp: dict, cfg: dict, terms: list[str], settings: dict, 
             body = {"appliedFacets": {}, "limit": 20, "offset": page * 20, "searchText": term}
             if facet_ok:
                 body["appliedFacets"] = {"locationCountry": [WORKDAY_INDIA]}
-            resp = http.post(root + "/jobs", json=body, headers={"Content-Type": "application/json", "Accept": "application/json"})
+            def _post_with_retry(payload):
+                try:
+                    return http.post(root + "/jobs", json=payload, headers={"Content-Type": "application/json", "Accept": "application/json"})
+                except Throttled:
+                    if not budget.spent and budget.left > 12:
+                        time.sleep(8)
+                        return http.post(root + "/jobs", json=payload, headers={"Content-Type": "application/json", "Accept": "application/json"})
+                    raise
+
+            resp = _post_with_retry(body)
             if resp.status_code in (400, 422) and facet_ok:
                 facet_ok = False  # this tenant names its country facet differently
                 body["appliedFacets"] = {}
-                resp = http.post(root + "/jobs", json=body, headers={"Content-Type": "application/json", "Accept": "application/json"})
+                resp = _post_with_retry(body)
             if resp.status_code != 200:
                 return rows, f"http_{resp.status_code}"
             data = resp.json()

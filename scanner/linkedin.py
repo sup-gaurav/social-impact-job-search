@@ -232,7 +232,7 @@ def fetch_detail(http: Http, job_id: str) -> dict:
 class ThrottleGuard:
     """Back off when LinkedIn rate limits; stop the phase rather than hammer it."""
 
-    def __init__(self, waits=(25, 75), cooloff=150, max_strikes=3):
+    def __init__(self, waits=(20, 60), cooloff=120, max_strikes=5):
         self.waits, self.cooloff, self.max_strikes = waits, cooloff, max_strikes
         self.strikes = 0
         self.cooled = False

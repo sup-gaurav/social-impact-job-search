@@ -142,10 +142,10 @@
   "published": 15,
   "dropped_low_relevance": 83,
   "qualified_total": 14,
-  "qualified_primary": 7,
-  "qualified_secondary": 9,
+  "qualified_primary": 6,
+  "qualified_secondary": 7,
   "tier1_primary": 0,
-  "tier2_primary": 3,
+  "tier2_primary": 2,
   "tier3_primary": 4
  },
  "queries": [
@@ -3866,5 +3866,6 @@
    "ats_ok": 2,
    "observations": 608
   }
- ]
+ ],
+ "rescored_at": "2026-12-20T12:44:15Z"
 }

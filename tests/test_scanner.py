@@ -76,6 +76,10 @@ class ConfigIntegrityTests(unittest.TestCase):
         for (_, prev_end), (cur_start, _) in zip(sk_ranges, sk_ranges[1:]):
             self.assertEqual(prev_end, cur_start)
 
+    def test_scan_yml_does_not_propagate_prior_guard_between_shards(self):
+        yml = (ROOT / ".github" / "workflows" / "scan.yml").read_text(encoding="utf-8")
+        self.assertNotIn("prior_guard:", yml)
+
 
 class TimeTests(unittest.TestCase):
     def test_relative_bounds_and_window_tightening(self):
@@ -273,6 +277,34 @@ class PipelineTests(unittest.TestCase):
             pipeline.main()
         rescored_jobs = json.loads((data / "jobs.json").read_text(encoding="utf-8"))["jobs"]
         self.assertEqual({j["title"] for j in rescored_jobs}, titles)
+
+    def test_read_shards_preserves_fresh_aggregator_guard(self):
+        with tempfile.TemporaryDirectory() as td:
+            shard_path = Path(td) / "shard-1.json"
+            shard_path.write_text(
+                json.dumps({
+                    "schema": 1,
+                    "guard": {"aborted": True, "cooled": True, "strikes": 5, "events": 12},
+                    "started": "2026-12-20T10:00:00Z",
+                    "requests": 42,
+                    "queries": [{"id": "C01", "state": "ok"}],
+                    "observations": [],
+                }),
+                encoding="utf-8",
+            )
+            with patch.object(sys, "argv", ["pipeline", "--rescore"]):
+                parser_args = type("Args", (), {
+                    "init": False, "rescore": False, "warm_company_ids": False, "max_queries": 0,
+                    "max_details": 0, "no_secondary": True, "linkedin_minutes": 10, "detail_minutes": 5,
+                    "ats_minutes": 5, "employer_start": 0, "employer_end": None, "skill_start": 0,
+                    "skill_end": None, "linkedin_shard_out": None, "linkedin_shards_in": td,
+                })()
+                scan = pipeline.Scan(parser_args)
+                scan.read_shards(td)
+            self.assertFalse(scan.guard.aborted)
+            self.assertTrue(scan.shard_aborted)
+            self.assertEqual(scan.shard_throttle_events, 12)
+            self.assertEqual(scan.li_http.requests, 42)
 
 
 if __name__ == "__main__":

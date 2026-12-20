@@ -37,21 +37,18 @@ jobs:
     with:
       slice: '2'
       bounds: '30 60 5 10'
-      prior_guard: ${{ needs.shard1.outputs.guard }}
   shard3:
     needs: shard2
     uses: ./.github/workflows/linkedin-shard.yml
     with:
       slice: '3'
       bounds: '60 90 10 15'
-      prior_guard: ${{ needs.shard2.outputs.guard }}
   shard4:
     needs: shard3
     uses: ./.github/workflows/linkedin-shard.yml
     with:
       slice: '4'
       bounds: '90 120 15 20'
-      prior_guard: ${{ needs.shard3.outputs.guard }}
   scan:
     needs: [shard1, shard2, shard3, shard4]
     if: >-

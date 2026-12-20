@@ -4,16 +4,16 @@
       "PMU",
       "government advisory",
       "public sector",
-      "program manager",
+      "skilling",
       "livelihoods",
       "public health",
       "CSR",
       "social impact",
       "MEL"
     ],
-    "max_pages_company": 3,
+    "max_pages_company": 2,
     "company_name_reject": "stadium|plaza|chapter|lambda|changers|wi-?fi|bahamas|indonesia|viet ?nam|polska|italia|brasil|france|philippines|sri lanka|canada|\\busa\\b",
-    "max_pages_skill": 8,
+    "max_pages_skill": 4,
     "skill_queries": [
       {
         "id": "S01",
@@ -140,26 +140,15 @@
   "ats": {
     "search_terms": [
       "program",
-      "programme",
       "PMU",
       "government",
-      "public sector",
       "social impact",
       "livelihoods",
-      "skilling",
       "public health",
       "CSR",
-      "gender",
-      "policy",
-      "MEL",
-      "monitoring",
-      "partnerships",
-      "rural",
-      "grants",
-      "education",
-      "advisory"
+      "policy"
     ],
-    "max_pages": 2,
+    "max_pages": 1,
     "max_details_per_employer": 12
   },
   "naukri": {
