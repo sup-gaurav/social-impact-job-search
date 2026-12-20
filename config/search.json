@@ -1,0 +1,332 @@
+{
+  "linkedin": {
+    "company_terms": [
+      "PMU",
+      "government advisory",
+      "public sector",
+      "program manager",
+      "livelihoods",
+      "public health",
+      "CSR",
+      "social impact",
+      "MEL"
+    ],
+    "max_pages_company": 3,
+    "company_name_reject": "stadium|plaza|chapter|lambda|changers|wi-?fi|bahamas|indonesia|viet ?nam|polska|italia|brasil|france|philippines|sri lanka|canada|\\busa\\b",
+    "max_pages_skill": 8,
+    "skill_queries": [
+      {
+        "id": "S01",
+        "set": "Government Advisory, PMU & Public Policy",
+        "label": "PMU + Government / State / Rural Development",
+        "keywords": "\"PMU\" AND (\"government\" OR \"ministry\" OR \"state\" OR \"rural development\" OR \"scheme\")"
+      },
+      {
+        "id": "S02",
+        "set": "Government Advisory, PMU & Public Policy",
+        "label": "Government Advisory / Public Sector Consulting",
+        "keywords": "\"government advisory\" OR \"public sector consulting\" OR \"governance consulting\""
+      },
+      {
+        "id": "S03",
+        "set": "Government Advisory, PMU & Public Policy",
+        "label": "Project Management Unit + Manager / Lead",
+        "keywords": "\"project management unit\" AND (\"manager\" OR \"lead\" OR \"consultant\" OR \"senior associate\")"
+      },
+      {
+        "id": "S04",
+        "set": "Government Advisory, PMU & Public Policy",
+        "label": "State Lead / Scheme Convergence / Policy",
+        "keywords": "\"state lead\" OR \"scheme convergence\" OR \"policy implementation\" AND (\"government\" OR \"development\")"
+      },
+      {
+        "id": "S05",
+        "set": "Government Advisory, PMU & Public Policy",
+        "label": "Bid Management / RFP + Public Sector",
+        "keywords": "(\"bid management\" OR \"RFP\" OR \"proposal\") AND (\"government\" OR \"public sector\" OR \"development sector\")"
+      },
+      {
+        "id": "S06",
+        "set": "Livelihoods, Skilling, Rural Development & Gender",
+        "label": "Livelihoods + Program Manager / Lead",
+        "keywords": "\"livelihoods\" AND (\"program manager\" OR \"programme manager\" OR \"lead\" OR \"consultant\")"
+      },
+      {
+        "id": "S07",
+        "set": "Livelihoods, Skilling, Rural Development & Gender",
+        "label": "Skill Development / Skilling + Program / PMU",
+        "keywords": "(\"skill development\" OR \"skilling\") AND (\"program manager\" OR \"PMU\" OR \"NSDC\" OR \"curriculum\")"
+      },
+      {
+        "id": "S08",
+        "set": "Livelihoods, Skilling, Rural Development & Gender",
+        "label": "Women Entrepreneurship / Gender + Program",
+        "keywords": "(\"women entrepreneurship\" OR \"women empowerment\" OR \"gender\") AND (\"program\" OR \"livelihoods\" OR \"SHG\")"
+      },
+      {
+        "id": "S09",
+        "set": "Livelihoods, Skilling, Rural Development & Gender",
+        "label": "Rural Development / Market Linkage / FPO",
+        "keywords": "(\"rural development\" OR \"market linkage\" OR \"FPO\") AND (\"manager\" OR \"lead\" OR \"advisor\")"
+      },
+      {
+        "id": "S10",
+        "set": "Livelihoods, Skilling, Rural Development & Gender",
+        "label": "Micro-enterprise / Entrepreneurship + Rural",
+        "keywords": "(\"micro-enterprise\" OR \"entrepreneurship\") AND (\"rural\" OR \"livelihoods\" OR \"development\" OR \"incubation\")"
+      },
+      {
+        "id": "S11",
+        "set": "Public Health, CSR & Social Impact Programs",
+        "label": "Public Health + Program Manager / Health Systems",
+        "keywords": "\"public health\" AND (\"program manager\" OR \"project lead\" OR \"health systems\" OR \"state lead\")"
+      },
+      {
+        "id": "S12",
+        "set": "Public Health, CSR & Social Impact Programs",
+        "label": "Mobile Medical / Telemedicine / Primary Healthcare",
+        "keywords": "(\"mobile medical\" OR \"telemedicine\" OR \"primary healthcare\") AND (\"program\" OR \"manager\" OR \"lead\")"
+      },
+      {
+        "id": "S13",
+        "set": "Public Health, CSR & Social Impact Programs",
+        "label": "CSR + Program Manager / Lead / Partnerships",
+        "keywords": "\"CSR\" AND (\"program manager\" OR \"lead\" OR \"head\" OR \"partnerships\" OR \"grants\")"
+      },
+      {
+        "id": "S14",
+        "set": "Public Health, CSR & Social Impact Programs",
+        "label": "Social Impact + Manager / Consultant / Lead",
+        "keywords": "\"social impact\" AND (\"manager\" OR \"senior associate\" OR \"consultant\" OR \"lead\")"
+      },
+      {
+        "id": "S15",
+        "set": "Public Health, CSR & Social Impact Programs",
+        "label": "Education + Program Manager / State Lead",
+        "keywords": "\"education\" AND (\"program manager\" OR \"state lead\" OR \"partnerships\") AND (\"foundation\" OR \"NGO\" OR \"government\")"
+      },
+      {
+        "id": "S16",
+        "set": "MEL, MIS Dashboards, AI for Social Impact & Grants/Partnerships",
+        "label": "MEL / Monitoring & Evaluation + Manager / MIS",
+        "keywords": "(\"monitoring and evaluation\" OR \"MEL\" OR \"M&E\") AND (\"manager\" OR \"lead\" OR \"MIS\")"
+      },
+      {
+        "id": "S17",
+        "set": "MEL, MIS Dashboards, AI for Social Impact & Grants/Partnerships",
+        "label": "MIS Dashboard / Governance Framework / KPI",
+        "keywords": "(\"MIS dashboard\" OR \"governance framework\" OR \"KPI\") AND (\"government\" OR \"development\" OR \"PMU\")"
+      },
+      {
+        "id": "S18",
+        "set": "MEL, MIS Dashboards, AI for Social Impact & Grants/Partnerships",
+        "label": "AI for Social Impact / DPI / GenAI + Policy",
+        "keywords": "(\"AI for social impact\" OR \"digital public infrastructure\" OR \"GenAI\") AND (\"program\" OR \"policy\" OR \"government\" OR \"development\")"
+      },
+      {
+        "id": "S19",
+        "set": "MEL, MIS Dashboards, AI for Social Impact & Grants/Partnerships",
+        "label": "Fundraising / Grants / Donor Partnerships",
+        "keywords": "(\"fundraising\" OR \"grants\" OR \"donor\") AND (\"partnerships\" OR \"foundation\" OR \"CSR\" OR \"development\")"
+      },
+      {
+        "id": "S20",
+        "set": "MEL, MIS Dashboards, AI for Social Impact & Grants/Partnerships",
+        "label": "Stakeholder Engagement / Government Liaison",
+        "keywords": "(\"stakeholder engagement\" OR \"government liaison\") AND (\"ministry\" OR \"public policy\" OR \"development\")"
+      }
+    ]
+  },
+  "ats": {
+    "search_terms": [
+      "program",
+      "programme",
+      "PMU",
+      "government",
+      "public sector",
+      "social impact",
+      "livelihoods",
+      "skilling",
+      "public health",
+      "CSR",
+      "gender",
+      "policy",
+      "MEL",
+      "monitoring",
+      "partnerships",
+      "rural",
+      "grants",
+      "education",
+      "advisory"
+    ],
+    "max_pages": 2,
+    "max_details_per_employer": 12
+  },
+  "naukri": {
+    "skill_searches": [
+      {
+        "label": "PMU / Government Advisory Manager (India)",
+        "k": "pmu government advisory manager",
+        "experience": 7
+      },
+      {
+        "label": "Program Manager — NGO / Development Sector / Livelihoods",
+        "k": "program manager ngo development livelihoods",
+        "experience": 7
+      },
+      {
+        "label": "CSR Manager / Lead — Corporate Social Responsibility",
+        "k": "csr manager lead corporate social responsibility",
+        "experience": 7
+      },
+      {
+        "label": "Public Health / Skilling Program Manager",
+        "k": "public health skilling program manager",
+        "experience": 7
+      },
+      {
+        "label": "Monitoring & Evaluation (MEL / M&E) / MIS Manager",
+        "k": "monitoring and evaluation mel mis manager",
+        "experience": 7
+      }
+    ]
+  },
+  "manual_platforms": [
+    {
+      "id": "devnetjobsindia",
+      "name": "DevNetJobsIndia",
+      "cadence": "Daily",
+      "cadence_days": 1,
+      "why": "India's largest board for UN, NGO, CSR, rural development, health and policy roles",
+      "params": "PMU, Livelihoods, Public Health, CSR, Gender, MEL · India",
+      "links": [
+        {
+          "label": "Search jobs",
+          "url": "https://devnetjobsindia.org/search_jobs.aspx"
+        }
+      ]
+    },
+    {
+      "id": "ngobox",
+      "name": "One Purpos (formerly NGOBox)",
+      "cadence": "Daily",
+      "cadence_days": 1,
+      "why": "High-signal board for CSR, foundations, implementing NGOs and development consulting",
+      "params": "Program Manager, CSR, Foundations, Development Consulting · India",
+      "links": [
+        {
+          "label": "Job listings",
+          "url": "https://ngobox.org/job-listing"
+        }
+      ]
+    },
+    {
+      "id": "reliefweb",
+      "name": "ReliefWeb India",
+      "cadence": "Weekly",
+      "cadence_days": 7,
+      "why": "UN agencies, INGOs and public health postings (also supports optional API v2)",
+      "params": "Country: India · Program / Policy / Health / Livelihoods",
+      "links": [
+        {
+          "label": "India jobs",
+          "url": "https://reliefweb.int/jobs?advanced-search=%28C119%29"
+        }
+      ]
+    },
+    {
+      "id": "unjobnet",
+      "name": "UNjobnet India",
+      "cadence": "Weekly",
+      "cadence_days": 7,
+      "why": "Aggregates UNFPA, UNDP, UNICEF, UN Women, WHO, ILO and UNOPS roles",
+      "params": "Location: India · P3–P4, NOB–NOC, National Consultants",
+      "links": [
+        {
+          "label": "India jobs",
+          "url": "https://www.unjobnet.org/jobs?locations=India"
+        }
+      ]
+    },
+    {
+      "id": "devex",
+      "name": "Devex India",
+      "cadence": "Weekly",
+      "cadence_days": 7,
+      "why": "Multilaterals, global development consultancies and donor-funded programs",
+      "params": "Country: India · Program Management, Governance, Health",
+      "links": [
+        {
+          "label": "India jobs",
+          "url": "https://www.devex.com/jobs/search?filter%5Bcountries%5D%5B%5D=India"
+        }
+      ]
+    },
+    {
+      "id": "impactpool",
+      "name": "ImpactPool India",
+      "cadence": "Weekly",
+      "cadence_days": 7,
+      "why": "Curated UN, multilateral development bank and global philanthropy roles",
+      "params": "Country: India · Mid-senior and senior program roles",
+      "links": [
+        {
+          "label": "India jobs",
+          "url": "https://www.impactpool.org/search?countries[]=India"
+        }
+      ]
+    },
+    {
+      "id": "idr_arthan",
+      "name": "India Development Review (IDR) / Arthan",
+      "cadence": "Weekly",
+      "cadence_days": 7,
+      "why": "Social impact leadership, foundations and Indian philanthropy hiring",
+      "params": "Leadership, Program Lead, Partnerships, Strategy · India",
+      "links": [
+        {
+          "label": "IDR",
+          "url": "https://idronline.org/"
+        },
+        {
+          "label": "Arthan Careers",
+          "url": "https://www.arthancareers.com/"
+        }
+      ]
+    },
+    {
+      "id": "groundzero",
+      "name": "1JobBoard / GroundZero",
+      "cadence": "Weekly",
+      "cadence_days": 7,
+      "why": "Community-curated Indian NGO, CSR and MEL roles",
+      "params": "Program Management, CSR, MEL · India",
+      "links": [
+        {
+          "label": "GroundZero",
+          "url": "https://groundzero.community/"
+        }
+      ]
+    },
+    {
+      "id": "iimjobs_policy",
+      "name": "IIMJobs (Policy / Strategy / CSR)",
+      "cadence": "Weekly",
+      "cadence_days": 7,
+      "why": "Senior corporate CSR, government advisory and strategy roles in India",
+      "params": "CSR, Program Manager, Government Advisory · India",
+      "links": [
+        {
+          "label": "CSR & Gov Advisory",
+          "url": "https://www.iimjobs.com/search/CSR-Program-Manager-Government-Advisory-0-0-0-1.html"
+        }
+      ]
+    }
+  ],
+  "schedule": {
+    "cron_utc": "15 2,6,10,14,18,22 * * *",
+    "label": "Every 4 hours (07:45, 11:45, 15:45, 19:45, 23:45, 03:45 IST)",
+    "hour_ist": null,
+    "minute_ist": 45
+  }
+}
