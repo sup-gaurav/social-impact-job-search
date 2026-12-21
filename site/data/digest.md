@@ -1,36 +1,36 @@
 # Top 10 government advisory & development roles
 
-Scan finished 21 Dec 2026, 21:50 IST. Window: last 72 hours. 7 roles cleared the threshold in the last 30 hours. Tier 1: 0 · Tier 2: 3 · Tier 3: 4.
+Scan finished 22 Dec 2026, 01:16 IST. Window: last 30 hours. 10 roles cleared the threshold in the last 30 hours. Tier 1: 0 · Tier 2: 5 · Tier 3: 5.
 
 1. **Center Manager - Skilling** · Magic Bus India Foundation · Mumbai
-   Score 84 · Tier 2 · 6h ago · verified fresh · Be among the first 25 applicants
+   Score 84 · Tier 2 · 9h ago · verified fresh · Be among the first 25 applicants
    [Apply](https://www.linkedin.com/jobs/view/4502869690) · [Listing](https://www.linkedin.com/jobs/view/4502869690)
 2. **Program Lead – Special Initiatives (Climate Change & Sustainability)** · IPE Global · Delhi NCR
-   Score 84 · Tier 2 · 9h ago · verified fresh · Be among the first 25 applicants
+   Score 84 · Tier 2 · 12h ago · verified fresh · Be among the first 25 applicants
    [Apply](https://www.linkedin.com/jobs/view/4502868061) · [Listing](https://www.linkedin.com/jobs/view/4502868061)
-3. **Vice President, Program Officer - Global Philanthropy (India)** · JPMorganChase · Mumbai
-   Score 81 · Tier 2 · 1d ago · recent · 97 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4504371129) · [Listing](https://www.linkedin.com/jobs/view/4504371129)
-4. **Director & Business Head – Skill Development, Training & Global Skilling Solutions** · Seacom Group · Kolkata
-   Score 81 · Tier 2 · 2d ago · recent · 111 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4502586567) · [Listing](https://www.linkedin.com/jobs/view/4502586567)
+3. **State Head** · Confidential · Patna
+   Score 82 · Tier 2 · 7h ago · verified fresh · 43 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4504599735) · [Listing](https://www.linkedin.com/jobs/view/4504599735)
+4. **Associate Lead , Medical Content** · Noora Health · Bengaluru
+   Score 80 · Tier 2 · 2h ago · verified fresh · Be among the first 25 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4504839338) · [Listing](https://www.linkedin.com/jobs/view/4504839338)
 5. **State Head** · FACILITATION AND AWARENESS OF COMMUNITY FOR EMPOWERMENT “FACE” · Other India
-   Score 79 · Tier 2 · 7h ago · verified fresh · Be among the first 25 applicants
+   Score 79 · Tier 2 · 11h ago · verified fresh · Be among the first 25 applicants
    [Apply](https://www.linkedin.com/jobs/view/4502862763) · [Listing](https://www.linkedin.com/jobs/view/4502862763)
-6. **Product Manager** · The STEP Foundation · Delhi NCR
-   Score 75 · Tier 2 · 2d ago · recent · 115 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4503352266) · [Listing](https://www.linkedin.com/jobs/view/4503352266)
-7. **Lead Poisoning Surveillance Coordinator, Rajasthan** · Vital Strategies · Jaipur
-   Score 74 · Tier 3 · 28h ago · fresh, single source · Over 200 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4480133750) · [Listing](https://www.linkedin.com/jobs/view/4480133750)
-8. **Finance & Grants Manager** · Habitat for Humanity India · Delhi NCR
-   Score 72 · Tier 3 · 12h ago · verified fresh · 41 applicants
+6. **Associate Manager, Creative Content** · Noora Health · Bengaluru
+   Score 74 · Tier 3 · 2h ago · verified fresh · Be among the first 25 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4504843174) · [Listing](https://www.linkedin.com/jobs/view/4504843174)
+7. **Associate Manager - CSR** · GiveIndia · Mumbai
+   Score 74 · Tier 3 · 6h ago · verified fresh · 29 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4504016597) · [Listing](https://www.linkedin.com/jobs/view/4504016597)
+8. **PR & Media Specialist** · IPE Global · Delhi NCR
+   Score 74 · Tier 3 · 9h ago · verified fresh · 31 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4502868630) · [Listing](https://www.linkedin.com/jobs/view/4502868630)
+9. **Chief Technology Officer** · Noora Health · Bengaluru
+   Score 72 · Tier 3 · 2h ago · verified fresh · Over 200 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4440961115) · [Listing](https://www.linkedin.com/jobs/view/4440961115)
+10. **Finance & Grants Manager** · Habitat for Humanity India · Delhi NCR
+   Score 71 · Tier 3 · 15h ago · fresh, single source · 41 applicants
    [Apply](https://www.linkedin.com/jobs/view/4504561101) · [Listing](https://www.linkedin.com/jobs/view/4504561101)
-9. **Lead/ Senior Lead (Student Affairs) – Academic Office** · Indian Institute for Human Settlements · Bengaluru
-   Score 71 · Tier 3 · 30h ago · fresh, single source · Over 200 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4461950700) · [Listing](https://www.linkedin.com/jobs/view/4461950700)
-10. **Corporate Social Responsibility Manager** · Adarsh Shikshan Prasarak Mandal · Other India
-   Score 71 · Tier 3 · 2d ago · recent · 27 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4503355124) · [Listing](https://www.linkedin.com/jobs/view/4503355124)
 
-Coverage: LinkedIn 154/280 queries answered, career portals 2/6, ReliefWeb not_configured, Naukri interaction_required.
+Coverage: LinkedIn 194/280 queries answered, career portals 2/6, ReliefWeb not_configured, Naukri interaction_required.
