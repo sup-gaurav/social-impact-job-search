@@ -184,6 +184,60 @@ class ScoringTests(unittest.TestCase):
         self.assertIsNone(remote["excluded"])
         self.assertEqual(remote["score"]["location"], 5)
 
+    def test_required_degree_exclusion(self):
+        # Should EXCLUDE when PGDM / MBA / BSc / BCA is essential / must-have without accepted alternatives.
+        must_exclude = [
+            "Essential qualification: MBA / PGDM required.\n" + RICH_GOV_JD,
+            "Mandatory: PGDM from a premier institute.\n" + RICH_GOV_JD,
+            "Essential Qualification: B.Sc / BCA.\n" + RICH_GOV_JD,
+            "Must-Have Qualifications:\n- MBA or PGDM\n" + RICH_GOV_JD,
+        ]
+        for jd in must_exclude:
+            with self.subTest(jd=jd[:50]):
+                job = score("PMU Lead — Rural Development", "PwC India", description=jd, applicants_n=10)
+                self.assertEqual(job["excluded"], "required_degree")
+
+        # Should KEEP when preferred/optional, alternatives accepted, or program context.
+        must_keep = [
+            "MBA / PGDM preferred.\n" + RICH_GOV_JD,
+            "Preferred Qualifications:\n- MBA\nResponsibilities:\n" + RICH_GOV_JD,
+            "Essential: Master's in Sociology, Public Policy, or MBA/PGDM.\n" + RICH_GOV_JD,
+            "Manage a PGDM leadership programme for rural women.\n" + RICH_GOV_JD,
+        ]
+        for jd in must_keep:
+            with self.subTest(jd=jd[:50]):
+                job = score("PMU Lead — Rural Development", "PwC India", description=jd, applicants_n=10)
+                self.assertIsNone(job["excluded"], f"Unexpectedly excluded for JD: {jd[:60]}")
+
+    def test_experience_over_9_years_exclusion(self):
+        # Should EXCLUDE when minimum required experience > 9 years.
+        must_exclude = [
+            "10+ years of experience in government advisory.\n" + RICH_GOV_JD,
+            "Requires 10-15 years of relevant experience.\n" + RICH_GOV_JD,
+            "Minimum 12 years experience (including 5 years in PMU).\n" + RICH_GOV_JD,
+            "More than 9 years of experience in livelihoods.\n" + RICH_GOV_JD,
+            "Over 9 years of experience in public health.\n" + RICH_GOV_JD,
+            "Experience: 10+ years\n" + RICH_GOV_JD,
+        ]
+        for jd in must_exclude:
+            with self.subTest(jd=jd[:50]):
+                job = score("PMU Lead — Rural Development", "PwC India", description=jd, applicants_n=10)
+                self.assertEqual(job["excluded"], "experience_over_limit")
+
+        # Should KEEP when minimum required <= 9 years, degree-tiered, or org history.
+        must_keep = [
+            "8+ years of experience in government advisory.\n" + RICH_GOV_JD,
+            "9+ years of experience in livelihoods.\n" + RICH_GOV_JD,
+            "8-12 years of experience in public sector consulting.\n" + RICH_GOV_JD,
+            "7-10 years experience in program management.\n" + RICH_GOV_JD,
+            "Requires 7 years with a Master's or 10 years with a Bachelor's of experience.\n" + RICH_GOV_JD,
+            "With over 25 years of history, our foundation drives impact. Requires 7+ years of experience.\n" + RICH_GOV_JD,
+        ]
+        for jd in must_keep:
+            with self.subTest(jd=jd[:50]):
+                job = score("PMU Lead — Rural Development", "PwC India", description=jd, applicants_n=10)
+                self.assertIsNone(job["excluded"], f"Unexpectedly excluded for JD: {jd[:60]}")
+
 
 class ReliefWebTests(unittest.TestCase):
     def test_unset_appname_does_not_call_http(self):
@@ -277,6 +331,53 @@ class PipelineTests(unittest.TestCase):
             pipeline.main()
         rescored_jobs = json.loads((data / "jobs.json").read_text(encoding="utf-8"))["jobs"]
         self.assertEqual({j["title"] for j in rescored_jobs}, titles)
+
+    def test_compact_and_rescore_preserves_qualification_exclusions(self):
+        deg_card = {
+            "job_id": "201",
+            "title": "PMU Lead — Rural Development",
+            "company": "PwC India",
+            "company_slug": "pwc-india",
+            "location": "New Delhi, Delhi, India",
+            "posted_text": "3 hours ago",
+            "posted_date": None,
+            "badge": "",
+            "url": "https://www.linkedin.com/jobs/view/201",
+        }
+        exp_card = dict(deg_card, job_id="202", title="Program Manager — Public Health")
+        ok_card = dict(deg_card, job_id="203", title="Senior Manager — Livelihoods")
+
+        def fake_search(http, keywords, location, seconds, max_pages, budget, company_ids=None):
+            if "PwC India" in keywords:
+                return [deg_card, exp_card, ok_card], {"state": "ok", "pages": 1, "returned": 3, "capped": False}
+            return [], {"state": "ok", "pages": 1, "returned": 0, "capped": False}
+
+        def fake_detail(http, jid):
+            if jid == "201":
+                return {"description": "Essential qualification: MBA required.\n" + RICH_GOV_JD, "applicants_n": 10}
+            if jid == "202":
+                return {"description": "12+ years of experience required in public health.\n" + RICH_HEALTH_JD, "applicants_n": 10}
+            return {"description": "7+ years of experience required.\n" + RICH_GOV_JD, "applicants_n": 10}
+
+        with (
+            patch.object(linkedin, "search", side_effect=fake_search),
+            patch.object(linkedin, "fetch_detail", side_effect=fake_detail),
+            patch.object(linkedin, "resolve_company_ids", return_value=[]),
+            patch.object(ats, "scan_employer", return_value=([], {"state": "ok", "returned": 0})),
+            patch.object(naukri, "canary", return_value=([], {"state": "interaction_required"})),
+            patch.dict(os.environ, {"RELIEFWEB_APPNAME": ""}, clear=False),
+            patch.object(sys, "argv", ["pipeline", "--max-queries", "1", "--no-secondary"]),
+        ):
+            pipeline.main()
+
+        with patch.object(sys, "argv", ["pipeline", "--rescore"]):
+            pipeline.main()
+
+        data = Path(os.environ["SIJS_DATA_DIR"])
+        by_title = {j["title"]: j for j in json.loads((data / "jobs.json").read_text(encoding="utf-8"))["jobs"]}
+        self.assertEqual(by_title["PMU Lead — Rural Development"]["excluded"], "required_degree")
+        self.assertEqual(by_title["Program Manager — Public Health"]["excluded"], "experience_over_limit")
+        self.assertIsNone(by_title["Senior Manager — Livelihoods"]["excluded"])
 
     def test_read_shards_preserves_fresh_aggregator_guard(self):
         with tempfile.TemporaryDirectory() as td:

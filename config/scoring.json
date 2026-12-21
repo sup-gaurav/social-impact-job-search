@@ -393,6 +393,14 @@
     ],
     "unknown_applicant_points": 1
   },
+  "qualification_rules": {
+    "max_min_experience_years": 9,
+    "restricted_degrees": "\\b(?:m\\.?\\s*b\\.?\\s*a\\.?|p\\.?\\s*g\\.?\\s*d\\.?\\s*m\\.?|b\\.?\\s*sc\\.?|bachelor\\s+of\\s+science|b\\.?\\s*c\\.?\\s*a\\.?|bachelor\\s+of\\s+computer\\s+applications?)\\b",
+    "essential_cues": "\\b(essential|must[\\s-]?have|mandatory|required|requires|requiring|minimum\\s+qualification|educational?\\s+qualification|qualification\\s*:|eligibility\\s*:|should\\s+(?:hold|have|possess)|candidate\\s+must\\s+(?:hold|have|possess)|only\\s+(?:mba|pgdm|bsc|bca))\\b",
+    "preferred_cues": "\\b(prefer(?:red|ably)?|desirable|desired|nice[\\s-]?to[\\s-]?have|good[\\s-]?to[\\s-]?have|plus|advantage(?:ous)?|added\\s+advantage|bonus|optional)\\b",
+    "alternative_degrees": "\\b(m\\.?\\s*a\\.?\\b|master(?:'?s)?\\s+(?:degree|in)\\s+(?:social|sociology|public\\s+policy|public\\s+health|development|economics|arts|education|humanities|international|rural|any|relevant|related)|master(?:'?s)?\\s+degree\\s+in\\s+(?:a\\s+)?relevant|any\\s+(?:graduate|post[\\s-]?graduate|master|bachelor|discipline|stream)|post[\\s-]?graduate\\s+(?:degree\\s+)?in\\s+(?:social|public|development|any|relevant)|sociology|social\\s+sciences?|social\\s+work|public\\s+policy|public\\s+health|development\\s+studies|rural\\s+development|\\bmpp\\b|\\bmpa\\b|\\bmsw\\b|\\bmph\\b|b\\.?\\s*a\\.?\\b|bachelor\\s+of\\s+arts|humanities|equivalent\\s+(?:master|post[\\s-]?graduate|degree))\\b",
+    "program_context_ignore": "\\b(pgdm\\s+program(?:me)?|mba\\s+students?|mba\\s+graduates?\\s+program|teaching\\s+(?:mba|pgdm|bsc|bca)|faculty\\s+for)\\b"
+  },
   "exclusions": [
     {
       "id": "junior",
@@ -434,6 +442,16 @@
       "title": "\\bpayroll\\b|talent acquisition|technical recruiter|us it recruiter|hr generalist|recruitment specialist",
       "unless_title": "skilling|skill development|nsdc|development sector|livelihood|social impact",
       "kept_when": "Kept only when explicitly tied to skilling, NSDC, livelihoods, or development-sector scope."
+    },
+    {
+      "id": "required_degree",
+      "label": "Requires PGDM, MBA, BSc, or BCA as an essential / must-have qualification",
+      "kept_when": "Kept when optional/preferred or when alternative degrees (e.g. Master's in Social Sciences, Public Policy, Sociology, Development Studies, or any graduate) are also accepted."
+    },
+    {
+      "id": "experience_over_limit",
+      "label": "Requires more than 9 years of experience",
+      "kept_when": "Roles with a minimum requirement up to 9 years (e.g. 7–10 or 8–12 years) are kept; roles requiring more than 9 years (e.g. 10+ years, 10–15 years, or >9 years) are excluded."
     },
     {
       "id": "non_india",

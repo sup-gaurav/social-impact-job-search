@@ -344,6 +344,7 @@ class Scan:
                 full_text = job["title"] + "\n" + desc
                 job["skill_hits"] = self.scorer.skills(full_text)[1]
                 job["generic_check"] = self.scorer.generic_evidence(full_text)
+                job["qual_check"] = self.scorer.jd_qualification_checks(full_text)
                 job["desc_chars"], job["excerpt"] = len(desc), desc[:700]
                 del job["description"]
 
@@ -393,7 +394,8 @@ class Scan:
                 continue
             if not probe["score"] or probe["excluded"] in (
                 "non_india", "junior", "clinical_medical", "k12_academic",
-                "it_engineering", "finance_tax_sales", "hr_payroll", "junior_grade", "irrelevant",
+                "it_engineering", "finance_tax_sales", "hr_payroll",
+                "required_degree", "experience_over_limit", "junior_grade", "irrelevant",
             ):
                 continue
             if probe["score"]["role"] < 20:

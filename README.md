@@ -57,6 +57,7 @@ FINAL_SCORE = min(cap, role fit (0-35) + skills match (0-25) + employer tier (0-
 - **Generic-Title Rescue Guardrail:** Bare grades (`Manager`, `Senior Associate`, `Consultant`, etc.) from Big 4 or corporate employers are kept only if discovered in Phase 1 (employer-restricted search) or direct ATS/ReliefWeb feeds, AND their JD contains a hard domain anchor + at least 3 core domain terms + zero hard JD exclusions (`SAP`, `statutory audit`, `direct tax`, `transfer pricing`, etc.).
 - **Seniority Caps:** Manager/Senior Manager/Lead/Director/Head/Program Manager/P3–P4/NOB–NOC -> cap 100; Senior Associate/Senior Consultant/Project/MEL/Bid/Grants Manager -> cap 89; Consultant/Associate/Specialist/Research Manager/Senior Officer -> cap 74 (Tier-1 employers only).
 - **Title-Only Exclusions:** Intern/trainee/volunteer/entry-level fellow (while keeping `Fellowship Program Manager`), clinical/medical practice titles (while keeping public health PMs whose JDs mention recruiting doctors/nurses), K-12 teaching/faculty, pure IT/engineering/construction, pure finance/tax/audit/sales, pure HR/payroll, and locations strictly outside India.
+- **Essential Degree & Experience Exclusions:** Jobs requiring **PGDM, MBA, BSc, or BCA** as an essential / must-have qualification (unless optional/preferred or non-restricted alternative degrees are accepted), and jobs requiring **more than 9 years of experience** (minimum > 9 years, e.g. `10+ years`, `10–15 years`, or `>9 years`).
 
 ## Schedule & Refreshing
 

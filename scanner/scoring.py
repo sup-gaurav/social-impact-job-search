@@ -65,6 +65,36 @@ class Scorer:
         self.sector_rx = _rx(emp_cfg["sector_hint"])
         self.tier1_tiers = set(emp_cfg.get("tier1_tiers", []))
 
+        qr = scoring.get("qualification_rules") or {}
+        self.max_exp_years = float(qr.get("max_min_experience_years", 9)) if qr else None
+        self.restricted_deg_rx = _rx(qr["restricted_degrees"]) if qr.get("restricted_degrees") else None
+        self.essential_cue_rx = _rx(qr["essential_cues"]) if qr.get("essential_cues") else None
+        self.preferred_cue_rx = _rx(qr["preferred_cues"]) if qr.get("preferred_cues") else None
+        self.alt_deg_rx = _rx(qr["alternative_degrees"]) if qr.get("alternative_degrees") else None
+        self.prog_ctx_ignore_rx = _rx(qr["program_context_ignore"]) if qr.get("program_context_ignore") else None
+
+        self._sec_preferred_rx = _rx(r"\b(?:preferred|desirable|good[\s-]?to[\s-]?have|nice[\s-]?to[\s-]?have)\b")
+        self._sec_essential_rx = _rx(r"\b(?:essential|must[\s-]?have|mandatory|qualifications?|education|eligibility|requirements?)\b")
+        self._sec_other_rx = _rx(r"\b(?:responsibilit|about\s+(?:the\s+)?(?:role|us|company|organization)|deliverables?|what\s+you\s+will)\b")
+        self._org_history_rx = _rx(
+            r"\b(?:our\s+(?:organization|firm|foundation|company|team)|we\s+have\s+been|founded|established|"
+            r"years?\s+of\s+(?:legacy|heritage|history|existence|presence|impact|excellence|operations))\b"
+        )
+        self._exp_ctx_rx = _rx(r"\b(?:experience|exp\.?|post[\s-]?qualification|working|work\s+history|track\s+record)\b")
+        self._exp_gt_rx = _rx(r"(?:more\s+than|over|above|>)\s*(\d+(?:\.\d+)?)\s*(?:\+)?\s*(?:years?|yrs?)")
+        self._exp_range_rx = _rx(r"(?<!\d)(\d+)\s*(?:-|–|—|to)\s*(\d+)\s*(?:\+)?\s*(?:years?|yrs?)")
+        self._exp_min_rx = _rx(
+            r"(?:minimum(?:\s+of)?|min\.?|at\s+least)?\s*(?<!\d)(\d+)\s*(?:\+)?\s*(?:years?|yrs?)\s*"
+            r"(?:or\s+more\s+)?(?:of\s+)?(?:[\w/,&-]+\s+){0,4}(?:experience|exp\b)"
+        )
+        self._exp_label_rx = _rx(
+            r"(?:experience|exp\.?)\s*[:\-–]\s*(?:minimum\s+|min\.?\s+|at\s+least\s+)?(\d+)\s*(?:\+)?\s*(?:years?|yrs?)"
+        )
+        self._exp_masters_tier_rx = _rx(
+            r"(?:(\d+)\s*(?:\+)?\s*(?:years?|yrs?)[^.;\n]{0,30}master'?s|master'?s[^.;\n]{0,30}(\d+)\s*(?:\+)?\s*(?:years?|yrs?))"
+        )
+        self._exp_bachelors_tier_rx = _rx(r"\bbachelor'?s\b")
+
     # ------------------------------------------------------------ employer
     def match_employer(self, company: str):
         full = norm(company)
@@ -125,6 +155,102 @@ class Scorer:
         return {
             "has_anchor": bool(self.hard_anchor_rx.search(text or "")),
             "has_jd_excl": bool(self.jd_excl_rx.search(text or "")),
+        }
+
+    def check_required_degree(self, text: str) -> bool:
+        """True if PGDM, MBA, BSc, or BCA is required as essential/must-have without accepted alternatives."""
+        if not self.restricted_deg_rx:
+            return False
+        section = "other"
+        for raw_line in (text or "").splitlines():
+            line = raw_line.strip()
+            if not line:
+                continue
+            low_line = line.lower()
+            is_heading = len(line) <= 90 and (line.endswith(":") or len(line.split()) <= 6)
+            if is_heading:
+                if self._sec_preferred_rx.search(low_line):
+                    section = "preferred"
+                elif self._sec_essential_rx.search(low_line):
+                    section = "essential"
+                elif self._sec_other_rx.search(low_line):
+                    section = "other"
+            clauses = re.split(r";|\.\s+", line)
+            for clause in clauses:
+                c = clause.strip()
+                if not c or not self.restricted_deg_rx.search(c):
+                    continue
+                has_essential = bool(self.essential_cue_rx and self.essential_cue_rx.search(c))
+                if self.prog_ctx_ignore_rx and self.prog_ctx_ignore_rx.search(c) and not has_essential:
+                    continue
+                has_preferred = bool(self.preferred_cue_rx and self.preferred_cue_rx.search(c))
+                if has_preferred or (section == "preferred" and not has_essential):
+                    continue
+                if self.alt_deg_rx and self.alt_deg_rx.search(c):
+                    continue
+                if has_essential or section == "essential":
+                    return True
+        return False
+
+    def min_required_experience(self, text: str) -> float | None:
+        """Return the highest required minimum experience (in years), or None if unstated."""
+        found: list[float] = []
+        for raw_line in (text or "").splitlines():
+            line = raw_line.strip()
+            if not line:
+                continue
+            for clause in re.split(r";|\.\s+", line):
+                c = clause.strip()
+                if not c:
+                    continue
+                if self._org_history_rx.search(c):
+                    continue
+                has_essential = bool(self.essential_cue_rx and self.essential_cue_rx.search(c))
+                has_preferred = bool(self.preferred_cue_rx and self.preferred_cue_rx.search(c))
+                if has_preferred and not has_essential:
+                    continue
+                if not self._exp_ctx_rx.search(c):
+                    continue
+
+                # Handle degree-tiered alternatives like "7 years with a Master's, or 10 years with a Bachelor's".
+                m_tier = self._exp_masters_tier_rx.search(c)
+                if m_tier and self._exp_bachelors_tier_rx.search(c):
+                    m_val = float(m_tier.group(1) or m_tier.group(2))
+                    if 0 < m_val <= 30:
+                        found.append(m_val)
+                        continue
+
+                clause_vals: list[float] = []
+                # Track spans matched by strict greater-than and range patterns to avoid double-matching.
+                consumed: list[tuple[int, int]] = []
+                for m in self._exp_gt_rx.finditer(c):
+                    val = float(m.group(1))
+                    if 0 < val <= 30:
+                        clause_vals.append(val + 0.1)
+                        consumed.append(m.span())
+                for m in self._exp_range_rx.finditer(c):
+                    if any(not (m.end() <= s or m.start() >= e) for s, e in consumed):
+                        continue
+                    lo, hi = float(m.group(1)), float(m.group(2))
+                    if 0 < lo <= hi <= 30:
+                        clause_vals.append(lo)
+                        consumed.append(m.span())
+                for rx in (self._exp_min_rx, self._exp_label_rx):
+                    for m in rx.finditer(c):
+                        if any(not (m.end() <= s or m.start() >= e) for s, e in consumed):
+                            continue
+                        val = float(m.group(1))
+                        if 0 < val <= 30:
+                            clause_vals.append(val)
+                            consumed.append(m.span())
+                if clause_vals:
+                    found.extend(clause_vals)
+        return max(found) if found else None
+
+    def jd_qualification_checks(self, text: str) -> dict:
+        return {
+            "required_degree": self.check_required_degree(text),
+            "min_experience_years": self.min_required_experience(text),
         }
 
     def seniority(self, title: str):
@@ -191,10 +317,14 @@ class Scorer:
             matched = stored
             skill_pts = sum(min(grp["cap"], len(stored.get(name, [])) * grp["each"]) for name, grp, _ in self.skill_groups)
             gen_check = job.get("generic_check") or {}
+            qual_check = job.get("qual_check")
+            if qual_check is None:
+                qual_check = self.jd_qualification_checks(title + "\n" + (job.get("excerpt") or ""))
         else:
             full_text = title + "\n" + desc
             skill_pts, matched = self.skills(full_text)
             gen_check = self.generic_evidence(full_text)
+            qual_check = self.jd_qualification_checks(full_text)
         core_hits = len(matched.get("core", []))
         read = bool(stored) or len(desc) >= 200
 
@@ -255,6 +385,15 @@ class Scorer:
             excluded = "non_india"
         if not excluded:
             excluded = title_excl
+        if not excluded and qual_check.get("required_degree"):
+            excluded = "required_degree"
+        if (
+            not excluded
+            and self.max_exp_years is not None
+            and qual_check.get("min_experience_years") is not None
+            and qual_check["min_experience_years"] > self.max_exp_years
+        ):
+            excluded = "experience_over_limit"
         if (
             not excluded
             and cls == "adjacent"
