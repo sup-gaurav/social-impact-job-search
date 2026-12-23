@@ -1,36 +1,36 @@
 # Top 10 government advisory & development roles
 
-Scan finished 23 Dec 2026, 09:27 IST. Window: last 72 hours. 9 roles cleared the threshold in the last 30 hours. Tier 1: 0 · Tier 2: 5 · Tier 3: 4.
+Scan finished 23 Dec 2026, 20:17 IST. Window: last 30 hours. 14 roles cleared the threshold in the last 30 hours. Tier 1: 0 · Tier 2: 7 · Tier 3: 7.
 
 1. **Regional Director - Livelihood (Skill Development)** · Magic Bus India Foundation · Mumbai
-   Score 88 · Tier 2 · 17h ago · fresh, single source · Be among the first 25 applicants
+   Score 88 · Tier 2 · 28h ago · fresh, single source · Be among the first 25 applicants
    [Apply](https://www.linkedin.com/jobs/view/4503172711) · [Listing](https://www.linkedin.com/jobs/view/4503172711)
-2. **Director Corporate Social Responsibility And Corporate Partnerships** · Lata Mangeshkar University · Mumbai
-   Score 85 · Tier 2 · 10h ago · verified fresh · Be among the first 25 applicants
+2. **CSR Lead** · Vishwakarma University - VU · Pune
+   Score 85 · Tier 2 · 3h ago · verified fresh · Be among the first 25 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4505950015) · [Listing](https://www.linkedin.com/jobs/view/4505950015)
+3. **Director Corporate Social Responsibility And Corporate Partnerships** · Lata Mangeshkar University · Mumbai
+   Score 84 · Tier 2 · 21h ago · fresh, single source · Be among the first 25 applicants
    [Apply](https://www.linkedin.com/jobs/view/4503541115) · [Listing](https://www.linkedin.com/jobs/view/4503541115)
-3. **Creative Content Manager** · Noora Health · Bengaluru
-   Score 81 · Tier 2 · 11h ago · verified fresh · 30 applicants
+4. **Creative Content Manager** · Noora Health · Bengaluru
+   Score 80 · Tier 2 · 22h ago · fresh, single source · 30 applicants
    [Apply](https://www.linkedin.com/jobs/view/4505180555) · [Listing](https://www.linkedin.com/jobs/view/4505180555)
-4. **Center Manager - Skilling** · Magic Bus India Foundation · Mumbai
-   Score 81 · Tier 2 · 42h ago · recent · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4502869690) · [Listing](https://www.linkedin.com/jobs/view/4502869690)
-5. **Program Lead – Special Initiatives (Climate Change & Sustainability)** · IPE Global · Delhi NCR
-   Score 81 · Tier 2 · 45h ago · recent · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4502868061) · [Listing](https://www.linkedin.com/jobs/view/4502868061)
-6. **CSR Business Developer - Disabilities** · Vispala Technologies · Delhi NCR
-   Score 80 · Tier 2 · 18h ago · fresh, single source · Be among the first 25 applicants
+5. **CSR Business Developer - Disabilities** · Vispala Technologies · Delhi NCR
+   Score 80 · Tier 2 · 29h ago · fresh, single source · Be among the first 25 applicants
    [Apply](https://www.linkedin.com/jobs/view/4503174243) · [Listing](https://www.linkedin.com/jobs/view/4503174243)
-7. **State Head** · Confidential · Patna
-   Score 79 · Tier 2 · 38h ago · recent · 43 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4504599735) · [Listing](https://www.linkedin.com/jobs/view/4504599735)
-8. **M&E** · AIDENT SOCIAL WELFARE ORGANISATION · Other India
-   Score 77 · Tier 2 · 18h ago · fresh, single source · Be among the first 25 applicants
+6. **M&E** · AIDENT SOCIAL WELFARE ORGANISATION · Other India
+   Score 77 · Tier 2 · 29h ago · fresh, single source · Be among the first 25 applicants
    [Apply](https://www.linkedin.com/jobs/view/4503177508) · [Listing](https://www.linkedin.com/jobs/view/4503177508)
-9. **Associate Lead , Medical Content** · Noora Health · Bengaluru
-   Score 77 · Tier 2 · 35h ago · recent · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4504839338) · [Listing](https://www.linkedin.com/jobs/view/4504839338)
-10. **State Head** · FACILITATION AND AWARENESS OF COMMUNITY FOR EMPOWERMENT “FACE” · Other India
-   Score 76 · Tier 2 · 43h ago · recent · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4502862763) · [Listing](https://www.linkedin.com/jobs/view/4502862763)
+7. **Documentation Manager - NGO Sector** · Bharatiya Jain Sanghatana (BJS) · Pune
+   Score 75 · Tier 2 · 5h ago · verified fresh · Be among the first 25 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4503596253) · [Listing](https://www.linkedin.com/jobs/view/4503596253)
+8. **GM/AGM Sponsorship and CSR** · Kickstart FC · Bengaluru
+   Score 70 · Tier 3 · 26h ago · fresh, single source · Be among the first 25 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4504458470) · [Listing](https://www.linkedin.com/jobs/view/4504458470)
+9. **Senior Associate - Programmes** · Transform Schools · Delhi NCR
+   Score 70 · Tier 3 · 28h ago · fresh, single source · 33 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4503191355) · [Listing](https://www.linkedin.com/jobs/view/4503191355)
+10. **Sustainability Manager** · Manorama Industries Limited · Other India
+   Score 68 · Tier 3 · 2h ago · verified fresh · 30 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4503599921) · [Listing](https://www.linkedin.com/jobs/view/4503599921)
 
-Coverage: LinkedIn 214/280 queries answered, career portals 4/6, ReliefWeb not_configured, Naukri interaction_required.
+Coverage: LinkedIn 127/140 queries answered, career portals 4/6, ReliefWeb not_configured, Naukri interaction_required.
