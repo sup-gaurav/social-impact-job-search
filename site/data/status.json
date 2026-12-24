@@ -1,68 +1,66 @@
 {
  "schema": 1,
  "state": "complete",
- "started": "2026-12-23T20:58:53Z",
- "finished": "2026-12-23T21:41:02Z",
- "duration_seconds": 2529,
+ "started": "2026-12-24T03:26:19Z",
+ "finished": "2026-12-24T04:04:38Z",
+ "duration_seconds": 2298,
  "trigger": "schedule",
- "run_id": "51424753233",
- "run_url": "https://github.com/sup-gaurav/social-impact-job-search/actions/runs/51424753233",
+ "run_id": "51492803774",
+ "run_url": "https://github.com/sup-gaurav/social-impact-job-search/actions/runs/51492803774",
  "secondary_window_used": true,
  "phases": [
   {
    "id": 1,
    "name": "LinkedIn company scans",
    "state": "partial",
-   "started": "2026-12-23T20:58:53Z",
+   "started": "2026-12-24T03:26:19Z",
    "seconds": 0.0,
    "queries": 120,
-   "completed": 112,
+   "completed": 113,
    "window_hours": 30,
    "company_filter": 18,
    "keyword_fallback": 102,
    "attempted": 120,
    "outcomes": {
-    "ok": 112,
-    "throttled": 8
+    "ok": 113,
+    "throttled": 7
    }
   },
   {
    "id": 2,
    "name": "LinkedIn skill searches",
    "state": "partial",
-   "started": "2026-12-23T20:58:53Z",
+   "started": "2026-12-24T03:26:19Z",
    "seconds": 0.0,
    "queries": 20,
-   "completed": 14,
+   "completed": 16,
    "window_hours": 30,
    "attempted": 20,
    "outcomes": {
-    "ok": 14,
-    "throttled": 6
+    "ok": 16,
+    "throttled": 4
    }
   },
   {
    "id": "2b",
    "name": "Secondary window (72h) volume supplement",
    "state": "partial",
-   "started": "2026-12-23T20:59:53Z",
-   "seconds": 2402.3,
-   "reason": "only 8 roles cleared the threshold in 30h",
+   "started": "2026-12-24T03:27:55Z",
+   "seconds": 2139.4,
+   "reason": "only 6 roles cleared the threshold in 30h",
    "queries": 140,
-   "completed": 118,
-   "attempted": 130,
+   "completed": 132,
+   "attempted": 140,
    "outcomes": {
-    "ok": 118,
-    "throttled": 11,
-    "budget_exhausted": 1,
-    "skipped_budget": 10
+    "ok": 132,
+    "throttled": 8
    }
   },
   {
    "id": 3,
    "name": "Naukri.com",
    "state": "manual",
-   "started": "2026-12-23T21:39:55Z",
+   "started": "2026-12-24T04:03:34Z",
    "seconds": 0.5,
    "source_state": "interaction_required",
    "http": 406,
@@ -72,8 +70,8 @@
    "id": 4,
    "name": "Career-portal (ATS) checks",
    "state": "partial",
-   "started": "2026-12-23T21:39:56Z",
-   "seconds": 66.0,
+   "started": "2026-12-24T04:03:35Z",
+   "seconds": 53.9,
    "portals": 6,
    "responded": 3,
    "reliefweb": "not_configured"
@@ -82,11 +80,11 @@
    "id": 5,
    "name": "Deduplication, enrichment and ranking",
    "state": "ok",
-   "started": "2026-12-23T21:41:02Z",
-   "seconds": 0.3,
-   "unique_roles": 153,
+   "started": "2026-12-24T04:04:29Z",
+   "seconds": 8.8,
+   "unique_roles": 176,
    "descriptions": {
-    "read": 19,
+    "read": 24,
     "failed": 0,
     "unread": 0
    }
@@ -95,7 +93,7 @@
    "id": 6,
    "name": "Scoring, top-10 digest and publication",
    "state": "ok",
-   "started": "2026-12-23T21:41:02Z",
+   "started": "2026-12-24T04:04:38Z",
    "seconds": 0.0
   }
  ],
@@ -114,20 +112,21 @@
   },
   "linkedin": {
    "details": {
-    "read": 19,
+    "read": 24,
     "failed": 0,
     "unread": 0
    },
    "id_refresh": {
-    "attempted": 0,
-    "refreshed": 0
+    "attempted": 3,
+    "refreshed": 2,
+    "stopped": "HTTP 429"
    },
    "queries": 280,
-   "ok": 244,
-   "capped": 210,
-   "throttle_events": 149,
+   "ok": 261,
+   "capped": 228,
+   "throttle_events": 122,
    "aborted": false,
-   "requests": 771,
+   "requests": 772,
    "state": "partial"
   },
   "ats": {
@@ -137,17 +136,17 @@
   }
  },
  "funnel": {
-  "irrelevant_titles": 2257,
-  "qualified_primary_before_supplement": 8,
-  "observations": 4855,
-  "roles_in_archive": 648,
-  "published": 92,
-  "dropped_low_relevance": 556,
-  "qualified_total": 54,
-  "qualified_primary": 10,
-  "qualified_secondary": 27,
+  "irrelevant_titles": 2389,
+  "qualified_primary_before_supplement": 6,
+  "observations": 5278,
+  "roles_in_archive": 673,
+  "published": 93,
+  "dropped_low_relevance": 580,
+  "qualified_total": 55,
+  "qualified_primary": 9,
+  "qualified_secondary": 28,
   "tier1_primary": 0,
-  "tier2_primary": 3,
+  "tier2_primary": 2,
   "tier3_primary": 7
  },
  "queries": [
@@ -166,7 +165,7 @@
    "window_hours": 30,
    "state": "ok",
    "pages": 2,
-   "returned": 7,
+   "returned": 3,
    "capped": false
   },
   {
@@ -315,8 +314,10 @@
    "employer_id": "dalberg-advisors",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C10",
@@ -374,10 +375,8 @@
    "employer_id": "sattva-consulting",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 3,
-   "capped": false
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C13",
@@ -435,10 +434,8 @@
    "employer_id": "ipe-global",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 1,
-   "returned": 0,
-   "capped": false
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C16",
@@ -588,10 +585,8 @@
    "employer_id": "asian-development-bank",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C25",
@@ -633,10 +628,8 @@
    "employer_id": "unfpa",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C28",
@@ -678,8 +671,10 @@
    "employer_id": "international-labour-organization",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C31",
@@ -691,10 +686,8 @@
    "employer_id": "unesco",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C32",
@@ -991,8 +984,10 @@
    "employer_id": "ai-access-initiative-2ai",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C52",
@@ -1244,10 +1239,8 @@
    "employer_id": "technoserve",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C69",
@@ -1304,8 +1297,10 @@
    "employer_id": "pratham-education-foundation",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C73",
@@ -1497,8 +1492,10 @@
    "employer_id": "aga-khan-foundation",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C86",
@@ -1540,8 +1537,10 @@
    "employer_id": "transform-rural-india-foundation",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C89",
@@ -1643,8 +1642,10 @@
    "employer_id": "lend-a-hand-india",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C96",
@@ -2122,8 +2123,10 @@
    "employer_id": null,
    "set": "Livelihoods, Skilling, Rural Development & Gender",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S09",
@@ -2176,8 +2179,10 @@
    "employer_id": null,
    "set": "Public Health, CSR & Social Impact Programs",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S13",
@@ -2452,8 +2457,10 @@
    "employer_id": null,
    "set": "Public Health, CSR & Social Impact Programs",
    "window_hours": 72,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S13",
@@ -2560,8 +2567,10 @@
    "employer_id": null,
    "set": "MEL, MIS Dashboards, AI for Social Impact & Grants/Partnerships",
    "window_hours": 72,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "C01",
@@ -3004,8 +3013,10 @@
    "employer_id": "asian-development-bank",
    "set": null,
    "window_hours": 72,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C25",
@@ -3017,10 +3028,8 @@
    "employer_id": "undp",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C26",
@@ -3047,8 +3056,10 @@
    "employer_id": "unfpa",
    "set": null,
    "window_hours": 72,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C28",
@@ -3075,10 +3086,8 @@
    "employer_id": "world-health-organization",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C30",
@@ -3240,10 +3249,8 @@
    "employer_id": "reliance-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C41",
@@ -3315,10 +3322,8 @@
    "employer_id": "ford-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C46",
@@ -3495,10 +3500,8 @@
    "employer_id": "dasra",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C58",
@@ -3660,8 +3663,10 @@
    "employer_id": "technoserve",
    "set": null,
    "window_hours": 72,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C69",
@@ -3718,8 +3723,10 @@
    "employer_id": "pratham-education-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C73",
@@ -3926,8 +3933,10 @@
    "employer_id": "wish-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C87",
@@ -4059,10 +4068,8 @@
    "employer_id": "lend-a-hand-india",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C96",
@@ -4209,8 +4216,10 @@
    "employer_id": "wri-india",
    "set": null,
    "window_hours": 72,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C106",
@@ -4237,8 +4246,10 @@
    "employer_id": "icici-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C108",
@@ -4250,8 +4261,10 @@
    "employer_id": "axis-bank-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C109",
@@ -4278,10 +4291,10 @@
    "employer_id": "kotak-education-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "budget_exhausted",
-   "pages": 1,
-   "returned": 10,
-   "capped": false
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C111",
@@ -4293,8 +4306,10 @@
    "employer_id": "itc-limited",
    "set": null,
    "window_hours": 72,
-   "state": "skipped_budget",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C112",
@@ -4306,7 +4321,7 @@
    "employer_id": "hindustan-unilever-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "skipped_budget",
+   "state": "throttled",
    "returned": 0
   },
   {
@@ -4319,8 +4334,10 @@
    "employer_id": "mahindra-and-mahindra",
    "set": null,
    "window_hours": 72,
-   "state": "skipped_budget",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C114",
@@ -4332,8 +4349,10 @@
    "employer_id": "anil-agarwal-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "skipped_budget",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C115",
@@ -4345,8 +4364,10 @@
    "employer_id": "jsw-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "skipped_budget",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C116",
@@ -4358,8 +4379,10 @@
    "employer_id": "adani-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "skipped_budget",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C117",
@@ -4371,8 +4394,10 @@
    "employer_id": "wipro-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "skipped_budget",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C118",
@@ -4384,8 +4409,10 @@
    "employer_id": "tech-mahindra-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "skipped_budget",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C119",
@@ -4397,8 +4424,10 @@
    "employer_id": "bajaj-finserv",
    "set": null,
    "window_hours": 72,
-   "state": "skipped_budget",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C120",
@@ -4410,8 +4439,10 @@
    "employer_id": "godrej-industries",
    "set": null,
    "window_hours": 72,
-   "state": "skipped_budget",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   }
  ],
  "ats": {
@@ -4436,13 +4467,13 @@
    "error": "Throttled: HTTP 429",
    "name": "PATH",
    "type": "workday",
-   "requests": 9,
+   "requests": 4,
    "previously_verified": true
   },
   "wri-india": {
    "state": "ok",
    "returned": 1,
-   "seconds": 25.7,
+   "seconds": 24.6,
    "name": "World Resources Institute India",
    "type": "workday",
    "requests": 10,
@@ -4451,7 +4482,7 @@
   "ai-access-initiative-2ai": {
    "state": "ok",
    "returned": 5,
-   "seconds": 0.2,
+   "seconds": 0.3,
    "name": "AI Access Initiative (2AI)",
    "type": "greenhouse",
    "requests": 1,
@@ -4460,7 +4491,7 @@
   "acumen": {
    "state": "ok",
    "returned": 3,
-   "seconds": 0.3,
+   "seconds": 0.2,
    "name": "Acumen",
    "type": "greenhouse",
    "requests": 1,
@@ -4633,6 +4664,17 @@
    "linkedin_queries": 280,
    "ats_ok": 3,
    "observations": 4855
+  },
+  {
+   "started": "2026-12-24T03:26:19Z",
+   "duration_seconds": 2298,
+   "trigger": "schedule",
+   "qualified_primary": 9,
+   "qualified_secondary": 28,
+   "linkedin_ok": 261,
+   "linkedin_queries": 280,
+   "ats_ok": 3,
+   "observations": 5278
   }
  ]
 }
