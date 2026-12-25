@@ -1,51 +1,51 @@
 {
  "schema": 1,
  "state": "complete",
- "started": "2026-12-24T20:47:25Z",
- "finished": "2026-12-24T20:52:14Z",
- "duration_seconds": 289,
+ "started": "2026-12-25T03:14:39Z",
+ "finished": "2026-12-25T03:15:40Z",
+ "duration_seconds": 62,
  "trigger": "schedule",
- "run_id": "51657216280",
- "run_url": "https://github.com/sup-gaurav/social-impact-job-search/actions/runs/51657216280",
+ "run_id": "51710013072",
+ "run_url": "https://github.com/sup-gaurav/social-impact-job-search/actions/runs/51710013072",
  "secondary_window_used": false,
  "phases": [
   {
    "id": 1,
    "name": "LinkedIn company scans",
    "state": "partial",
-   "started": "2026-12-24T20:47:25Z",
+   "started": "2026-12-25T03:14:39Z",
    "seconds": 0.0,
    "queries": 120,
-   "completed": 117,
+   "completed": 113,
    "window_hours": 30,
-   "company_filter": 24,
-   "keyword_fallback": 96,
+   "company_filter": 33,
+   "keyword_fallback": 87,
    "attempted": 120,
    "outcomes": {
-    "ok": 117,
-    "throttled": 3
+    "ok": 113,
+    "throttled": 7
    }
   },
   {
    "id": 2,
    "name": "LinkedIn skill searches",
    "state": "partial",
-   "started": "2026-12-24T20:47:25Z",
+   "started": "2026-12-25T03:14:39Z",
    "seconds": 0.0,
    "queries": 20,
-   "completed": 16,
+   "completed": 17,
    "window_hours": 30,
    "attempted": 20,
    "outcomes": {
-    "throttled": 4,
-    "ok": 16
+    "ok": 17,
+    "throttled": 3
    }
   },
   {
    "id": 3,
    "name": "Naukri.com",
    "state": "manual",
-   "started": "2026-12-24T20:51:02Z",
+   "started": "2026-12-25T03:14:55Z",
    "seconds": 0.4,
    "source_state": "interaction_required",
    "http": 406,
@@ -55,21 +55,21 @@
    "id": 4,
    "name": "Career-portal (ATS) checks",
    "state": "partial",
-   "started": "2026-12-24T20:51:02Z",
-   "seconds": 49.8,
+   "started": "2026-12-25T03:14:56Z",
+   "seconds": 42.1,
    "portals": 6,
-   "responded": 2,
+   "responded": 3,
    "reliefweb": "not_configured"
   },
   {
    "id": 5,
    "name": "Deduplication, enrichment and ranking",
    "state": "ok",
-   "started": "2026-12-24T20:51:52Z",
-   "seconds": 22.5,
-   "unique_roles": 111,
+   "started": "2026-12-25T03:15:38Z",
+   "seconds": 2.4,
+   "unique_roles": 103,
    "descriptions": {
-    "read": 34,
+    "read": 7,
     "failed": 0,
     "unread": 0
    }
@@ -78,7 +78,7 @@
    "id": 6,
    "name": "Scoring, top-10 digest and publication",
    "state": "ok",
-   "started": "2026-12-24T20:52:14Z",
+   "started": "2026-12-25T03:15:40Z",
    "seconds": 0.0
   }
  ],
@@ -97,39 +97,39 @@
   },
   "linkedin": {
    "details": {
-    "read": 34,
+    "read": 7,
     "failed": 0,
     "unread": 0
    },
    "id_refresh": {
-    "attempted": 10,
-    "refreshed": 9,
+    "attempted": 2,
+    "refreshed": 1,
     "stopped": "HTTP 429"
    },
    "queries": 140,
-   "ok": 133,
-   "capped": 109,
-   "throttle_events": 65,
+   "ok": 130,
+   "capped": 99,
+   "throttle_events": 53,
    "aborted": false,
-   "requests": 423,
+   "requests": 356,
    "state": "partial"
   },
   "ats": {
    "configured": 6,
-   "ok": 2,
+   "ok": 3,
    "state": "partial"
   }
  },
  "funnel": {
-  "irrelevant_titles": 1110,
+  "irrelevant_titles": 1229,
   "qualified_primary_before_supplement": 11,
-  "observations": 2513,
-  "roles_in_archive": 763,
-  "published": 107,
-  "dropped_low_relevance": 656,
-  "qualified_total": 63,
+  "observations": 2334,
+  "roles_in_archive": 773,
+  "published": 109,
+  "dropped_low_relevance": 664,
+  "qualified_total": 64,
   "qualified_primary": 12,
-  "qualified_secondary": 27,
+  "qualified_secondary": 28,
   "tier1_primary": 0,
   "tier2_primary": 7,
   "tier3_primary": 5
@@ -239,7 +239,7 @@
    "window_hours": 30,
    "state": "ok",
    "pages": 2,
-   "returned": 2,
+   "returned": 1,
    "capped": false
   },
   {
@@ -342,10 +342,8 @@
    "employer_id": "samagra-transforming-governance",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 1,
-   "returned": 0,
-   "capped": false
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C12",
@@ -501,10 +499,8 @@
    "employer_id": "abt-global",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 1,
-   "returned": 0,
-   "capped": false
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C20",
@@ -629,136 +625,179 @@
    "id": "C26",
    "kind": "company",
    "label": "UNICEF",
-   "keywords": "\"UNICEF\" AND (\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\")",
+   "keywords": "\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\"",
    "location": "India",
-   "mode": "keyword",
+   "mode": "company_filter",
+   "company_names": [
+    "UNICEF",
+    "UNICEF India"
+   ],
    "employer_id": "unicef",
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C27",
    "kind": "company",
    "label": "UNFPA",
-   "keywords": "\"UNFPA\" AND (\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\")",
+   "keywords": "\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\"",
    "location": "India",
-   "mode": "keyword",
+   "mode": "company_filter",
+   "company_names": [
+    "United Nations Population Fund (UNFPA)"
+   ],
    "employer_id": "unfpa",
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C28",
    "kind": "company",
    "label": "UN Women",
-   "keywords": "\"UN Women\" AND (\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\")",
+   "keywords": "\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\"",
    "location": "India",
-   "mode": "keyword",
+   "mode": "company_filter",
+   "company_names": [
+    "UN Women",
+    "UN Women UK",
+    "UN Women Arab States",
+    "UN Women Italy",
+    "UN Women Asia and the Pacific"
+   ],
    "employer_id": "un-women",
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C29",
    "kind": "company",
    "label": "World Health Organization",
-   "keywords": "\"WHO\" AND (\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\")",
+   "keywords": "\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\"",
    "location": "India",
-   "mode": "keyword",
+   "mode": "company_filter",
+   "company_names": [
+    "World Health Organization"
+   ],
    "employer_id": "world-health-organization",
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C30",
    "kind": "company",
    "label": "International Labour Organization",
-   "keywords": "\"International Labour Organization\" AND (\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\")",
+   "keywords": "\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\"",
    "location": "India",
-   "mode": "keyword",
+   "mode": "company_filter",
+   "company_names": [
+    "International Labour Organization",
+    "International Labour Organization Cairo Office",
+    "International labour organization",
+    "International Labour Organization",
+    "International Labour Organization Cairo منظمة العمل الدولية"
+   ],
    "employer_id": "international-labour-organization",
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C31",
    "kind": "company",
    "label": "UNESCO",
-   "keywords": "\"UNESCO\" AND (\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\")",
+   "keywords": "\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\"",
    "location": "India",
-   "mode": "keyword",
+   "mode": "company_filter",
+   "company_names": [
+    "UNESCO",
+    "UNESCO India",
+    "Unesco"
+   ],
    "employer_id": "unesco",
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C32",
    "kind": "company",
    "label": "World Food Programme",
-   "keywords": "\"World Food Programme\" AND (\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\")",
+   "keywords": "\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\"",
    "location": "India",
-   "mode": "keyword",
+   "mode": "company_filter",
+   "company_names": [
+    "World Food Programme",
+    "World Food Programme Africa",
+    "UN World Food Programme WFP",
+    "World Food Programme (WFP) Careers",
+    "United Nations World Food Programme"
+   ],
    "employer_id": "world-food-programme",
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C33",
    "kind": "company",
    "label": "UNOPS",
-   "keywords": "\"UNOPS\" AND (\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\")",
+   "keywords": "\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\"",
    "location": "India",
-   "mode": "keyword",
+   "mode": "company_filter",
+   "company_names": [
+    "UNOPS"
+   ],
    "employer_id": "unops",
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C34",
    "kind": "company",
    "label": "FAO",
-   "keywords": "\"FAO\" AND (\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\")",
+   "keywords": "\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\"",
    "location": "India",
-   "mode": "keyword",
+   "mode": "company_filter",
+   "company_names": [
+    "FAO",
+    "FAO"
+   ],
    "employer_id": "fao",
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C35",
@@ -1010,8 +1049,10 @@
    "employer_id": "ai-access-initiative-2ai",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C52",
@@ -1053,10 +1094,8 @@
    "employer_id": "bharti-airtel-foundation",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C55",
@@ -1188,10 +1227,8 @@
    "employer_id": "j-pal-south-asia",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C64",
@@ -1518,10 +1555,8 @@
    "employer_id": "aga-khan-foundation",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C86",
@@ -1548,10 +1583,8 @@
    "employer_id": "antara-foundation",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C88",
@@ -1608,8 +1641,10 @@
    "employer_id": "udhyam-learning-foundation",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C92",
@@ -1861,8 +1896,10 @@
    "employer_id": "axis-bank-foundation",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C109",
@@ -1949,10 +1986,8 @@
    "employer_id": "anil-agarwal-foundation",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C115",
@@ -2053,8 +2088,10 @@
    "employer_id": null,
    "set": "Government Advisory, PMU & Public Policy",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S02",
@@ -2093,10 +2130,8 @@
    "employer_id": null,
    "set": "Government Advisory, PMU & Public Policy",
    "window_hours": 30,
-   "state": "ok",
-   "pages": 4,
-   "returned": 40,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "S05",
@@ -2149,10 +2184,8 @@
    "employer_id": null,
    "set": "Livelihoods, Skilling, Rural Development & Gender",
    "window_hours": 30,
-   "state": "ok",
-   "pages": 4,
-   "returned": 40,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "S09",
@@ -2205,10 +2238,8 @@
    "employer_id": null,
    "set": "Public Health, CSR & Social Impact Programs",
    "window_hours": 30,
-   "state": "ok",
-   "pages": 4,
-   "returned": 40,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "S13",
@@ -2233,8 +2264,10 @@
    "employer_id": null,
    "set": "Public Health, CSR & Social Impact Programs",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S15",
@@ -2259,8 +2292,10 @@
    "employer_id": null,
    "set": "MEL, MIS Dashboards, AI for Social Impact & Grants/Partnerships",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S17",
@@ -2285,8 +2320,10 @@
    "employer_id": null,
    "set": "MEL, MIS Dashboards, AI for Social Impact & Grants/Partnerships",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S19",
@@ -2331,7 +2368,7 @@
    "error": "Throttled: HTTP 429",
    "name": "Gates Foundation",
    "type": "workday",
-   "requests": 4,
+   "requests": 2,
    "previously_verified": true
   },
   "path": {
@@ -2343,17 +2380,18 @@
    "previously_verified": true
   },
   "wri-india": {
-   "state": "error",
-   "error": "Throttled: HTTP 429",
+   "state": "ok",
+   "returned": 2,
+   "seconds": 16.9,
    "name": "World Resources Institute India",
    "type": "workday",
-   "requests": 5,
+   "requests": 10,
    "previously_verified": true
   },
   "ai-access-initiative-2ai": {
    "state": "ok",
    "returned": 5,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "name": "AI Access Initiative (2AI)",
    "type": "greenhouse",
    "requests": 1,
@@ -2362,7 +2400,7 @@
   "acumen": {
    "state": "ok",
    "returned": 3,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "name": "Acumen",
    "type": "greenhouse",
    "requests": 1,
@@ -2568,6 +2606,17 @@
    "linkedin_queries": 140,
    "ats_ok": 2,
    "observations": 2513
+  },
+  {
+   "started": "2026-12-25T03:14:39Z",
+   "duration_seconds": 62,
+   "trigger": "schedule",
+   "qualified_primary": 12,
+   "qualified_secondary": 28,
+   "linkedin_ok": 130,
+   "linkedin_queries": 140,
+   "ats_ok": 3,
+   "observations": 2334
   }
  ]
 }
