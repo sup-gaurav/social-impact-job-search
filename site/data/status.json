@@ -1,67 +1,68 @@
 {
  "schema": 1,
  "state": "complete",
- "started": "2026-12-25T20:40:35Z",
- "finished": "2026-12-25T21:27:04Z",
- "duration_seconds": 2789,
+ "started": "2026-12-26T03:09:44Z",
+ "finished": "2026-12-26T03:52:33Z",
+ "duration_seconds": 2570,
  "trigger": "schedule",
- "run_id": "51838946929",
- "run_url": "https://github.com/sup-gaurav/social-impact-job-search/actions/runs/51838946929",
+ "run_id": "51883011109",
+ "run_url": "https://github.com/sup-gaurav/social-impact-job-search/actions/runs/51883011109",
  "secondary_window_used": true,
  "phases": [
   {
    "id": 1,
    "name": "LinkedIn company scans",
    "state": "partial",
-   "started": "2026-12-25T20:40:35Z",
+   "started": "2026-12-26T03:09:44Z",
    "seconds": 0.0,
    "queries": 120,
-   "completed": 115,
+   "completed": 111,
    "window_hours": 30,
-   "company_filter": 34,
-   "keyword_fallback": 86,
+   "company_filter": 39,
+   "keyword_fallback": 81,
    "attempted": 120,
    "outcomes": {
-    "ok": 115,
-    "throttled": 5
+    "ok": 111,
+    "throttled": 9
    }
   },
   {
    "id": 2,
    "name": "LinkedIn skill searches",
    "state": "partial",
-   "started": "2026-12-25T20:40:35Z",
+   "started": "2026-12-26T03:09:44Z",
    "seconds": 0.0,
    "queries": 20,
-   "completed": 15,
+   "completed": 16,
    "window_hours": 30,
    "attempted": 20,
    "outcomes": {
-    "ok": 15,
-    "throttled": 5
+    "ok": 16,
+    "throttled": 4
    }
   },
   {
    "id": "2b",
    "name": "Secondary window (72h) volume supplement",
    "state": "partial",
-   "started": "2026-12-25T20:47:10Z",
-   "seconds": 2335.2,
+   "started": "2026-12-26T03:11:59Z",
+   "seconds": 2401.0,
    "reason": "only 4 roles cleared the threshold in 30h",
    "queries": 140,
-   "completed": 135,
-   "attempted": 140,
+   "completed": 107,
+   "attempted": 114,
    "outcomes": {
-    "ok": 135,
-    "throttled": 5
+    "ok": 107,
+    "throttled": 7,
+    "skipped_budget": 26
    }
   },
   {
    "id": 3,
    "name": "Naukri.com",
    "state": "manual",
-   "started": "2026-12-25T21:26:05Z",
-   "seconds": 0.4,
+   "started": "2026-12-26T03:51:59Z",
+   "seconds": 0.3,
    "source_state": "interaction_required",
    "http": 406,
    "note": "Naukri requires an interactive check for automated search; use the launcher links"
@@ -70,21 +71,21 @@
    "id": 4,
    "name": "Career-portal (ATS) checks",
    "state": "partial",
-   "started": "2026-12-25T21:26:06Z",
-   "seconds": 46.0,
+   "started": "2026-12-26T03:52:00Z",
+   "seconds": 33.3,
    "portals": 6,
-   "responded": 3,
+   "responded": 2,
    "reliefweb": "not_configured"
   },
   {
    "id": 5,
    "name": "Deduplication, enrichment and ranking",
    "state": "ok",
-   "started": "2026-12-25T21:26:52Z",
-   "seconds": 12.7,
-   "unique_roles": 195,
+   "started": "2026-12-26T03:52:33Z",
+   "seconds": 0.3,
+   "unique_roles": 194,
    "descriptions": {
-    "read": 56,
+    "read": 40,
     "failed": 0,
     "unread": 0
    }
@@ -93,7 +94,7 @@
    "id": 6,
    "name": "Scoring, top-10 digest and publication",
    "state": "ok",
-   "started": "2026-12-25T21:27:04Z",
+   "started": "2026-12-26T03:52:33Z",
    "seconds": 0.0
   }
  ],
@@ -112,42 +113,41 @@
   },
   "linkedin": {
    "details": {
-    "read": 56,
+    "read": 40,
     "failed": 0,
     "unread": 0
    },
    "id_refresh": {
-    "attempted": 6,
-    "refreshed": 5,
-    "stopped": "HTTP 429"
+    "attempted": 0,
+    "refreshed": 0
    },
    "queries": 280,
-   "ok": 265,
-   "capped": 198,
-   "throttle_events": 140,
+   "ok": 234,
+   "capped": 157,
+   "throttle_events": 134,
    "aborted": false,
-   "requests": 825,
+   "requests": 699,
    "state": "partial"
   },
   "ats": {
    "configured": 6,
-   "ok": 3,
+   "ok": 2,
    "state": "partial"
   }
  },
  "funnel": {
-  "irrelevant_titles": 2544,
+  "irrelevant_titles": 2387,
   "qualified_primary_before_supplement": 4,
-  "observations": 4645,
-  "roles_in_archive": 860,
-  "published": 114,
-  "dropped_low_relevance": 746,
-  "qualified_total": 65,
+  "observations": 3857,
+  "roles_in_archive": 901,
+  "published": 113,
+  "dropped_low_relevance": 788,
+  "qualified_total": 64,
   "qualified_primary": 4,
-  "qualified_secondary": 22,
+  "qualified_secondary": 19,
   "tier1_primary": 0,
-  "tier2_primary": 1,
-  "tier3_primary": 3
+  "tier2_primary": 0,
+  "tier3_primary": 4
  },
  "queries": [
   {
@@ -252,8 +252,10 @@
    "employer_id": "boston-consulting-group",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C07",
@@ -839,76 +841,107 @@
    "id": "C36",
    "kind": "company",
    "label": "British Council",
-   "keywords": "\"British Council\" AND (\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\")",
+   "keywords": "\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\"",
    "location": "India",
-   "mode": "keyword",
+   "mode": "company_filter",
+   "company_names": [
+    "British Council",
+    "British Council",
+    "British Council for Offices",
+    "British Council IELTS (International English Language Testing System)",
+    "British Council, New Delhi, India"
+   ],
    "employer_id": "british-council",
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C37",
    "kind": "company",
    "label": "Asian Infrastructure Investment Bank",
-   "keywords": "\"AIIB\" AND (\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\")",
+   "keywords": "\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\"",
    "location": "India",
-   "mode": "keyword",
+   "mode": "company_filter",
+   "company_names": [
+    "Asian Infrastructure Investment Bank (AIIB)"
+   ],
    "employer_id": "aiib",
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C38",
    "kind": "company",
    "label": "Gates Foundation",
-   "keywords": "\"Gates Foundation\" AND (\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\")",
+   "keywords": "\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\"",
    "location": "India",
-   "mode": "keyword",
+   "mode": "company_filter",
+   "company_names": [
+    "Gates Foundation",
+    "Bill & Melinda Gates Foundation Visitor Center",
+    "Agri Business Systems International (ASI) - A Melinda Bill Gates Foundation Initiative",
+    "Olami Gates Foundation",
+    "Zion Gates Foundation"
+   ],
    "employer_id": "gates-foundation",
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C39",
    "kind": "company",
    "label": "Tata Trusts",
-   "keywords": "\"Tata Trusts\" AND (\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\")",
+   "keywords": "\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\"",
    "location": "India",
-   "mode": "keyword",
+   "mode": "company_filter",
+   "company_names": [
+    "Tata Trusts",
+    "Himmotthan Society ( An initiative of TATA TRUSTS )",
+    "CInI - Collectives for Integrated Livelihood Initiatives, Tata Trusts",
+    "Kalike - an initiative of Tata Trusts",
+    "Centre for Microfinance and Livelihood (CML) - Associate Organisation of Tata Trusts"
+   ],
    "employer_id": "tata-trusts",
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C40",
    "kind": "company",
    "label": "Reliance Foundation",
-   "keywords": "\"Reliance Foundation\" AND (\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\")",
+   "keywords": "\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\"",
    "location": "India",
-   "mode": "keyword",
+   "mode": "company_filter",
+   "company_names": [
+    "Reliance Foundation",
+    "Reliance Foundation Hospitals",
+    "Reliance Foundation Sports",
+    "Reliance Foundation Young Champs",
+    "Sir H.N. Reliance Foundation Hospital & Research Centre"
+   ],
    "employer_id": "reliance-foundation",
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C41",
@@ -1158,10 +1191,8 @@
    "employer_id": "dasra",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C58",
@@ -1188,10 +1219,8 @@
    "employer_id": "social-alpha",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C60",
@@ -1293,10 +1322,8 @@
    "employer_id": "clinton-health-access-initiative",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C67",
@@ -1308,10 +1335,8 @@
    "employer_id": "jhpiego",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C68",
@@ -1368,10 +1393,8 @@
    "employer_id": "educate-girls",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C72",
@@ -1668,10 +1691,8 @@
    "employer_id": "udhyam-learning-foundation",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C92",
@@ -1713,10 +1734,8 @@
    "employer_id": "haqdarshak",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C95",
@@ -1803,10 +1822,8 @@
    "employer_id": "ceew",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C101",
@@ -1938,8 +1955,10 @@
    "employer_id": "sbi-foundation",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C110",
@@ -1981,8 +2000,10 @@
    "employer_id": "hindustan-unilever-foundation",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C113",
@@ -2054,8 +2075,10 @@
    "employer_id": "wipro-foundation",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C118",
@@ -2125,8 +2148,10 @@
    "employer_id": null,
    "set": "Government Advisory, PMU & Public Policy",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S03",
@@ -2151,8 +2176,10 @@
    "employer_id": null,
    "set": "Government Advisory, PMU & Public Policy",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S05",
@@ -2163,10 +2190,8 @@
    "employer_id": null,
    "set": "Government Advisory, PMU & Public Policy",
    "window_hours": 30,
-   "state": "ok",
-   "pages": 4,
-   "returned": 40,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "S06",
@@ -2205,10 +2230,8 @@
    "employer_id": null,
    "set": "Livelihoods, Skilling, Rural Development & Gender",
    "window_hours": 30,
-   "state": "ok",
-   "pages": 4,
-   "returned": 40,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "S09",
@@ -2287,10 +2310,8 @@
    "employer_id": null,
    "set": "Public Health, CSR & Social Impact Programs",
    "window_hours": 30,
-   "state": "ok",
-   "pages": 4,
-   "returned": 40,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "S15",
@@ -2301,8 +2322,10 @@
    "employer_id": null,
    "set": "Public Health, CSR & Social Impact Programs",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S16",
@@ -2369,8 +2392,10 @@
    "employer_id": null,
    "set": "MEL, MIS Dashboards, AI for Social Impact & Grants/Partnerships",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S01",
@@ -2437,8 +2462,10 @@
    "employer_id": null,
    "set": "Government Advisory, PMU & Public Policy",
    "window_hours": 72,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S06",
@@ -2477,8 +2504,10 @@
    "employer_id": null,
    "set": "Livelihoods, Skilling, Rural Development & Gender",
    "window_hours": 72,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S09",
@@ -2643,10 +2672,8 @@
    "employer_id": null,
    "set": "MEL, MIS Dashboards, AI for Social Impact & Grants/Partnerships",
    "window_hours": 72,
-   "state": "ok",
-   "pages": 4,
-   "returned": 40,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C01",
@@ -2661,10 +2688,8 @@
    "employer_id": "pwc-india",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 5,
-   "capped": false
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C02",
@@ -2874,8 +2899,8 @@
    "set": null,
    "window_hours": 72,
    "state": "ok",
-   "pages": 2,
-   "returned": 3,
+   "pages": 1,
+   "returned": 0,
    "capped": false
   },
   {
@@ -3339,74 +3364,107 @@
    "id": "C36",
    "kind": "company",
    "label": "British Council",
-   "keywords": "\"British Council\" AND (\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\")",
+   "keywords": "\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\"",
    "location": "India",
-   "mode": "keyword",
+   "mode": "company_filter",
+   "company_names": [
+    "British Council",
+    "British Council",
+    "British Council for Offices",
+    "British Council IELTS (International English Language Testing System)",
+    "British Council, New Delhi, India"
+   ],
    "employer_id": "british-council",
    "set": null,
    "window_hours": 72,
    "state": "ok",
    "pages": 2,
-   "returned": 20,
-   "capped": true
+   "returned": 2,
+   "capped": false
   },
   {
    "id": "C37",
    "kind": "company",
    "label": "Asian Infrastructure Investment Bank",
-   "keywords": "\"AIIB\" AND (\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\")",
+   "keywords": "\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\"",
    "location": "India",
-   "mode": "keyword",
+   "mode": "company_filter",
+   "company_names": [
+    "Asian Infrastructure Investment Bank (AIIB)"
+   ],
    "employer_id": "aiib",
    "set": null,
    "window_hours": 72,
    "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C38",
    "kind": "company",
    "label": "Gates Foundation",
-   "keywords": "\"Gates Foundation\" AND (\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\")",
+   "keywords": "\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\"",
    "location": "India",
-   "mode": "keyword",
+   "mode": "company_filter",
+   "company_names": [
+    "Gates Foundation",
+    "Bill & Melinda Gates Foundation Visitor Center",
+    "Agri Business Systems International (ASI) - A Melinda Bill Gates Foundation Initiative",
+    "Olami Gates Foundation",
+    "Zion Gates Foundation"
+   ],
    "employer_id": "gates-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C39",
    "kind": "company",
    "label": "Tata Trusts",
-   "keywords": "\"Tata Trusts\" AND (\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\")",
+   "keywords": "\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\"",
    "location": "India",
-   "mode": "keyword",
+   "mode": "company_filter",
+   "company_names": [
+    "Tata Trusts",
+    "Himmotthan Society ( An initiative of TATA TRUSTS )",
+    "CInI - Collectives for Integrated Livelihood Initiatives, Tata Trusts",
+    "Kalike - an initiative of Tata Trusts",
+    "Centre for Microfinance and Livelihood (CML) - Associate Organisation of Tata Trusts"
+   ],
    "employer_id": "tata-trusts",
    "set": null,
    "window_hours": 72,
    "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C40",
    "kind": "company",
    "label": "Reliance Foundation",
-   "keywords": "\"Reliance Foundation\" AND (\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\")",
+   "keywords": "\"PMU\" OR \"government advisory\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"CSR\" OR \"social impact\" OR \"MEL\"",
    "location": "India",
-   "mode": "keyword",
+   "mode": "company_filter",
+   "company_names": [
+    "Reliance Foundation",
+    "Reliance Foundation Hospitals",
+    "Reliance Foundation Sports",
+    "Reliance Foundation Young Champs",
+    "Sir H.N. Reliance Foundation Hospital & Research Centre"
+   ],
    "employer_id": "reliance-foundation",
    "set": null,
    "window_hours": 72,
    "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C41",
@@ -3418,8 +3476,10 @@
    "employer_id": "azim-premji-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C42",
@@ -3506,10 +3566,8 @@
    "employer_id": "omidyar-network-india",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C48",
@@ -3956,10 +4014,8 @@
    "employer_id": "population-foundation-of-india",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C78",
@@ -4166,10 +4222,8 @@
    "employer_id": "udhyam-learning-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C92",
@@ -4181,10 +4235,8 @@
    "employer_id": "medha",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C93",
@@ -4211,10 +4263,8 @@
    "employer_id": "haqdarshak",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C95",
@@ -4226,10 +4276,8 @@
    "employer_id": "lend-a-hand-india",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "skipped_budget",
+   "returned": 0
   },
   {
    "id": "C96",
@@ -4241,10 +4289,8 @@
    "employer_id": "nsdc",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "skipped_budget",
+   "returned": 0
   },
   {
    "id": "C97",
@@ -4256,10 +4302,8 @@
    "employer_id": "quality-council-of-india",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "skipped_budget",
+   "returned": 0
   },
   {
    "id": "C98",
@@ -4271,10 +4315,8 @@
    "employer_id": "invest-india",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "skipped_budget",
+   "returned": 0
   },
   {
    "id": "C99",
@@ -4286,10 +4328,8 @@
    "employer_id": "centre-for-policy-research",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "skipped_budget",
+   "returned": 0
   },
   {
    "id": "C100",
@@ -4301,10 +4341,8 @@
    "employer_id": "ceew",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "skipped_budget",
+   "returned": 0
   },
   {
    "id": "C101",
@@ -4316,10 +4354,8 @@
    "employer_id": "observer-research-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "skipped_budget",
+   "returned": 0
   },
   {
    "id": "C102",
@@ -4331,10 +4367,8 @@
    "employer_id": "swaniti-initiative",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "skipped_budget",
+   "returned": 0
   },
   {
    "id": "C103",
@@ -4346,10 +4380,8 @@
    "employer_id": "janaagraha",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "skipped_budget",
+   "returned": 0
   },
   {
    "id": "C104",
@@ -4361,7 +4393,7 @@
    "employer_id": "pahle-india-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "throttled",
+   "state": "skipped_budget",
    "returned": 0
   },
   {
@@ -4374,10 +4406,8 @@
    "employer_id": "wri-india",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "skipped_budget",
+   "returned": 0
   },
   {
    "id": "C106",
@@ -4389,10 +4419,8 @@
    "employer_id": "hdfc-bank",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "skipped_budget",
+   "returned": 0
   },
   {
    "id": "C107",
@@ -4404,10 +4432,8 @@
    "employer_id": "icici-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "skipped_budget",
+   "returned": 0
   },
   {
    "id": "C108",
@@ -4419,10 +4445,8 @@
    "employer_id": "axis-bank-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "skipped_budget",
+   "returned": 0
   },
   {
    "id": "C109",
@@ -4434,10 +4458,8 @@
    "employer_id": "sbi-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "skipped_budget",
+   "returned": 0
   },
   {
    "id": "C110",
@@ -4449,10 +4471,8 @@
    "employer_id": "kotak-education-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "skipped_budget",
+   "returned": 0
   },
   {
    "id": "C111",
@@ -4464,10 +4484,8 @@
    "employer_id": "itc-limited",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "skipped_budget",
+   "returned": 0
   },
   {
    "id": "C112",
@@ -4479,10 +4497,8 @@
    "employer_id": "hindustan-unilever-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "skipped_budget",
+   "returned": 0
   },
   {
    "id": "C113",
@@ -4494,10 +4510,8 @@
    "employer_id": "mahindra-and-mahindra",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "skipped_budget",
+   "returned": 0
   },
   {
    "id": "C114",
@@ -4509,10 +4523,8 @@
    "employer_id": "anil-agarwal-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "skipped_budget",
+   "returned": 0
   },
   {
    "id": "C115",
@@ -4524,10 +4536,8 @@
    "employer_id": "jsw-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "skipped_budget",
+   "returned": 0
   },
   {
    "id": "C116",
@@ -4539,10 +4549,8 @@
    "employer_id": "adani-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "skipped_budget",
+   "returned": 0
   },
   {
    "id": "C117",
@@ -4554,10 +4562,8 @@
    "employer_id": "wipro-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "skipped_budget",
+   "returned": 0
   },
   {
    "id": "C118",
@@ -4569,10 +4575,8 @@
    "employer_id": "tech-mahindra-foundation",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "skipped_budget",
+   "returned": 0
   },
   {
    "id": "C119",
@@ -4584,10 +4588,8 @@
    "employer_id": "bajaj-finserv",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "skipped_budget",
+   "returned": 0
   },
   {
    "id": "C120",
@@ -4599,10 +4601,8 @@
    "employer_id": "godrej-industries",
    "set": null,
    "window_hours": 72,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "skipped_budget",
+   "returned": 0
   }
  ],
  "ats": {
@@ -4631,18 +4631,17 @@
    "previously_verified": true
   },
   "wri-india": {
-   "state": "ok",
-   "returned": 2,
-   "seconds": 20.4,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "World Resources Institute India",
    "type": "workday",
-   "requests": 10,
+   "requests": 2,
    "previously_verified": true
   },
   "ai-access-initiative-2ai": {
    "state": "ok",
    "returned": 5,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "name": "AI Access Initiative (2AI)",
    "type": "greenhouse",
    "requests": 1,
@@ -4651,7 +4650,7 @@
   "acumen": {
    "state": "ok",
    "returned": 3,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "name": "Acumen",
    "type": "greenhouse",
    "requests": 1,
@@ -4890,6 +4889,17 @@
    "linkedin_queries": 280,
    "ats_ok": 3,
    "observations": 4645
+  },
+  {
+   "started": "2026-12-26T03:09:44Z",
+   "duration_seconds": 2570,
+   "trigger": "schedule",
+   "qualified_primary": 4,
+   "qualified_secondary": 19,
+   "linkedin_ok": 234,
+   "linkedin_queries": 280,
+   "ats_ok": 2,
+   "observations": 3857
   }
  ]
 }
