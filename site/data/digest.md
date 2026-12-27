@@ -1,36 +1,36 @@
-# Top 10 government advisory & development roles
+# Top 10 public-sector, programme & development roles
 
-Scan finished 27 Dec 2026, 15:56 IST. Window: last 72 hours. 9 roles cleared the threshold in the last 30 hours. Tier 1: 0 · Tier 2: 3 · Tier 3: 6.
+Scan finished 27 Dec 2026, 20:54 IST. Window: last 30 hours. 19 roles cleared the threshold in the last 30 hours. Tier 1: 1 · Tier 2: 12 · Tier 3: 6.
 
-1. **Manager - CSR Fundraising** · Filo · Delhi NCR
-   Score 79 · Tier 2 · 22h ago · fresh, single source · Be among the first 25 applicants
+1. **Deputy Director, Family Health** · Gates Foundation · Delhi NCR
+   Score 90 · Tier 1 · 6h ago · verified fresh · Public health & nutrition · Over 200 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4490788330) · [Listing](https://www.linkedin.com/jobs/view/4490788330)
+2. **Manager - Urban Governance & Development** · Pravi · Ahmedabad
+   Score 86 · Tier 2 · 5h ago · verified fresh · Climate, ESG & urban · Be among the first 25 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4504725768) · [Listing](https://www.linkedin.com/jobs/view/4504725768)
+3. **Lead Poisoning Surveillance Coordinator, Gujarat** · Vital Strategies · Other India
+   Score 80 · Tier 2 · 2h ago · verified fresh · MEL, MIS, research & insights · 156 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4474767537) · [Listing](https://www.linkedin.com/jobs/view/4474767537)
+4. **Manager** · HBTU TBI Foundation · Other India
+   Score 80 · Tier 2 · 2h ago · verified fresh · General management · Be among the first 25 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4505523533) · [Listing](https://www.linkedin.com/jobs/view/4505523533)
+5. **Fundraising Assistant** · SGJSS - Shree Guru Jambeshwar Sewa Sansthan · Jaipur
+   Score 80 · Tier 2 · 10h ago · verified fresh · CSR, partnerships & fundraising · Be among the first 25 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4506629409) · [Listing](https://www.linkedin.com/jobs/view/4506629409)
+6. **Manager - CSR Fundraising** · Filo · Delhi NCR
+   Score 79 · Tier 2 · 27h ago · fresh, single source · CSR, partnerships & fundraising · 25 applicants
    [Apply](https://www.linkedin.com/jobs/view/4505286650) · [Listing](https://www.linkedin.com/jobs/view/4505286650)
-2. **Corporate Social Responsibility Coordinator** · Society For Social Action & Mobilization For Better Human Amenities & Awareness (SAMBHAW) · Other India
-   Score 79 · Tier 2 · 27h ago · fresh, single source · 26 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4504290592) · [Listing](https://www.linkedin.com/jobs/view/4504290592)
-3. **AVP – India Corporate Social Responsibility and Citizenship Programs (L11)** · Synchrony · Hyderabad
-   Score 78 · Tier 2 · 24h ago · fresh, single source · Be among the first 25 applicants
+7. **Managing Consultant, Socioeconomic** · ERM · Delhi NCR
+   Score 77 · Tier 2 · 11h ago · verified fresh · Policy & government relations · Be among the first 25 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4504711990) · [Listing](https://www.linkedin.com/jobs/view/4504711990)
+8. **Managing Consultant, Socioeconomic** · ERM · Delhi NCR
+   Score 77 · Tier 2 · 11h ago · verified fresh · Policy & government relations · Be among the first 25 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4504711990) · [Listing](https://www.linkedin.com/jobs/view/4504711990)
+9. **Managing Consultant, Socioeconomic** · ERM · Bengaluru
+   Score 76 · Tier 2 · 11h ago · verified fresh · Policy & government relations · Be among the first 25 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4504729205) · [Listing](https://www.linkedin.com/jobs/view/4504729205)
+10. **AVP – India Corporate Social Responsibility and Citizenship Programs (L11)** · Synchrony · Hyderabad
+   Score 76 · Tier 2 · 29h ago · fresh, single source · CSR, partnerships & fundraising · 98 applicants
    [Apply](https://www.linkedin.com/jobs/view/4506382901) · [Listing](https://www.linkedin.com/jobs/view/4506382901)
-4. **Business Development and CSR Partnership** · SocialAngel · Delhi NCR
-   Score 72 · Tier 3 · 27h ago · fresh, single source · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4504682550) · [Listing](https://www.linkedin.com/jobs/view/4504682550)
-5. **Manager - CSR** · Sterlite Electric · Other India
-   Score 72 · Tier 3 · 48h ago · recent · Over 200 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4473671250) · [Listing](https://www.linkedin.com/jobs/view/4473671250)
-6. **Field Sales Executive – Corporate CSR & Fundraising** · Self-employed · Delhi NCR
-   Score 70 · Tier 3 · 2d ago · recent · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4504975590) · [Listing](https://www.linkedin.com/jobs/view/4504975590)
-7. **Market Insights Manager** · USP · Hyderabad
-   Score 69 · Tier 3 · 2h ago · verified fresh · Over 200 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4474313745) · [Listing](https://www.linkedin.com/jobs/view/4474313745)
-8. **University Partnership Head- Edtech/ Education** · Aimlay Pvt Ltd ( Recruitment ) · Delhi NCR
-   Score 69 · Tier 3 · 29h ago · fresh, single source · 66 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4505278400) · [Listing](https://www.linkedin.com/jobs/view/4505278400)
-9. **Deputy Team Leader-Public Health** · India Health Action Trust · Bhopal
-   Score 68 · Tier 3 · 2d ago · recent · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4505229486) · [Listing](https://www.linkedin.com/jobs/view/4505229486)
-10. **Government Partnerships Manager** · Filo · Bhubaneswar
-   Score 67 · Tier 3 · 22h ago · fresh, single source · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4504992636) · [Listing](https://www.linkedin.com/jobs/view/4504992636)
 
-Coverage: LinkedIn 185/280 queries answered, career portals 3/6, ReliefWeb not_configured, Naukri interaction_required.
+Coverage: LinkedIn 141/160 queries answered, career portals 3/6, ReliefWeb not_configured, Naukri interaction_required.
