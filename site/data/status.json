@@ -1,51 +1,51 @@
 {
  "schema": 1,
  "state": "complete",
- "started": "2026-12-27T14:23:42Z",
- "finished": "2026-12-27T15:24:40Z",
- "duration_seconds": 3658,
- "trigger": "manual",
- "run_id": "52114462362",
- "run_url": "https://github.com/sup-gaurav/social-impact-job-search/actions/runs/52114462362",
+ "started": "2026-12-27T17:36:38Z",
+ "finished": "2026-12-27T18:00:10Z",
+ "duration_seconds": 1412,
+ "trigger": "schedule",
+ "run_id": "52141248718",
+ "run_url": "https://github.com/sup-gaurav/social-impact-job-search/actions/runs/52141248718",
  "secondary_window_used": false,
  "phases": [
   {
    "id": 1,
    "name": "LinkedIn company scans",
    "state": "partial",
-   "started": "2026-12-27T14:23:42Z",
+   "started": "2026-12-27T17:36:38Z",
    "seconds": 0.0,
    "queries": 120,
-   "completed": 113,
+   "completed": 118,
    "window_hours": 30,
-   "company_filter": 44,
-   "keyword_fallback": 76,
+   "company_filter": 49,
+   "keyword_fallback": 71,
    "attempted": 120,
    "outcomes": {
-    "ok": 113,
-    "throttled": 7
+    "ok": 118,
+    "throttled": 2
    }
   },
   {
    "id": 2,
    "name": "LinkedIn skill searches",
    "state": "partial",
-   "started": "2026-12-27T14:23:42Z",
+   "started": "2026-12-27T17:36:38Z",
    "seconds": 0.0,
    "queries": 40,
-   "completed": 28,
+   "completed": 33,
    "window_hours": 30,
    "attempted": 40,
    "outcomes": {
-    "ok": 28,
-    "throttled": 12
+    "ok": 33,
+    "throttled": 7
    }
   },
   {
    "id": 3,
    "name": "Naukri.com",
    "state": "manual",
-   "started": "2026-12-27T15:23:55Z",
+   "started": "2026-12-27T17:59:10Z",
    "seconds": 0.6,
    "source_state": "interaction_required",
    "http": 406,
@@ -55,164 +55,160 @@
    "id": 4,
    "name": "Career-portal (ATS) checks",
    "state": "partial",
-   "started": "2026-12-27T15:23:56Z",
-   "seconds": 43.2,
+   "started": "2026-12-27T17:59:10Z",
+   "seconds": 56.9,
    "portals": 6,
-   "responded": 3,
+   "responded": 4,
    "reliefweb": "not_configured"
   },
   {
    "id": 5,
    "name": "Deduplication, enrichment and ranking",
    "state": "partial",
-   "started": "2026-12-27T15:24:39Z",
-   "seconds": 0.3,
-   "unique_roles": 193,
+   "started": "2026-12-27T18:00:07Z",
+   "seconds": 3.0,
+   "unique_roles": 203,
    "descriptions": {
-    "read": 250,
-    "failed": 6,
-    "unread": 209
+    "read": 249,
+    "failed": 2,
+    "unread": 0
    }
   },
   {
    "id": 6,
    "name": "Scoring, top-10 digest and publication",
    "state": "ok",
-   "started": "2026-12-27T15:24:40Z",
+   "started": "2026-12-27T18:00:10Z",
    "seconds": 0.0
   }
  ],
  "skipped_titles": [
   "Actuarial Program Strategist -UNDP-Milliman Global Actuarial Initiative (GAIN) · Milliman India",
-  "Department Chair - Informatics and Data Management · National Cancer Research Foundation (NCRF)",
+  "Founder · Namo Rojgar",
   "Consultant / Sr. Consultant - Irrigation and Water Resources · Pravi",
   "Quality & Performance Squad Leader · Infosys",
-  "Research Assistant · स्वरोज़गारी",
-  "Academic &amp;amp; Career Counselor - Reentry &amp;amp; Healing Hub · YMCA of the USA",
   "Head Research · Adani Enterprises Limited",
-  "Heat Resilience Architect · Mahila Housing Trust",
-  "Associate Product Manager/Product Manager (Reference Standards) · USP",
-  "Transitions - Senior Manager · State Street",
-  "Government Relation · Manohar Bhoot and Co",
+  "Academic &amp;amp; Career Counselor - Reentry &amp;amp; Healing Hub · YMCA of the USA",
   "Sector Specialist · YES BANK",
   "Market Insights Manager · USP",
-  "Founder · Namo Rojgar",
+  "Transitions - Senior Manager · State Street",
   "Head - PMAG · Adani Natural Resources",
-  "Professional Services Manager · OpenGov Inc.",
-  "Department Chair - Omics Platforms · National Cancer Research Foundation (NCRF)",
-  "तालुका विकास अधिकारी · Jan Arogya Jeevan Society",
-  "Manager- Transitions - GO/JC/5155/2026 · Golden Opportunities",
-  "Technical Delivery Manager · Kumaran Systems",
-  "Transition Services Leader · General Mills",
+  "Heat Resilience Architect · Mahila Housing Trust",
   "Senior Consultant- Responsible Consumption · WSP in India",
-  "Practice Development Manager, Ortho Raipur · Align Technology",
-  "Senior Developer Relations Manager · NVIDIA",
   "Manager · Mount Talent Consulting Pvt Ltd.",
-  "PMAG Head · Adani Energy Solutions Ltd.",
-  "DOMAIN CONSULTANT L3 · Wipro",
-  "Information Security Manager · Clearwater Analytics",
-  "Enterprise Solutions GCC Industry Principal · Infosys",
-  "Platform Associate · Entrepreneurs First",
-  "Director · ECI",
-  "Director Of Engineering - Intelligence Platform & Applications · Truveta",
-  "Deployment Strategist · Databricks",
-  "AI expert in Health care · Skillstango",
-  "AI Governance · Infosys",
-  "Executive Assisatant · Edunet Foundation",
-  "Regional Process Manager · Google",
-  "Assistant Vice President · EXL",
-  "Vice President of Investment · GoodSpace AI",
-  "Lead Business Consultant · Birlasoft",
-  "AGM - Financial Crime Compliance - Chennai/Pune - GO/JC/5145/2026 · Golden Opportunities",
-  "Senior Manager - Human Capital (GAI) · D. E. Shaw India Private Limited",
+  "Senior Developer Relations Manager · NVIDIA",
+  "Research Assistant · Ngo",
+  "Professional Services Manager · OpenGov Inc.",
   "Principal Associate - Projects · Myntra",
-  "Business Mentor · THAIVEEDU AGRO FARMS Pvt Ltd",
-  "Director of Engineering Excellence · TechGrove by Banyan Software",
-  "co founder with investment · Nany go",
-  "Head of School Partnerships – India & UAE · HYrEzy Tech Solutions",
-  "CEO - School Vertical · KINGSTON EDUCATIONAL INSTITUTE",
-  "Ph.D. Candidate · Manipal Institute of Technology",
-  "AADC-Industry & Function-AI & Data-CMT Hi-Tech-Manager · Accenture in India",
-  "Post Doctoral Fellows – Artificial Intelligence and Internet of things @ Bengaluru · Amrita Vishwa Vidyapeetham",
+  "Regional Process Manager · Google",
+  "Technical Delivery Manager · Kumaran Systems",
+  "Technical Head-Railway Electrification & OHE Projects · Alliance Recruitment Agency",
+  "Enterprise Solutions GCC Industry Principal · Infosys",
+  "Solidworks Trainer · NIA Skill Foundation",
+  "Director Of Engineering - Intelligence Platform & Applications · Truveta",
+  "AI Governance · Infosys",
   "Integrated Logistics Senior Continuous Improvement Manager · Kuehne+Nagel",
-  "I&P GN - Song – Service- Manager - Process Excellence-PE · Accenture services Pvt Ltd",
-  "Solution and Partner Development Manager, Global System Integrators, Google Cloud, AI and Data · Google",
-  "Manager · Bank of America",
-  "Research And Development Manager · Orbit Verify",
-  "Tax Consultant II-TTC-SAP FICO AMS-Hyderabad/Bengaluru/Mumbai/Pune/Gurugram/Chennai/Kolkata · Deloitte",
-  "Assistant Vice President – Product & Technology Innovation · Evolute Group",
+  "तालुका विकास अधिकारी · Jan Arogya Jeevan Society",
+  "Lead Business Consultant · Birlasoft",
+  "Divisional Manager · Muthoot Microfin",
+  "Post Doctoral Fellows – Artificial Intelligence and Internet of things @ Bengaluru · Amrita Vishwa Vidyapeetham",
+  "Deployment Strategist · Databricks",
+  "Lead I - BPM-E&B Lead · UST",
+  "Head of Unit · Nextenti Tech Private Limited",
+  "Managing Director · NewGen Care",
+  "Senior Manager · EXL",
+  "Corporate Innovation Lab Leader · Reply",
+  "Vice President of Investment · GoodSpace AI",
+  "AI expert in Health care · Skillstango",
   "Change Finance – Assistant Vice President · BNP Paribas",
-  "Oracle Finance – GL, AP, CM, Expenses - Manager · PwC Acceleration Center India",
-  "Workday Integration- Manager · PwC Acceleration Center India",
-  "Senior Manager/AGM - Financial Crime Compliance - Chennai/Hyderabad - GO/JC/5145/2026 · Golden Opportunities",
+  "Assistant Vice President · EXL",
+  "CEO - School Vertical · KINGSTON EDUCATIONAL INSTITUTE",
+  "Trainer (Assessments) · ETS",
   "Principal Network Engineer, Technical Regulatory · Skylo",
   "Tendering Manager · Skyy Rider Electric",
-  "Sr. Seller Enablement Specialist · Rimini Street",
-  "Learning Experience Leader · TaskUs",
-  "Learning Experience Design Team Lead - India · Cornerstone OnDemand",
-  "Assistant Professor of Management (Net/set/PhD Qualified) · FACE Prep",
+  "Platform Associate · Entrepreneurs First",
   "Scrum Master, Platform Delivery · Mondelēz International",
-  "Women MBBS Doctors / General Practitioners - Gynaecologists - Nurses · Intentional Research Action Foundation - (IRAF)",
-  "Co-Founder with Investment & CBO · ApexGuard",
-  "Strategic Growth Associate · Abyom SpaceTech & Defence",
-  "Looking for a Co-Founder & Strategic Investor | Building the Future of Childcare in India · Kaamexpress- Your home's care in the hands of our experts!",
-  "PhD Fellow in Arctic Microbial Ecology and Soil Microbiomes · UiT- The Arctic University of Norway",
-  "Director of Development · Hindustan Parking Infrastructure Pvt. Ltd (HPIPL)",
-  "War Room Incharge · KMakers Ideas Pvt Ltd",
+  "co founder with investment · Nany go",
+  "Volunteer NGO: National Level Committee: Soft Skill and Public Speaking Coach (Unpaid/Part time) · InteractUp",
+  "Ph.D. Candidate · Manipal Institute of Technology",
   "Data Scientist - GTN · Bristol Myers Squibb",
-  "Practice Development Manager, Ortho Warangal/Hyderabad · Align Technology",
-  "Lead I - BPM-E&B Lead · UST",
-  "Customer Success Manager, Founder’s Office · India Health Link",
+  "AADC-Industry & Function-AI & Data-CMT Hi-Tech-Manager · Accenture in India",
+  "Managing Consultant, Op Compliance · ERM",
   "Team Lead Engineering Primary Data Analysis, Aggregation and Reporting · Roche",
-  "Head of Unit · Nextenti Tech Private Limited",
   "Supplier Quality Performance Manager F/M · Alstef Group",
-  "Senior Manager · EXL",
-  "RC-RISK MANAGEMENT-NON FS TPRM -Non-Cyber-Manager · EY",
-  "Academic Head · Future Varsity Education Group",
-  "Trainer (Assessments) · ETS",
-  "Transmedia Executive Producer · ABSOLUTEARTT®",
-  "Global Sales Effectiveness Director · USP",
-  "Assistant Manager - Data Analyst · Guidehouse",
-  "Manager, Financial Data Engineering & BI · Riveron India",
-  "Compliance Disclosure of Interest Data Analyst · JPMorganChase",
+  "Data & Systems Assistant Lead · Vestas",
+  "DOMAIN CONSULTANT L3 · Wipro",
   "State Employee · Mobile Shop",
   "Associate Manager - Regulatory and Commercial · Adani Power",
-  "Senior-BC sector-Health-Interoperability Specialist-DHEC-Health Consulting-Germany-EU · EY",
+  "RC-RISK MANAGEMENT-NON FS TPRM - Non-Cyber-Senior · EY",
+  "Associate Manager - Planning · Adani Power",
+  "AGM - Financial Crime Compliance - Chennai/Pune - GO/JC/5145/2026 · Golden Opportunities",
+  "AGM - Financial Crime Compliance - Chennai - GO/JC/5145/2026 · Golden Opportunities",
+  "Executive - Legal · Adani Airport Holdings Ltd",
+  "Sr. Seller Enablement Specialist · Rimini Street",
+  "Learning Experience Leader · TaskUs",
+  "GDS PC Learning Consultant - Senior Manager (SAP/ERP/WalkMe/SAP Enable Now) · EY",
+  "Learning Experience Design Team Lead - India · Cornerstone OnDemand",
+  "Director of Engineering Excellence · TechGrove by Banyan Software",
+  "Assistant Manager · Advantmed India LLP",
+  "Lead - Business Solution Group · Aditya Birla Health Insurance Company Limited",
+  "Practice Development Manager, Ortho Raipur · Align Technology",
+  "Practice Development Manager, Ortho Warangal/Hyderabad · Align Technology",
+  "Customer Success Manager, Founder’s Office · India Health Link",
+  "Senior Specialist/Lead Specialist/Manager - Global Analytics and Reporting (Human Capital) · D. E. Shaw India Private Limited",
+  "DATA ANALYTICS LEAD · Archetype",
+  "Senior Manager - CSAT · EXL",
+  "Assistant Manager - Data Analyst · Guidehouse",
+  "AVP - Investments Research Data & Analytics · AllianceBernstein",
+  "Manager · Bank of America",
+  "Quality Manager · TaskUs",
+  "Sub VH - Analytics · Aditya Birla Sun Life Insurance",
+  "Director, SA&I, India (Quantitative Research) · NielsenIQ",
+  "Associate Director - Entertainment Brand Measurement · JioStar",
+  "Associate - RADaR – Data & Analytics, R&C · TIAA",
+  "Compliance Disclosure of Interest Data Analyst · JPMorganChase",
+  "PCS Efficiency/Artificial Intelligence Leader · GE Vernova",
+  "Senior Director, Solution Architecture (GCP) · Axiom",
+  "Vice President 1 · EXL",
+  "Lead Specialist, Enterprise Architect · Pearson",
+  "Principal, Tech (GAITech: Applied GAI) · D. E. Shaw India Private Limited",
+  "Partner Growth Executive J141 · Jobaaj.com",
+  "Transmedia Executive Producer · ABSOLUTEARTT®",
+  "Business Development Executive – School Partnerships · STEAMX",
+  "Business Development Intern · Bengaluruverse",
+  "Analyst/Senior Analyst - Investor Relations - MarComms (Financial Operations) · D. E. Shaw India Private Limited",
+  "Solution and Partner Development Manager, Global System Integrators, Google Cloud, AI and Data · Google",
+  "Head of School Partnerships – India & UAE · HYrEzy Tech Solutions",
+  "Senior Relationship Manager · IDFC FIRST Bank",
   "IT Faculty & Student Counsellor · Skill College",
   "Head - Protection & Metering · Adani Green Energy Ltd.",
-  "Corporate Innovation Lab Leader · Reply",
+  "Client Servicing Manager-Events · Weekday (YC W21)",
+  "JEE divisional head · JEE Divisional Head",
+  "Head of Wealth, Corporate, Commercial and Institutional Banking (WCIB) Business & Operations · U.S. Bank",
   "Associate Consultant-HTA · EVERSANA",
   "Sr. Counsel - Compliance · Cyient",
   "Senior Manager - Data Privacy & Protection · CoinDCX",
+  "Senior Manager - IR & Compliance · Adani Solar",
+  "RC-RISK MANAGEMENT-NON FS TPRM -Non-Cyber-Manager · EY",
+  "Analytics & Intelligence - Lead Analyst · Roche",
   "Principal Consultant- Information Management · WSP in India",
-  "Lead Specialist, Enterprise Architect · Pearson",
   "Global Issue Assurance – Technology Risk, Assistant Vice President · State Street",
   "Factory Medical Officer · Adani Power",
-  "Member · Medical and Dental Association of The Gambia",
+  "Senior Manager - Business Consulting PI - TMT - CNS - BC - FINANCE - Gurgaon · EY",
+  "Tax Consultant II-TTC-SAP FICO AMS-Hyderabad/Bengaluru/Mumbai/Pune/Gurugram/Chennai/Kolkata · Deloitte",
+  "Manager- Transitions - GO/JC/5155/2026 · Golden Opportunities",
   "Manager Engineering- Firmware · Generac",
-  "Associate Manager - Planning · Adani Power",
-  "Program Office Support Analyst (Global Operational Resiliency) - Manager · State Street",
-  "Manager-Business Management -Professional Services · EXL",
-  "Offshore Delivery Lead · EXL",
-  "Mobilization Associate Manager · Accenture services Pvt Ltd",
-  "Solution Design Manager · HighRadius",
-  "Security Delivery Lead · Accenture services Pvt Ltd",
   "HVDC Portfolio Technical Director - APAC · GE Vernova",
   "Head of Customer Engineering · Google",
-  "JEE divisional head · JEE Divisional Head",
   "Estimation Manager · Adani Electricity",
   "Assistant Manager - Tendering · ETAP Software",
   "Tendering Specialist - Substation Automation & Protection · Hitachi Energy",
   "Deputy Manager · Aragen Life Sciences",
-  "GeM Executive · Procurement Solutions Provider",
   "Senior Subcontracts Specialist · McDermott International, Ltd",
   "Principal Commercial · Mott MacDonald",
   "Tendering Engineer · Sulzer",
-  "Lead I - Sales Support · UST",
   "Quantity Surveyor · Mott MacDonald",
-  "Purchase Head - Gas Based Power generation · LANCO KONDAPALLI POWER LIMITED",
   "Buyer - Mechanical projects · Adani Ports and SEZ",
-  "GeM Tendering Intern · Apromx technologies pvt ltd",
   "Associate General Manager-Techno Commercial · Adani Natural Resources",
   "Sales Coordinator – AI Support · Foundrings LLP",
   "Sourcing & Cat Enablement Manager · Accenture services Pvt Ltd",
@@ -220,19 +216,23 @@
   "Regional Category Manager, Capital Construction (APAC) · Applied Materials",
   "GMx-MS Pricing and Commercial Architect-Senior · EY",
   "Director of Preconstruction · workfully",
-  "Executive - Legal · Adani Airport Holdings Ltd",
   "EDS Supplemental Workforce Lead - India · Black & Veatch",
+  "Estimation Engineer · Vinayak Engineering",
   "GridBeats - Solutions Architect · GE Vernova",
-  "GDS PC Learning Consultant - Senior Manager (SAP/ERP/WalkMe/SAP Enable Now) · EY",
-  "Delivery Operations Associate Manager - INC · Accenture services Pvt Ltd",
+  "Document Specialist · Kran Consulting Pvt. Ltd",
+  "BUSINESS ANALYST L5 · Wipro",
+  "Senior Learning Experience manager · TaskUs",
   "Sensitive Positions Program Oversight - Assistant Vice President · State Street",
-  "Delivery Operations Team Lead - INC · Accenture services Pvt Ltd",
-  "Head of Podcast · Sunera Group",
+  "Principal Release Train Engineer · Aspen Technology",
+  "Assistant Professor of Management (Net/set/PhD Qualified) · FACE Prep",
   "Sr Associate / Lead - Civil Engineering · Hawk Solutions",
-  "Manager/Sr. Manager - Social Media & Content · Spacewood Furnishers Pvt. Ltd.",
-  "Brand & Content Strategist · Foodstories",
-  "Social Media Marketing Specialist · Gladful",
-  "Advocate (Human Rights) · Broseph Foundation"
+  "Volunteer · Sahaya India",
+  "Videographer & Creative Content Intern (On-Ground Pune & Unpaid) · Stairlessjourney",
+  "Security Researcher · HackHalt Cyber Intelligence Council",
+  "EHS Manager (Hospital Background) · Turner & Townsend",
+  "Lead - Microbiology · Dr. Reddy's Laboratories",
+  "Senior Engineering Manager · athenahealth",
+  "Assistant Manager - Business Analyst · EXL"
  ],
  "sources": {
   "naukri": {
@@ -249,51 +249,53 @@
   },
   "linkedin": {
    "details": {
-    "read": 250,
-    "failed": 6,
-    "unread": 209
+    "read": 249,
+    "failed": 2,
+    "unread": 0
    },
    "id_refresh": {
-    "attempted": 6,
-    "refreshed": 5,
+    "attempted": 12,
+    "refreshed": 11,
     "stopped": "HTTP 429"
    },
    "queries": 160,
-   "ok": 141,
-   "capped": 98,
-   "throttle_events": 189,
+   "ok": 151,
+   "capped": 101,
+   "throttle_events": 75,
    "aborted": false,
-   "requests": 700,
+   "requests": 611,
    "state": "partial"
   },
   "ats": {
    "configured": 6,
-   "ok": 3,
+   "ok": 4,
    "state": "partial"
   }
  },
  "funnel": {
-  "irrelevant_titles": 795,
-  "qualified_primary_before_supplement": 16,
+  "irrelevant_titles": 794,
+  "qualified_primary_before_supplement": 18,
   "families_secondary": {
-   "csr_partnerships": 8,
-   "programme_delivery": 7,
+   "csr_partnerships": 10,
+   "programme_delivery": 8,
    "policy_govt": 6,
+   "general_management": 3,
    "health": 2,
-   "general_management": 2,
+   "gov_consulting": 2,
    "mel_research": 2,
-   "climate_esg": 1
+   "climate_esg": 1,
+   "proposals_procurement": 1
   },
-  "observations": 1753,
-  "roles_in_archive": 1217,
-  "published": 193,
-  "dropped_low_relevance": 1024,
-  "qualified_total": 116,
+  "observations": 1934,
+  "roles_in_archive": 1278,
+  "published": 225,
+  "dropped_low_relevance": 1053,
+  "qualified_total": 144,
   "qualified_primary": 19,
-  "qualified_secondary": 28,
+  "qualified_secondary": 35,
   "tier1_primary": 1,
-  "tier2_primary": 12,
-  "tier3_primary": 6
+  "tier2_primary": 13,
+  "tier3_primary": 5
  },
  "queries": [
   {
@@ -360,8 +362,10 @@
    "employer_id": "kpmg-india",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C05",
@@ -397,8 +401,8 @@
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 1,
-   "returned": 0,
+   "pages": 2,
+   "returned": 1,
    "capped": false
   },
   {
@@ -416,10 +420,8 @@
    "employer_id": "mckinsey-company",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 1,
-   "returned": 0,
-   "capped": false
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C08",
@@ -838,8 +840,10 @@
    "employer_id": "un-women",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C29",
@@ -1080,8 +1084,10 @@
    "employer_id": "reliance-foundation",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C41",
@@ -1185,76 +1191,97 @@
    "id": "C46",
    "kind": "company",
    "label": "Children's Investment Fund Foundation",
-   "keywords": "\"CIFF\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"social impact\" OR \"CSR\" OR \"policy\" OR \"development sector\")",
+   "keywords": "",
    "location": "India",
-   "mode": "keyword",
+   "mode": "company_filter",
+   "company_names": [
+    "Children's Investment Fund Foundation (CIFF)"
+   ],
    "employer_id": "ciff",
    "set": null,
    "window_hours": 30,
    "state": "ok",
    "pages": 1,
-   "returned": 10,
-   "capped": true
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C47",
    "kind": "company",
    "label": "Omidyar Network India",
-   "keywords": "\"Omidyar Network\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"social impact\" OR \"CSR\" OR \"policy\" OR \"development sector\")",
+   "keywords": "",
    "location": "India",
-   "mode": "keyword",
+   "mode": "company_filter",
+   "company_names": [
+    "Omidyar Network",
+    "OMIDYAR NETWORK LLC",
+    "OMIDYAR NETWORK FUND INC",
+    "OMIDYAR NETWORK INDIA ADVISORS PRIVATE LIMITED"
+   ],
    "employer_id": "omidyar-network-india",
    "set": null,
    "window_hours": 30,
    "state": "ok",
    "pages": 1,
-   "returned": 10,
-   "capped": true
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C48",
    "kind": "company",
    "label": "Central Square Foundation",
-   "keywords": "\"Central Square Foundation\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"social impact\" OR \"CSR\" OR \"policy\" OR \"development sector\")",
+   "keywords": "",
    "location": "India",
-   "mode": "keyword",
+   "mode": "company_filter",
+   "company_names": [
+    "Central Square Foundation"
+   ],
    "employer_id": "central-square-foundation",
    "set": null,
    "window_hours": 30,
    "state": "ok",
    "pages": 1,
-   "returned": 10,
-   "capped": true
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C49",
    "kind": "company",
    "label": "Wadhwani Foundation",
-   "keywords": "\"Wadhwani Foundation\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"social impact\" OR \"CSR\" OR \"policy\" OR \"development sector\")",
+   "keywords": "",
    "location": "India",
-   "mode": "keyword",
+   "mode": "company_filter",
+   "company_names": [
+    "Wadhwani Foundation"
+   ],
    "employer_id": "wadhwani-foundation",
    "set": null,
    "window_hours": 30,
    "state": "ok",
    "pages": 1,
-   "returned": 10,
-   "capped": true
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C50",
    "kind": "company",
    "label": "Wadhwani AI",
-   "keywords": "\"Wadhwani AI\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"skilling\" OR \"livelihoods\" OR \"public health\" OR \"social impact\" OR \"CSR\" OR \"policy\" OR \"development sector\")",
+   "keywords": "",
    "location": "India",
-   "mode": "keyword",
+   "mode": "company_filter",
+   "company_names": [
+    "Wadhwani AI Global",
+    "Wadhwani AI",
+    "Wadhwani AI US",
+    "CSIS Wadhwani AI Center"
+   ],
    "employer_id": "wadhwani-ai",
    "set": null,
    "window_hours": 30,
    "state": "ok",
    "pages": 1,
-   "returned": 10,
-   "capped": true
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C51",
@@ -1431,8 +1458,10 @@
    "employer_id": "idinsight",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
   },
   {
    "id": "C63",
@@ -2119,8 +2148,10 @@
    "employer_id": "axis-bank-foundation",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
   },
   {
    "id": "C109",
@@ -2147,8 +2178,10 @@
    "employer_id": "kotak-education-foundation",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
   },
   {
    "id": "C111",
@@ -2335,10 +2368,8 @@
    "employer_id": null,
    "set": "Government Advisory, PMU & Public Policy",
    "window_hours": 30,
-   "state": "ok",
-   "pages": 4,
-   "returned": 40,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "S04",
@@ -2417,10 +2448,8 @@
    "employer_id": null,
    "set": "Livelihoods, Skilling, Rural Development & Gender",
    "window_hours": 30,
-   "state": "ok",
-   "pages": 4,
-   "returned": 40,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "S10",
@@ -2431,10 +2460,8 @@
    "employer_id": null,
    "set": "Livelihoods, Skilling, Rural Development & Gender",
    "window_hours": 30,
-   "state": "ok",
-   "pages": 4,
-   "returned": 40,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "S11",
@@ -2445,8 +2472,10 @@
    "employer_id": null,
    "set": "Public Health, CSR & Social Impact Programs",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S12",
@@ -2485,10 +2514,8 @@
    "employer_id": null,
    "set": "Public Health, CSR & Social Impact Programs",
    "window_hours": 30,
-   "state": "ok",
-   "pages": 4,
-   "returned": 40,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "S15",
@@ -2499,10 +2526,8 @@
    "employer_id": null,
    "set": "Public Health, CSR & Social Impact Programs",
    "window_hours": 30,
-   "state": "ok",
-   "pages": 4,
-   "returned": 40,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "S16",
@@ -2541,8 +2566,10 @@
    "employer_id": null,
    "set": "MEL, MIS Dashboards, AI for Social Impact & Grants/Partnerships",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S19",
@@ -2623,8 +2650,10 @@
    "employer_id": null,
    "set": "Programme Delivery & Transformation",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S25",
@@ -2649,8 +2678,10 @@
    "employer_id": null,
    "set": "Programme Delivery & Transformation",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S27",
@@ -2675,8 +2706,10 @@
    "employer_id": null,
    "set": "Policy, Research & Government Relations",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S29",
@@ -2687,8 +2720,10 @@
    "employer_id": null,
    "set": "Policy, Research & Government Relations",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S30",
@@ -2713,8 +2748,10 @@
    "employer_id": null,
    "set": "Capacity Building, People & Sector Programmes",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S32",
@@ -2739,8 +2776,10 @@
    "employer_id": null,
    "set": "Capacity Building, People & Sector Programmes",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S34",
@@ -2779,8 +2818,10 @@
    "employer_id": null,
    "set": "Capacity Building, People & Sector Programmes",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S37",
@@ -2791,8 +2832,10 @@
    "employer_id": null,
    "set": "Capacity Building, People & Sector Programmes",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S38a",
@@ -2804,8 +2847,8 @@
    "set": "State Sweep",
    "window_hours": 30,
    "state": "ok",
-   "pages": 2,
-   "returned": 1,
+   "pages": 1,
+   "returned": 0,
    "capped": false
   },
   {
@@ -2847,11 +2890,12 @@
    "previously_verified": true
   },
   "gates-foundation": {
-   "state": "error",
-   "error": "Throttled: HTTP 429",
+   "state": "ok",
+   "returned": 1,
+   "seconds": 16.7,
    "name": "Gates Foundation",
    "type": "workday",
-   "requests": 2,
+   "requests": 9,
    "previously_verified": true
   },
   "path": {
@@ -2859,13 +2903,13 @@
    "error": "Throttled: HTTP 429",
    "name": "PATH",
    "type": "workday",
-   "requests": 2,
+   "requests": 4,
    "previously_verified": true
   },
   "wri-india": {
    "state": "ok",
    "returned": 3,
-   "seconds": 17.7,
+   "seconds": 18.8,
    "name": "World Resources Institute India",
    "type": "workday",
    "requests": 10,
@@ -2874,7 +2918,7 @@
   "ai-access-initiative-2ai": {
    "state": "ok",
    "returned": 5,
-   "seconds": 0.1,
+   "seconds": 0.3,
    "name": "AI Access Initiative (2AI)",
    "type": "greenhouse",
    "requests": 1,
@@ -2883,7 +2927,7 @@
   "acumen": {
    "state": "ok",
    "returned": 4,
-   "seconds": 0.2,
+   "seconds": 0.3,
    "name": "Acumen",
    "type": "greenhouse",
    "requests": 1,
@@ -3188,6 +3232,17 @@
    "linkedin_queries": 160,
    "ats_ok": 3,
    "observations": 1753
+  },
+  {
+   "started": "2026-12-27T17:36:38Z",
+   "duration_seconds": 1412,
+   "trigger": "schedule",
+   "qualified_primary": 19,
+   "qualified_secondary": 35,
+   "linkedin_ok": 151,
+   "linkedin_queries": 160,
+   "ats_ok": 4,
+   "observations": 1934
   }
  ]
 }
