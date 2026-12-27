@@ -2,14 +2,15 @@
   "linkedin": {
     "company_terms": [
       "PMU",
-      "government advisory",
+      "government",
       "public sector",
       "skilling",
       "livelihoods",
       "public health",
-      "CSR",
       "social impact",
-      "MEL"
+      "CSR",
+      "policy",
+      "development sector"
     ],
     "max_pages_company": 2,
     "company_name_reject": "stadium|plaza|chapter|lambda|changers|wi-?fi|bahamas|indonesia|viet ?nam|polska|italia|brasil|france|philippines|sri lanka|canada|\\busa\\b",
@@ -37,7 +38,7 @@
         "id": "S04",
         "set": "Government Advisory, PMU & Public Policy",
         "label": "State Lead / Scheme Convergence / Policy",
-        "keywords": "\"state lead\" OR \"scheme convergence\" OR \"policy implementation\" AND (\"government\" OR \"development\")"
+        "keywords": "(\"state lead\" OR \"scheme convergence\" OR \"policy implementation\") AND (\"government\" OR \"development\")"
       },
       {
         "id": "S05",
@@ -134,22 +135,135 @@
         "set": "MEL, MIS Dashboards, AI for Social Impact & Grants/Partnerships",
         "label": "Stakeholder Engagement / Government Liaison",
         "keywords": "(\"stakeholder engagement\" OR \"government liaison\") AND (\"ministry\" OR \"public policy\" OR \"development\")"
+      },
+      {
+        "id": "S21",
+        "set": "Programme Delivery & Transformation",
+        "label": "Programme / Project Manager + NGO / Foundation",
+        "keywords": "(\"program manager\" OR \"programme manager\" OR \"project manager\") AND (\"NGO\" OR \"non-profit\" OR \"foundation\")"
+      },
+      {
+        "id": "S22",
+        "set": "Programme Delivery & Transformation",
+        "label": "State / Regional Programme Leadership",
+        "keywords": "\"state program manager\" OR \"state project manager\" OR \"state coordinator\" OR \"regional program manager\" OR \"state head\""
+      },
+      {
+        "id": "S23",
+        "set": "Programme Delivery & Transformation",
+        "label": "Programme Operations / Implementation",
+        "keywords": "(\"program operations\" OR \"program implementation\" OR \"implementation manager\") AND (\"government\" OR \"NGO\" OR \"community\")"
+      },
+      {
+        "id": "S24",
+        "set": "Programme Delivery & Transformation",
+        "label": "PMO + Government / Public Sector",
+        "keywords": "(\"PMO\" OR \"program management office\") AND (\"government\" OR \"public sector\" OR \"ministry\")"
+      },
+      {
+        "id": "S25",
+        "set": "Programme Delivery & Transformation",
+        "label": "Transformation / Strategy + Public or Social Sector",
+        "keywords": "(\"transformation\" OR \"strategy\") AND (\"public sector\" OR \"social sector\" OR \"state government\")"
+      },
+      {
+        "id": "S26",
+        "set": "Programme Delivery & Transformation",
+        "label": "Chief of Staff / Strategic Initiatives + Impact",
+        "keywords": "(\"chief of staff\" OR \"strategic initiatives\") AND (\"social impact\" OR \"education\" OR \"public health\" OR \"non-profit\")"
+      },
+      {
+        "id": "S27",
+        "set": "Policy, Research & Government Relations",
+        "label": "Policy Research / Advisor / Analyst",
+        "keywords": "\"policy research\" OR \"policy advisor\" OR \"public policy manager\" OR \"policy analyst\""
+      },
+      {
+        "id": "S28",
+        "set": "Policy, Research & Government Relations",
+        "label": "Impact Evaluation / Social Research",
+        "keywords": "(\"impact evaluation\" OR \"impact assessment\" OR \"social research\") AND (\"manager\" OR \"lead\" OR \"consultant\" OR \"associate\")"
+      },
+      {
+        "id": "S29",
+        "set": "Policy, Research & Government Relations",
+        "label": "Government Relations / Affairs / Partnerships",
+        "keywords": "\"government relations\" OR \"government affairs\" OR \"government partnerships\""
+      },
+      {
+        "id": "S30",
+        "set": "Policy, Research & Government Relations",
+        "label": "Digital Governance / GovTech",
+        "keywords": "(\"e-governance\" OR \"digital governance\" OR \"govtech\") AND (\"manager\" OR \"consultant\" OR \"lead\")"
+      },
+      {
+        "id": "S31",
+        "set": "Capacity Building, People & Sector Programmes",
+        "label": "Capacity Building / Training + Development Sector",
+        "keywords": "(\"capacity building\" OR \"training manager\") AND (\"government\" OR \"NGO\" OR \"skilling\" OR \"community\")"
+      },
+      {
+        "id": "S32",
+        "set": "Capacity Building, People & Sector Programmes",
+        "label": "HR / Organisational Development + NGO",
+        "keywords": "(\"human resources\" OR \"organizational development\") AND (\"NGO\" OR \"non-profit\" OR \"development sector\")"
+      },
+      {
+        "id": "S33",
+        "set": "Capacity Building, People & Sector Programmes",
+        "label": "Agriculture / Value Chains + Programme",
+        "keywords": "(\"agriculture\" OR \"value chain\" OR \"farmer\") AND (\"program manager\" OR \"project manager\" OR \"state lead\")"
+      },
+      {
+        "id": "S34",
+        "set": "Capacity Building, People & Sector Programmes",
+        "label": "MSME / Incubation / Enterprise Development",
+        "keywords": "(\"MSME\" OR \"incubation\" OR \"enterprise development\") AND (\"program manager\" OR \"government\" OR \"consultant\")"
+      },
+      {
+        "id": "S35",
+        "set": "Capacity Building, People & Sector Programmes",
+        "label": "Nutrition / WASH / Maternal Health",
+        "keywords": "(\"nutrition\" OR \"WASH\" OR \"maternal health\") AND (\"program\" OR \"state\" OR \"consultant\") AND (\"government\" OR \"NGO\")"
+      },
+      {
+        "id": "S36",
+        "set": "Capacity Building, People & Sector Programmes",
+        "label": "Climate / Social Safeguards + Programme",
+        "keywords": "(\"climate\" OR \"social safeguards\" OR \"social development\") AND (\"program manager\" OR \"consultant\" OR \"specialist\")"
+      },
+      {
+        "id": "S37",
+        "set": "Capacity Building, People & Sector Programmes",
+        "label": "UN / Donor-funded Consultant or Specialist",
+        "keywords": "(\"UNICEF\" OR \"UNDP\" OR \"World Bank\" OR \"donor funded\") AND (\"consultant\" OR \"specialist\" OR \"program\")"
+      },
+      {
+        "id": "S38",
+        "set": "State Sweep",
+        "label": "Any government / NGO / programme role",
+        "keywords": "\"government\" OR \"NGO\" OR \"program manager\" OR \"project manager\" OR \"PMU\"",
+        "locations": [
+          "Uttarakhand, India",
+          "Odisha, India",
+          "Jharkhand, India"
+        ]
       }
-    ]
+    ],
+    "max_pages_company_fallback": 1
   },
   "ats": {
     "search_terms": [
       "program",
-      "PMU",
       "government",
       "social impact",
-      "livelihoods",
       "public health",
-      "CSR",
-      "policy"
+      "policy",
+      "strategy",
+      "transformation"
     ],
     "max_pages": 1,
-    "max_details_per_employer": 12
+    "max_details_per_employer": 20
   },
   "naukri": {
     "skill_searches": [
@@ -176,6 +290,31 @@
       {
         "label": "Monitoring & Evaluation (MEL / M&E) / MIS Manager",
         "k": "monitoring and evaluation mel mis manager",
+        "experience": 7
+      },
+      {
+        "label": "Project / Programme Manager — Government Projects",
+        "k": "project manager government projects pmu",
+        "experience": 7
+      },
+      {
+        "label": "Transformation / Strategy Consultant — Public Sector",
+        "k": "transformation strategy consultant public sector",
+        "experience": 7
+      },
+      {
+        "label": "Proposal / Bid Manager — Government Tenders",
+        "k": "proposal bid manager government tenders",
+        "experience": 7
+      },
+      {
+        "label": "Policy / Government Relations Manager",
+        "k": "public policy government relations manager",
+        "experience": 7
+      },
+      {
+        "label": "Training & Capacity Building Manager",
+        "k": "training capacity building manager",
         "experience": 7
       }
     ]

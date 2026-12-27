@@ -43,7 +43,7 @@ const store = (() => {
 
 const S = {
   tab: 'shortlist', jobs: [], status: null, cfg: null, loadError: null, loaded: false, run: null,
-  f: {window: 30, bands: new Set(), category: '', city: '', platform: '', target: false, verified: false, hideDone: true, excluded: false, q: ''},
+  f: {window: 30, bands: new Set(), category: '', family: '', city: '', platform: '', target: false, verified: false, hideDone: true, excluded: false, q: ''},
   sort: {key: 'score', dir: -1}, limit: 50,
   marks: store.get('marks', {}), checks: store.get('checks', {}),
   selected: new Set(),
@@ -97,6 +97,14 @@ const applyUrl = j => safeUrl(j.apply_url) || safeUrl((j.sources.find(s => s.pla
 const PLATFORM = {linkedin: 'LinkedIn', naukri: 'Naukri', reliefweb: 'ReliefWeb', workday: 'Workday', greenhouse: 'Greenhouse', lever: 'Lever', smartrecruiters: 'SmartRecruiters', oracle: 'Oracle HCM'};
 const pname = p => PLATFORM[p] || p;
 const exLabel = id => id === 'irrelevant' ? 'Not relevant' : ((S.cfg.scoring.exclusions.find(x => x.id === id) || {}).label || id);
+const famLabel = id => (S.cfg.scoring.families.find(x => x.id === id) || {}).label || '';
+// Same rule as the digest: at most N picks from one role family, then the best of the rest.
+function diversify(ranked, limit) {
+  const per = S.cfg.scoring.digest.max_per_family, seen = {}, first = new Set();
+  for (const x of ranked) { const k = x.j.family; if ((seen[k] || 0) < per) { seen[k] = (seen[k] || 0) + 1; first.add(x); } }
+  const picks = new Set([...first, ...ranked.filter(x => !first.has(x))].slice(0, limit));
+  return ranked.filter(x => picks.has(x));
+}
 const emp = id => S.cfg.employers.find(e => e.id === id);
 
 /* ---------------------------------------------------------------- deep links (Section 3.2) */
@@ -194,6 +202,7 @@ function filtered() {
     if (f.window && (L.age == null || L.age > f.window)) return false;
     if (f.bands.size && !f.bands.has(L.band)) return false;
     if (f.category && j.category !== f.category) return false;
+    if (f.family && j.family !== f.family) return false;
     if (f.city && !(j.cities || []).includes(f.city) && j.city !== f.city) return false;
     if (f.platform && !j.platforms.includes(f.platform)) return false;
     if (f.target && !j.employer_id) return false;
@@ -259,8 +268,8 @@ function viewShortlist() {
   ];
   const rows = filtered();
   const win = S.f.window || 1e9;
-  const top = shortlistBase().filter(x => !x.L.excluded && x.L.age != null && x.L.age <= win && !['applied', 'skip'].includes(S.marks[x.j.id]))
-    .sort((a, b) => b.L.total - a.L.total || a.L.age - b.L.age).slice(0, 10);
+  const top = diversify(shortlistBase().filter(x => !x.L.excluded && x.L.age != null && x.L.age <= win && !['applied', 'skip'].includes(S.marks[x.j.id]))
+    .sort((a, b) => b.L.total - a.L.total || a.L.age - b.L.age), 10);
   const notes = [];
   if (st.secondary_window_used) notes.push(`<div class="note" data-testid="note-secondary">${ico('info')}<span>Fewer than ${w.secondary_trigger_below} roles cleared the threshold in ${w.primary_hours}h, so the scan added the ${w.secondary_hours}h window.</span></div>`);
   if (li.state && li.state !== 'ok') notes.push(`<div class="note warn" data-testid="note-coverage">${ico('alert')}<span>LinkedIn answered ${li.ok ?? 0} of ${li.queries ?? 0} queries${li.aborted ? ' before rate limiting stopped the scan' : ''}. Missing queries are gaps, not zero vacancies. <a href="#main" data-goto="coverage">See coverage</a></span></div>`);
@@ -272,17 +281,18 @@ function viewShortlist() {
   return `<section class="view">
   <div class="kpis">${kpis.map(([c, v, l, d], i) => `<div class="kpi ${c}" data-testid="kpi-${i}"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div><div class="d">${esc(d)}</div></div>`).join('')}</div>
   ${notes.join('')}
-  <div class="head"><h2 class="h2">Top ${top.length || 10} to apply</h2><span class="sub">${f.window ? `Last ${f.window >= 168 ? '7 days' : f.window + 'h'}` : 'All dates'}, ranked by score then freshness</span></div>
+  <div class="head"><h2 class="h2">Top ${top.length || 10} to apply</h2><span class="sub">${f.window ? `Last ${f.window >= 168 ? '7 days' : f.window + 'h'}` : 'All dates'}, ranked by score then freshness, at most ${sc.digest.max_per_family} per role family where possible</span></div>
   ${top.length ? `<ol class="top10">${top.map(({j, L}, i) => `<li class="pick" data-testid="pick-${i + 1}">
       <span class="rank">${i + 1}</span>
-      <div><button class="t" data-open="${esc(j.id)}" data-testid="button-open-pick-${i + 1}">${esc(j.title)}</button><div class="m"><b>${esc(j.company)}</b> · ${esc(j.city)} · ${esc(fmtAge(L.age, j.precision))}${j.applicants_text ? ' · ' + esc(j.applicants_text) : ''}</div><div class="tags" style="margin-top:6px">${freshTag(L)}${j.tier ? `<span class="tag">${esc(j.tier)}</span>` : ''}</div></div>
+      <div><button class="t" data-open="${esc(j.id)}" data-testid="button-open-pick-${i + 1}">${esc(j.title)}</button><div class="m"><b>${esc(j.company)}</b> · ${esc(j.city)} · ${esc(fmtAge(L.age, j.precision))}${j.applicants_text ? ' · ' + esc(j.applicants_text) : ''}</div><div class="tags" style="margin-top:6px">${freshTag(L)}${j.family ? `<span class="tag">${esc(famLabel(j.family))}</span>` : ''}${j.tier ? `<span class="tag">${esc(j.tier)}</span>` : ''}</div></div>
       <div class="side">${scoreBox(j, L)}${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn sm primary', `link-apply-pick-${i + 1}`)}</div></li>`).join('')}</ol>`
     : `<div class="panel empty" data-testid="empty-top"><h3>Nothing cleared the threshold in this window</h3><p>Widen the window, or check coverage before treating this as a quiet day.</p></div>`}
   <div class="head"><h2 class="h2">All roles</h2><div class="links"><span class="sub" data-testid="text-count">${rows.length} shown</span><button class="btn sm" data-act="csv" data-testid="button-csv">${ico('down')} CSV</button></div></div>
   <div class="filters" role="group" aria-label="Filters">
     <div class="seg" role="group" aria-label="Posting window">${[[30, '30h'], [72, '72h'], [168, '7d'], [0, 'All']].map(([v, l]) => `<button aria-pressed="${f.window === v}" data-window="${v}" data-testid="filter-window-${v}">${l}</button>`).join('')}</div>
     <div class="chips" role="group" aria-label="Tier">${sc.bands.map(b => `<button class="chip" aria-pressed="${f.bands.has(b.label)}" data-band="${esc(b.label)}" data-testid="filter-${b.label.replace(' ', '').toLowerCase()}">${esc(b.label)}</button>`).join('')}</div>
-    <select data-f="category" data-testid="filter-category" aria-label="Employer category"><option value="">All categories</option>${Object.entries(S.cfg.categories).map(([k, v]) => `<option value="${esc(k)}"${f.category === k ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>
+    <select data-f="family" data-testid="filter-family" aria-label="Role family"><option value="">All role families</option>${sc.families.map(x => [x, base.filter(r => r.j.family === x.id && (!f.window || (r.L.age != null && r.L.age <= f.window))).length]).map(([x, n]) => `<option value="${esc(x.id)}"${f.family === x.id ? ' selected' : ''}>${esc(x.label)} (${n})</option>`).join('')}</select>
+    <select data-f="category" data-testid="filter-category" aria-label="Employer category"><option value="">All employer types</option>${Object.entries(S.cfg.categories).map(([k, v]) => `<option value="${esc(k)}"${f.category === k ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>
     <select data-f="city" data-testid="filter-city" aria-label="City"><option value="">All cities</option>${cities.map(c => `<option${f.city === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
     <select data-f="platform" data-testid="filter-platform" aria-label="Platform"><option value="">All platforms</option>${plats.map(p => `<option value="${esc(p)}"${f.platform === p ? ' selected' : ''}>${esc(pname(p))}</option>`).join('')}</select>
     <div class="grow"><label class="sr" for="q">Search roles</label><input type="search" id="q" data-testid="input-search" placeholder="Search title, company, skill" value="${esc(f.q)}"></div>
@@ -305,7 +315,7 @@ function viewShortlist() {
     ${shown.map(({j, L}) => `<tr class="rowlink${L.excluded ? ' dim' : ''}" tabindex="0" data-open="${esc(j.id)}" data-testid="row-role-${esc(j.id)}">
       <td class="job-selection"><input type="checkbox" data-select-job="${esc(j.id)}" data-testid="select-job-${esc(j.id)}" aria-label="Select ${esc(j.title)} at ${esc(j.company)}"></td>
       <td>${scoreBox(j, L)}</td>
-      <td class="role"><div class="t">${esc(j.title)}</div><div class="c">${esc(j.company)}${j.tier ? ` <span class="tag">${esc(j.tier)}</span>` : ''}${L.excluded ? ` <span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}${j.score.title_only ? ' <span class="tag" title="Description not read; skills estimated from the title">Title only</span>' : ''}</div></td>
+      <td class="role"><div class="t">${esc(j.title)}</div><div class="c">${esc(j.company)}${j.family ? ` <span class="tag">${esc(famLabel(j.family))}</span>` : ''}${j.tier ? ` <span class="tag">${esc(j.tier)}</span>` : ''}${L.excluded ? ` <span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}${j.score.title_only ? ' <span class="tag" title="Description not read; skills estimated from the title">Title only</span>' : ''}</div></td>
       <td>${esc(j.city)}</td>
       <td class="nowrap">${esc(fmtAge(L.age, j.precision))}<div style="margin-top:4px">${freshTag(L)}</div></td>
       <td class="muted">${esc(j.applicants_text || j.badge || '—')}</td>
@@ -320,7 +330,7 @@ function viewShortlist() {
 function openDrawer(id) {
   const j = S.jobs.find(x => x.id === id); if (!j) return;
   const L = live(j), w = S.cfg.scoring.weights, s = j.score, e = j.employer_id && emp(j.employer_id);
-  const parts = [['Role fit', s.role, w.role, s.role_class], ['Skills match', s.skills, w.skills, s.title_only ? 'Estimated from title; description not read' : ''], ['Employer', s.employer, w.employer, e ? `${S.cfg.categories[e.category]} · ${S.cfg.tiers[e.tier]}` : 'Outside the target list'], ['Seniority', s.seniority, w.seniority, s.seniority_label], ['Location', s.location, w.location, j.city], ['Freshness', L.fresh, w.freshness, `${fmtAge(L.age, j.precision)}${j.applicants_text ? ', ' + j.applicants_text : ''}`]];
+  const parts = [['Role fit', s.role, w.role, s.role_class], ['Skills match', s.skills, w.skills, s.title_only ? 'Estimated from title; description not read' : ''], ['Employer', s.employer, w.employer, e ? `${S.cfg.categories[e.category]} · ${S.cfg.tiers[e.tier]}` : j.dev_sector ? 'Development-sector employer, outside the target list' : 'Outside the target list'], ['Seniority', s.seniority, w.seniority, s.seniority_label], ['Location', s.location, w.location, j.city], ['Freshness', L.fresh, w.freshness, `${fmtAge(L.age, j.precision)}${j.applicants_text ? ', ' + j.applicants_text : ''}`]];
   const kw = Object.values(j.matched || {}).flat();
   const d = $('#drawer');
   d.innerHTML = `<div class="in" data-testid="drawer-role">
@@ -413,7 +423,7 @@ function viewCoverage() {
   const li = st.sources?.linkedin || {}, at = st.sources?.ats || {}, nk = st.sources?.naukri || {}, rw = st.sources?.reliefweb || {}, d = li.details || {}, fn = st.funnel || {};
   const phaseDetail = p => { const skip = new Set(['id', 'name', 'state', 'started', 'seconds']); return Object.entries(p).filter(([k]) => !skip.has(k)).map(([k, v]) => `${k.replace(/_/g, ' ')}: ${typeof v === 'object' ? Object.entries(v).map(([a, b]) => `${a} ${b}`).join(', ') : v}`).join(' · '); };
   const qs = st.queries || [];
-  const qTable = list => `<div class="tablewrap"><table><thead><tr><th>ID</th><th>Query</th><th>Window</th><th>State</th><th class="num">Returned</th><th class="num">Pages</th></tr></thead><tbody>${list.map(q => `<tr><td class="muted">${esc(q.id)}</td><td><b>${esc(q.label)}</b>${q.mode === 'keyword' ? ' <span class="tag warn" title="LinkedIn did not return a company id, so the employer name is matched as a keyword and other employers can appear">Keyword match</span>' : ''}<div class="mono">${q.company_names ? 'company: ' + esc(q.company_names.join(', ')) + ' · ' : ''}${esc(q.keywords)} · ${esc(q.location)}</div></td><td>${q.window_hours}h</td><td>${stateTag(q.state)}</td><td class="num">${q.returned ?? 0}${q.capped ? '+' : ''}</td><td class="num">${q.pages ?? 0}</td></tr>`).join('')}</tbody></table></div>`;
+  const qTable = list => `<div class="tablewrap"><table><thead><tr><th>ID</th><th>Query</th><th>Window</th><th>State</th><th class="num">Returned</th><th class="num">Pages</th></tr></thead><tbody>${list.map(q => `<tr><td class="muted">${esc(q.id)}</td><td><b>${esc(q.label)}</b>${q.mode === 'keyword' ? ' <span class="tag warn" title="LinkedIn did not return a company id, so the employer name is matched as a keyword and other employers can appear">Keyword match</span>' : ''}<div class="mono">${q.company_names ? 'company: ' + esc(q.company_names.join(', ')) + ' · ' : ''}${esc(q.keywords || 'all roles')} · ${esc(q.location)}</div></td><td>${q.window_hours}h</td><td>${stateTag(q.state)}</td><td class="num">${q.returned ?? 0}${q.capped ? '+' : ''}</td><td class="num">${q.pages ?? 0}</td></tr>`).join('')}</tbody></table></div>`;
   const cq = qs.filter(q => q.kind === 'company'), sq = qs.filter(q => q.kind === 'skill');
   const gaps = l => l.filter(q => q.state !== 'ok').length;
   const capN = l => l.filter(q => q.capped).length;
@@ -435,6 +445,7 @@ function viewCoverage() {
     </div>
     <details class="fold" data-testid="fold-company-queries"><summary>LinkedIn company queries <span>${cq.length} run, ${gaps(cq)} with gaps${capN(cq) ? `, ${capN(cq)} reached the page limit` : ''}</span></summary>${qTable(cq)}</details>
     <details class="fold" data-testid="fold-skill-queries"><summary>LinkedIn skill queries <span>${sq.length} run, ${gaps(sq)} with gaps${capN(sq) ? `, ${capN(sq)} reached the page limit` : ''}</span></summary>${qTable(sq)}</details>
+    ${(st.skipped_titles || []).length ? `<details class="fold" data-testid="fold-skipped"><summary>Titles skipped before reading <span>${st.skipped_titles.length} most frequent; a good role here means a title rule needs widening</span></summary><div class="panel pad"><p class="sub">${st.skipped_titles.map(esc).join('<br>')}</p></div></details>` : ''}
     <details class="fold" data-testid="fold-portals"><summary>Career portal feeds <span>${at.ok ?? 0} of ${at.configured ?? 0} scanned without reported gaps</span></summary><div class="tablewrap"><table><thead><tr><th>Employer</th><th>System</th><th>State</th><th class="num">Relevant India roles read</th><th>Detail</th></tr></thead><tbody>${Object.entries(st.ats || {}).map(([id, a]) => `<tr><td><b>${esc(a.name || emp(id)?.name || id)}</b></td><td>${esc(pname(a.type))}</td><td>${stateTag(a.state)}</td><td class="num">${a.listings_read === false ? '—' : a.returned ?? '—'}</td><td class="sub">${esc([a.error, a.coverage_limit, a.india_observed != null ? `${a.india_observed} India locations observed in index` : '', a.qualified_primary != null ? `${a.qualified_primary} passed in ${S.cfg.scoring.windows.primary_hours}h` : ''].filter(Boolean).join(' · '))}</td></tr>`).join('')}</tbody></table></div></details>
   </section>`;
 }
@@ -443,17 +454,17 @@ function viewCoverage() {
 function viewLogic() {
   const sc = S.cfg.scoring, w = sc.weights, win = sc.windows, se = S.cfg.search;
   const pat = p => esc(p.replace(/\\b/g, '').replace(/\\/g, '').replace(/ \?/g, ' '));
-  const roleRows = ['core', 'strong', 'adjacent'].filter(k => sc.role[k]).map(k => { const r = sc.role[k]; return `<tr><td><b>${esc(r.label)}</b></td><td class="num">${r.points}${r.boost_points ? ` → ${r.boost_points}` : ''}</td><td class="num">${r.boost_cap ? `${r.cap} → ${r.boost_cap}` : r.cap}</td><td class="sub">${r.patterns.slice(0, 14).map(pat).join(', ')}${r.patterns.length > 14 ? `, +${r.patterns.length - 14} more` : ''}</td></tr>`; }).join('');
+  const roleRows = ['core', 'strong', 'adjacent', 'transferable', 'corporate'].filter(k => sc.role[k]).map(k => { const r = sc.role[k]; return `<tr><td><b>${esc(r.label)}</b></td><td class="num">${r.points}${r.boost_points ? ` → ${r.boost_points}` : ''}</td><td class="num">${r.boost_cap ? `${r.cap} → ${r.boost_cap}` : r.cap}</td><td class="sub">${r.patterns.slice(0, 14).map(pat).join(', ')}${r.patterns.length > 14 ? `, +${r.patterns.length - 14} more` : ''}</td></tr>`; }).join('');
   const skillRows = Object.entries(sc.skills).filter(([, g]) => g && g.terms).map(([k, g]) => `<tr><td><b>${esc(k[0].toUpperCase() + k.slice(1))}</b></td><td class="num">${g.each}</td><td class="num">${g.cap}</td><td class="sub">${Object.keys(g.terms).map(esc).join(', ')}</td></tr>`).join('');
-  const senRows = sc.seniority.levels.map(l => `<tr><td><b>${esc(l.label)}</b></td><td class="num">${l.points}</td><td class="num">${l.cap}</td><td class="sub">${l.tier1_only ? 'Allowed at Tier-1 employers only' : ''}</td></tr>`).join('');
+  const senRows = sc.seniority.levels.map(l => `<tr><td><b>${esc(l.label)}</b></td><td class="num">${l.points}</td><td class="num">${l.cap}</td><td class="sub">${l.tier1_only ? 'Tier-1 and development-sector employers only' : ''}</td></tr>`).join('');
   const tierPts = Object.entries(sc.employer.tier_points).map(([t, p]) => `<tr><td><b>${esc(t)}</b></td><td>${esc(S.cfg.tiers[t] || t)}</td><td class="num">${p}</td></tr>`).join('');
   return `<section class="view"><div class="grid2">
   <div class="doc">
     <h2 class="h2">How the search runs</h2>
     <p>Automatic scan: <b>${esc(se.schedule.label)}</b> on GitHub Actions. Each successful scan publishes updated results. Use Refresh to request an additional scan.</p>
     <ol>
-      <li><b>LinkedIn company scans.</b> One query per employer, restricted to that employer with LinkedIn’s company filter when resolved, for any of ${se.linkedin.company_terms.map(t => `“${esc(t)}”`).join(', ')}. Location India, most recent first, up to ${se.linkedin.max_pages_company} pages.</li>
-      <li><b>LinkedIn skill searches.</b> ${se.linkedin.skill_queries.length} functional and domain queries across 4 groups, up to ${se.linkedin.max_pages_skill} pages each.</li>
+      <li><b>LinkedIn company scans.</b> One query per employer, restricted to that employer with LinkedIn’s company filter when resolved, taking every opening at development-sector employers and, elsewhere, any of ${se.linkedin.company_terms.map(t => `“${esc(t)}”`).join(', ')}. Location India, most recent first, up to ${se.linkedin.max_pages_company} pages.</li>
+      <li><b>LinkedIn skill searches.</b> ${se.linkedin.skill_queries.length} functional and domain queries across ${new Set(se.linkedin.skill_queries.map(q => q.set)).size} groups, up to ${se.linkedin.max_pages_skill} pages each.</li>
       <li><b>Naukri.com.</b> One probe per scan. Naukri requires an interactive check, so its searches open from the Search launcher instead.</li>
       <li><b>Career portals &amp; ReliefWeb.</b> Verified public job feeds on Workday and Greenhouse searched for ${se.ats.search_terms.slice(0, 8).map(t => `“${esc(t)}”`).join(', ')} and more, plus optional ReliefWeb API v2 when <code>RELIEFWEB_APPNAME</code> is configured.</li>
       <li><b>Deduplication and enrichment.</b> Listings merge on employer, normalised title and city. LinkedIn is the source of truth for posting time. Promising unread roles get their description, applicant count and apply link read.</li>
@@ -487,7 +498,9 @@ function viewLogic() {
     <div class="tablewrap"><table><thead><tr><th>Band</th><th>Score</th><th>Meaning</th></tr></thead><tbody>${sc.bands.map(b => `<tr><td><span class="score ${bandCls(b.label)}" style="width:auto;height:auto;padding:4px 8px;display:inline-block">${esc(b.label)}</span></td><td>${esc(b.range)}</td><td>${esc(b.meaning)}</td></tr>`).join('')}<tr><td class="muted">Below</td><td>Under ${sc.threshold}</td><td>Filtered out</td></tr></tbody></table></div>
     <h3>Role fit, from the title</h3>
     <div class="tablewrap"><table><thead><tr><th>Class</th><th class="num">Points</th><th class="num">Cap</th><th>Matches</th></tr></thead><tbody>${roleRows}</tbody></table></div>
-    <p>An adjacent title rises to ${sc.role.adjacent.boost_points} points when the description names ${sc.role.adjacent.boost_core_hits} or more core domain terms. A bare generic title such as “Manager”, “Senior Associate” or “Consultant” from a Big 4 or corporate employer is rescued only when its description contains a hard domain anchor, at least ${sc.role.generic.min_core_hits} core domain terms, and zero exclusion signals.</p>
+    <p>An adjacent title rises to ${sc.role.adjacent.boost_points} points when the description names ${sc.role.adjacent.boost_core_hits} or more core domain terms. A transferable title (programme, project, PMO, transformation, strategy, operations, research, training, proposals) needs ${sc.role.transferable.min_core_hits} core domain terms and a hard domain anchor in the description, or ${sc.role.transferable.min_core_hits_sector} at a development-sector employer. A bare grade such as “Manager” or “Consultant” from a Big 4 or corporate employer needs ${sc.role.generic.min_core_hits}, with zero exclusion signals. Corporate transformation, PMO, change and L&amp;D roles with no public-sector context stay in Tier 3, capped at ${sc.role.corporate.cap}, and need ${sc.role.corporate.min_execution_hits} execution skills.</p>
+    <h3>Role families</h3>
+    <p>Every role is tagged with one family so no single type hides the others: ${sc.families.map(x => esc(x.label)).join('; ')}.</p>
     <h3>Skills match, from the description</h3>
     <div class="tablewrap"><table><thead><tr><th>Group</th><th class="num">Each</th><th class="num">Max</th><th>Terms</th></tr></thead><tbody>${skillRows}</tbody></table></div>
     <p>When a description has not been read, skills are estimated at ${Math.round(sc.skills.title_only_scale * 100)}% of the role-fit share and the role is tagged “Title only”.</p>
@@ -534,8 +547,8 @@ async function dispatch(token) {
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(S._toast); S._toast = setTimeout(() => t.classList.remove('on'), 4500); }
 function csv() {
   const rows = filtered(), q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const head = ['Score', 'Tier', 'Title', 'Company', 'Category', 'City', 'Posted (IST)', 'Age hours', 'Freshness', 'Applicants', 'Platforms', 'Apply URL', 'Filtered out'];
-  const lines = [head.join(',')].concat(rows.map(({j, L}) => [L.total, L.band || '', j.title, j.company, j.tier || '', j.city, j.posted_at ? fmtIST(j.posted_at) : '', L.age == null ? '' : L.age.toFixed(1), L.fs.label, j.applicants_text || '', j.platforms.join(' '), applyUrl(j), L.excluded ? exLabel(L.excluded) : ''].map(q).join(',')));
+  const head = ['Score', 'Tier', 'Title', 'Company', 'Role family', 'Employer tier', 'City', 'Posted (IST)', 'Age hours', 'Freshness', 'Applicants', 'Platforms', 'Apply URL', 'Filtered out'];
+  const lines = [head.join(',')].concat(rows.map(({j, L}) => [L.total, L.band || '', j.title, j.company, famLabel(j.family), j.tier || '', j.city, j.posted_at ? fmtIST(j.posted_at) : '', L.age == null ? '' : L.age.toFixed(1), L.fs.label, j.applicants_text || '', j.platforms.join(' '), applyUrl(j), L.excluded ? exLabel(L.excluded) : ''].map(q).join(',')));
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\r\n')], {type: 'text/csv'}));
   a.download = `social-impact-roles-${new Date().toISOString().slice(0, 10)}.csv`;
@@ -576,7 +589,7 @@ document.addEventListener('click', async e => {
     case 'refresh': return openRefresh();
     case 'more': S.limit += 50; return render();
     case 'clear-selection': S.selected.clear(); return syncSelection();
-    case 'clear': S.f = {window: 0, bands: new Set(), category: '', city: '', platform: '', target: false, verified: false, hideDone: false, excluded: false, q: ''}; return render();
+    case 'clear': S.f = {window: 0, bands: new Set(), category: '', family: '', city: '', platform: '', target: false, verified: false, hideDone: false, excluded: false, q: ''}; return render();
     case 'csv': return csv();
     case 'close-drawer': return $('#drawer').close();
     case 'close-modal': return $('#modal').close();

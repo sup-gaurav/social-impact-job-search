@@ -23,7 +23,8 @@ RELEVANT = re.compile(
     r"public health|health system|mobile medical|telemedicine|\bcsr\b|gender|women|policy|\bmel\b|"
     r"m&e|monitoring|evaluation|partnership|rural|grant|fundrais|education|advisory|governance|"
     r"sustainability|\besg\b|nonprofit|\bngo\b|fellowship|capacity building|curriculum|research|"
-    r"consultant|associate director|director|state lead|manager",
+    r"consultant|director|state lead|manager|strategy|operations|transformation|training|learning|"
+    r"\blead\b|\bhead\b|officer|specialist|coordinator|health|climate|agricultur|associate",
     re.I,
 )
 WORKDAY_INDIA = "c4f78be1a8f14da0ab49ce1162348a5e"

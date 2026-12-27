@@ -57,7 +57,8 @@ class ConfigIntegrityTests(unittest.TestCase):
         ids = [e["id"] for e in EMPLOYERS["employers"]]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(len(EMPLOYERS["categories"]), 6)
-        self.assertEqual(len(SEARCH["linkedin"]["skill_queries"]), 20)
+        ids = [q["id"] for q in SEARCH["linkedin"]["skill_queries"]]
+        self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(len(SEARCH["manual_platforms"]), 9)
 
     def test_shard_bounds_cover_all_employers_and_queries(self):
@@ -72,7 +73,8 @@ class ConfigIntegrityTests(unittest.TestCase):
         for (_, prev_end), (cur_start, _) in zip(emp_ranges, emp_ranges[1:]):
             self.assertEqual(prev_end, cur_start)
         self.assertEqual(sk_ranges[0][0], 0)
-        self.assertEqual(sk_ranges[-1][1], len(SEARCH["linkedin"]["skill_queries"]))
+        # one search per query, or per location for queries that list locations
+        self.assertEqual(sk_ranges[-1][1], sum(len(q.get("locations") or [1]) for q in SEARCH["linkedin"]["skill_queries"]))
         for (_, prev_end), (cur_start, _) in zip(sk_ranges, sk_ranges[1:]):
             self.assertEqual(prev_end, cur_start)
 
@@ -99,12 +101,6 @@ class LinkedInTests(unittest.TestCase):
         self.assertIn("PMU", detail["description"])
         self.assertEqual(detail["applicants_n"], 24)
         self.assertTrue(detail["reposted"])
-
-    def test_prefilter_blocks_phase2_generic_titles(self):
-        self.assertTrue(linkedin.title_passes_prefilter("Manager", SCORING, is_phase1=True))
-        self.assertFalse(linkedin.title_passes_prefilter("Manager", SCORING, is_phase1=False))
-        self.assertTrue(linkedin.title_passes_prefilter("PMU Lead — Rural Development", SCORING, is_phase1=False))
-        self.assertFalse(linkedin.title_passes_prefilter("Java Backend Engineer", SCORING, is_phase1=True))
 
 
 class ScoringTests(unittest.TestCase):
@@ -147,6 +143,54 @@ class ScoringTests(unittest.TestCase):
 
         unknown_assoc = score("Associate — Social Impact", "Unknown Small Co", "New Delhi, Delhi, India", age=6, description=RICH_GOV_JD)
         self.assertEqual(unknown_assoc["excluded"], "junior_grade")
+
+    def test_programme_roles_at_unlisted_ngos_are_kept(self):
+        jd = "Manage our community development projects with the state government. Track budgets, partnerships and reporting. " * 3
+        for title in ("Program Manager", "Project Manager", "Operations Manager", "Consultant - Education"):
+            with self.subTest(title=title):
+                self.assertIsNone(score(title, "Aikyam Foundation", description=jd)["excluded"])
+        by_industry = score("Program Manager", "Rainbow Works", description=jd, industries="Non-profit Organizations")
+        self.assertIsNone(by_industry["excluded"])
+        self.assertTrue(by_industry["dev_sector"])
+        self.assertEqual(score("Consultant - Education", "Aikyam Foundation", description="Requires 1-2 years of experience.\n" + jd)["excluded"], "junior_grade")
+
+    def test_transferable_titles_need_context_at_corporates(self):
+        self.assertEqual(score("Transformation Lead", "Acme Corp")["excluded"], "pending_description")
+        gov = score("Transformation Lead", "Acme Corp", description=RICH_GOV_JD)
+        self.assertIsNone(gov["excluded"])
+        boiler = ("Run the delivery roadmap. Education: Bachelor's degree. We hire regardless of race, gender or religion. "
+                  "A strong foundation in delivery and a will to excel in teams. " * 3)
+        self.assertEqual(score("Program Manager", "Acme Corp", description=boiler)["excluded"], "irrelevant")
+        self.assertEqual(SCORER.skills(boiler)[1]["core"], [])
+
+    def test_corporate_lane_is_capped_at_tier3(self):
+        jd = ("Own the transformation office: change management, stakeholder management, KPI governance framework, budget planning, "
+              "process improvement and cross-functional teams. " * 3)
+        job = score("Transformation Manager", "Acme Corp", age=4, description=jd, applicants_n=5)
+        self.assertIsNone(job["excluded"])
+        self.assertEqual(job["band"], "Tier 3")
+        self.assertEqual(score("Transformation Manager", "Acme Corp", age=4, description=jd + " Jira and AWS.")["excluded"], "irrelevant")
+
+    def test_lookalike_titles_do_not_count_as_domain(self):
+        for title in ("Business Development Manager", "Data Governance Lead", "Software Development Manager"):
+            with self.subTest(title=title):
+                self.assertFalse(SCORER.has_domain_marker(title))
+        for title in ("Rural Development Manager", "Governance Consultant", "Business Development Manager - Government"):
+            with self.subTest(title=title):
+                self.assertTrue(SCORER.has_domain_marker(title))
+
+    def test_employer_careers_page_name_and_families(self):
+        self.assertEqual(SCORER.match_employer("UNDP Careers")["id"], "undp")
+        self.assertIsNone(SCORER.match_employer("Careers"))
+        self.assertEqual(SCORER.family("Manager - CSR"), "csr_partnerships")
+        self.assertEqual(SCORER.family("PMU Lead"), "gov_consulting")
+        self.assertEqual(SCORER.family("Transformation Lead"), "transformation_strategy")
+
+    def test_or_equivalent_degree_is_an_accepted_alternative(self):
+        for line in ("Essential: Master's degree or MBA.", "MBA or equivalent required.", "Required: MBA / Master's in any field."):
+            with self.subTest(line=line):
+                self.assertFalse(SCORER.check_required_degree(line))
+        self.assertTrue(SCORER.check_required_degree("Essential: Post Graduate Diploma or MBA."))
 
     def test_generic_title_rescue_and_big4_guardrails(self):
         bad_jd = (
@@ -294,13 +338,14 @@ class PipelineTests(unittest.TestCase):
             "url": "https://www.linkedin.com/jobs/view/101",
         }
         card_mgr_good = dict(card_pmu, job_id="102", title="Manager")
-        card_mgr_phase2 = dict(card_pmu, job_id="103", title="Senior Manager")
+        card_mgr_unknown = dict(card_pmu, job_id="103", title="Senior Manager", company="Acme Corp")
+        card_pm_ngo = dict(card_pmu, job_id="104", title="Program Manager", company="Aikyam Foundation")
 
         def fake_search(http, keywords, location, seconds, max_pages, budget, company_ids=None):
             if "PwC India" in keywords:
                 return [card_pmu, card_mgr_good], {"state": "ok", "pages": 1, "returned": 2, "capped": False}
             if '"PMU" AND' in keywords:
-                return [card_mgr_phase2], {"state": "ok", "pages": 1, "returned": 1, "capped": False}
+                return [card_mgr_unknown, card_pm_ngo], {"state": "ok", "pages": 1, "returned": 2, "capped": False}
             return [], {"state": "ok", "pages": 1, "returned": 0, "capped": False}
 
         def fake_detail(http, jid):
@@ -322,8 +367,10 @@ class PipelineTests(unittest.TestCase):
         titles = {j["title"] for j in jobs}
         self.assertIn("PMU Lead — Rural Development & Livelihoods", titles)
         self.assertIn("Manager", titles)  # Phase 1 generic title rescued
-        self.assertNotIn("Senior Manager", titles)  # Phase 2 generic title blocked pre-enrichment
+        self.assertIn("Program Manager", titles)  # skill search, NGO outside the target list
+        self.assertNotIn("Senior Manager", titles)  # bare grade at an unknown corporate is skipped before reading
         status = json.loads((data / "status.json").read_text(encoding="utf-8"))
+        self.assertIn("Senior Manager · Acme Corp", status["skipped_titles"])
         self.assertEqual(status["sources"]["reliefweb"]["state"], "not_configured")
 
         # Offline rescore must preserve status counters and rescued generic role
@@ -378,6 +425,42 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(by_title["PMU Lead — Rural Development"]["excluded"], "required_degree")
         self.assertEqual(by_title["Program Manager — Public Health"]["excluded"], "experience_over_limit")
         self.assertIsNone(by_title["Senior Manager — Livelihoods"]["excluded"])
+
+    def test_outdated_keyword_hits_are_read_again_once(self):
+        now = common.iso(common.now_utc())
+        src = {"platform": "linkedin", "job_id": "301", "url": "u", "via": ["S01"], "posted_at": now, "precision": "hour"}
+        base = {"title": "Program Manager", "company": "Aikyam Foundation", "location": "Delhi, India", "assume_india": True,
+                "first_seen": now, "last_seen": now, "skill_hits": {"core": ["Education"]}}
+        archive = {"jobs": {"a": {**base, "id": "a", "sources": {"linkedin:301": src}},
+                            "b": {**base, "id": "b", "title": "Java Developer", "sources": {"linkedin:302": dict(src, job_id="302")}}}}
+        common.save_json(pipeline.ARCHIVE, archive)
+        calls = []
+
+        def fake_detail(http, jid):
+            calls.append(jid)
+            return {"description": RICH_GOV_JD, "industries": "Non-profit Organizations"}
+
+        args = type("Args", (), {"max_details": 10})()
+        with patch.object(linkedin, "fetch_detail", side_effect=fake_detail):
+            scan = pipeline.Scan(args)
+            for _ in range(2):
+                scan.enrich(common.Budget(30))
+                scan.compact()
+        self.assertEqual(calls, ["301"])
+        self.assertIn("Livelihoods", scan.archive["jobs"]["a"]["skill_hits"]["core"])
+
+    def test_company_filter_takes_all_roles_at_development_employers(self):
+        args = type("Args", (), {})()
+        scan = pipeline.Scan(args)
+        by_id = {e["id"]: e for e in EMPLOYERS["employers"]}
+        self.assertEqual(scan.filtered_keywords(by_id["room-to-read"]), "")
+        self.assertIn("public sector", scan.filtered_keywords(by_id["pwc-india"]))
+
+    def test_digest_limits_one_family(self):
+        from scanner.digest import diversify
+        ranked = [{"family": "csr", "n": i} for i in range(6)] + [{"family": "health", "n": 6}, {"family": "mel", "n": 7}]
+        self.assertEqual([j["n"] for j in diversify(ranked, 5, 3)], [0, 1, 2, 6, 7])
+        self.assertEqual(len(diversify(ranked[:6], 5, 3)), 5)
 
     def test_read_shards_preserves_fresh_aggregator_guard(self):
         with tempfile.TemporaryDirectory() as td:

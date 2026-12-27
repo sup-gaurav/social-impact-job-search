@@ -1,1 +1,1 @@
-"""Social Impact & Government Advisory Job Radar v1.0 scanner."""
+"""Social Impact & Government Advisory Job Radar v2.0 scanner."""

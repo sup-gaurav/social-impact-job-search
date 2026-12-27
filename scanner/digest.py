@@ -16,6 +16,19 @@ def _age(hours, precision=None):
     return f"{round(hours)}h ago"
 
 
+def diversify(ranked, limit, per_family):
+    """Top roles with at most `per_family` from one role family, then the best of the rest to fill up."""
+    picks, counts = [], {}
+    for job in ranked:
+        family = job.get("family")
+        if counts.get(family, 0) < per_family:
+            picks.append(job)
+            counts[family] = counts.get(family, 0) + 1
+    chosen = {id(j) for j in picks}
+    picks = (picks + [j for j in ranked if id(j) not in chosen])[:limit]
+    return sorted(picks, key=ranked.index)
+
+
 def write_digest(jobs, status, scoring, now):
     windows = scoring["windows"]
     live = [j for j in jobs if not j["excluded"] and not j["closed"] and j["posted_at"]]
@@ -26,7 +39,9 @@ def write_digest(jobs, status, scoring, now):
     if len(primary) < windows["secondary_trigger_below"]:
         extra = [j for j in live if windows["primary_hours"] < j["_age"] <= windows["secondary_hours"]]
         picks, window = primary + extra, windows["secondary_hours"]
-    picks = sorted(picks, key=lambda j: (-j["score"]["total"], j["_age"]))[:10]
+    ranked = sorted(picks, key=lambda j: (-j["score"]["total"], j["_age"]))
+    picks = diversify(ranked, 10, scoring["digest"]["max_per_family"])
+    families = {f["id"]: f["label"] for f in scoring["families"]}
     stamp = now.astimezone(IST).strftime("%d %b %Y, %H:%M IST")
 
     # Tier breakdown for the primary window
@@ -35,7 +50,7 @@ def write_digest(jobs, status, scoring, now):
     t3 = sum(1 for j in primary if j.get("band") == "Tier 3")
     tier_note = f"Tier 1: {t1} · Tier 2: {t2} · Tier 3: {t3}" if primary else "No qualified roles in primary window"
 
-    lines = [f"# Top {len(picks)} government advisory & development roles", "", f"Scan finished {stamp}. Window: last {window} hours. "
+    lines = [f"# Top {len(picks)} public-sector, programme & development roles", "", f"Scan finished {stamp}. Window: last {window} hours. "
              f"{len(primary)} roles cleared the threshold in the last {windows['primary_hours']} hours. {tier_note}.", ""]
     if not picks:
         lines.append("No role cleared the threshold in this window. Check source coverage on the dashboard before treating this as a quiet day.")
@@ -45,9 +60,10 @@ def write_digest(jobs, status, scoring, now):
         link = job.get("apply_url") or job["sources"][0]["url"]
         listing = next((s["url"] for s in job["sources"] if s["platform"] == "linkedin"), job["sources"][0]["url"])
         band_label = f" · {job['band']}" if job.get("band") else ""
+        family = f" · {families[job['family']]}" if job.get("family") in families else ""
         lines += [
             f"{rank}. **{job['title']}** · {job['company']} · {job['city']}",
-            f"   Score {job['score']['total']}{band_label} · {_age(job['_age'], job.get('precision'))} · {fresh}"
+            f"   Score {job['score']['total']}{band_label} · {_age(job['_age'], job.get('precision'))} · {fresh}{family}"
             + (f" · {job['applicants_text']}" if job.get("applicants_text") else ""),
             f"   [Apply]({link}) · [Listing]({listing})",
         ]

@@ -53,25 +53,6 @@ def company_keywords(term: str, skill_terms: list[str]) -> str:
     return f'"{term}" AND ({ors})'
 
 
-def title_passes_prefilter(title: str, scoring_cfg: dict, is_phase1: bool = False) -> bool:
-    """Config-driven pre-scoring filter for LinkedIn cards.
-
-    Titles containing a domain keyword pass in all phases. Bare generic titles
-    (e.g. 'Manager', 'Senior Associate', 'Consultant') pass ONLY in Phase 1
-    employer-restricted searches so Phase 2 skill queries don't waste description
-    reads on irrelevant IT or commercial roles.
-    """
-    pre = (scoring_cfg or {}).get("prefilter") or {}
-    domain_pat = pre.get("domain_title_pattern") or ""
-    generic_pat = pre.get("generic_title_pattern") or ""
-    text = title or ""
-    if domain_pat and re.search(domain_pat, text, re.I):
-        return True
-    if is_phase1 and generic_pat and re.search(generic_pat, text, re.I):
-        return True
-    return False
-
-
 def public_search_url(keywords: str, location: str = "India", seconds: int = 86400, levels: str = "4,5", company_ids=None) -> str:
     params = {"keywords": keywords, "location": location, "f_TPR": f"r{seconds}", "sortBy": "DD"}
     if company_ids:

@@ -54,8 +54,8 @@ def main():
         kw = linkedin.company_keywords(emp["query"], li_terms)
         try:
             cards, st = linkedin.search(http, kw, "India", 108000, 1, Budget(20))
-            rel = sum(1 for c in cards if linkedin.title_passes_prefilter(c["title"], scoring_cfg, is_phase1=True))
-            print(f"   {emp['name'][:26]:26} state={st['state']:10} cards={len(cards):2} prefilter_pass={rel:2}")
+            rel = sum(1 for c in cards if scorer.role_fit(c["title"], scorer.match_employer(c["company"]))[0])
+            print(f"   {emp['name'][:26]:26} state={st['state']:10} cards={len(cards):2} role_fit={rel:2}")
         except Throttled as exc:
             print(f"   {emp['name'][:26]:26} throttled: {exc}")
         except ConnectionError as exc:

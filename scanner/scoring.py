@@ -5,9 +5,13 @@ config/scoring.json so the dashboard Logic tab displays the exact rules used.
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 
 from .common import norm, norm_company
+
+_CAREERS_SUFFIX = re.compile(r"\b(?:careers?|jobs|hiring|recruitment|official)\b")
 
 
 def _rx(pattern: str):
@@ -31,6 +35,11 @@ class Scorer:
         role = scoring["role"]
         self.role_classes = [(name, role[name], [_rx(p) for p in role[name]["patterns"]]) for name in ("core", "strong", "adjacent")]
         self.domain_marker_rx = _rx(role["domain_marker"])
+        self.marker_ignore_rx = _rx(role["marker_ignore"])
+        self.transferable_rx = [_rx(p) for p in role["transferable"]["patterns"]]
+        self.corporate_rx = [_rx(p) for p in role["corporate"]["patterns"]]
+        self.corp_excl_rx = _rx(role["corporate"]["jd_exclusions"])
+        self.families = [(f["id"], f["label"], _rx(f["pattern"])) for f in scoring["families"]]
         self.pure_play_cats = set(role.get("pure_play_categories", []))
         self.pure_play_ids = set(role.get("pure_play_consulting_ids", []))
         self.hard_anchor_rx = _rx(role["generic"]["hard_anchors"])
@@ -63,10 +72,14 @@ class Scorer:
 
         emp_cfg = scoring["employer"]
         self.sector_rx = _rx(emp_cfg["sector_hint"])
+        self.sector_company_rx = _rx(emp_cfg["sector_company_pattern"])
+        self.sector_industry_rx = _rx(emp_cfg["sector_industries"])
+        self.sector_tiers = set(emp_cfg.get("sector_tiers", []))
         self.tier1_tiers = set(emp_cfg.get("tier1_tiers", []))
 
         qr = scoring.get("qualification_rules") or {}
         self.max_exp_years = float(qr.get("max_min_experience_years", 9)) if qr else None
+        self.junior_exp_years = float(qr.get("junior_max_experience_years", 0))
         self.restricted_deg_rx = _rx(qr["restricted_degrees"]) if qr.get("restricted_degrees") else None
         self.essential_cue_rx = _rx(qr["essential_cues"]) if qr.get("essential_cues") else None
         self.preferred_cue_rx = _rx(qr["preferred_cues"]) if qr.get("preferred_cues") else None
@@ -94,13 +107,19 @@ class Scorer:
             r"(?:(\d+)\s*(?:\+)?\s*(?:years?|yrs?)[^.;\n]{0,30}master'?s|master'?s[^.;\n]{0,30}(\d+)\s*(?:\+)?\s*(?:years?|yrs?))"
         )
         self._exp_bachelors_tier_rx = _rx(r"\bbachelor'?s\b")
+        # Archived roles keep keyword hits, not the description. This fingerprint tells the pipeline which of
+        # those hits were made with an older dictionary, so recent ones can be read again.
+        evidence = [scoring["skills"], role["generic"]["hard_anchors"], role["generic"]["jd_exclusions"],
+                    role["corporate"]["jd_exclusions"], qr]
+        self.evidence_rev = hashlib.sha1(json.dumps(evidence, sort_keys=True).encode("utf-8")).hexdigest()[:8]
 
     # ------------------------------------------------------------ employer
     def match_employer(self, company: str):
         full = norm(company)
         if not full:
             return None
-        hit = self.single.get(full) or self.single.get(norm_company(company))
+        plain = re.sub(r"\s+", " ", _CAREERS_SUFFIX.sub(" ", full)).strip()  # "UNDP Careers" is UNDP
+        hit = self.single.get(full) or self.single.get(plain) or self.single.get(norm_company(plain))
         if hit:
             return hit
         for rx, emp in self.multi:
@@ -129,19 +148,55 @@ class Scorer:
     def is_pure_play(self, emp) -> bool:
         return bool(emp and (emp.get("category") in self.pure_play_cats or emp.get("id") in self.pure_play_ids))
 
-    def has_domain_marker(self, title: str) -> bool:
-        return bool(self.domain_marker_rx.search(title or ""))
+    def is_dev_sector(self, company: str, emp=None, industries: str = "") -> bool:
+        """Development, public or non-profit employer: by target list, by name, or by LinkedIn industry."""
+        if self.is_pure_play(emp) or (emp and emp.get("tier") in self.sector_tiers):
+            return True
+        if emp:
+            return False  # the target list already says what kind of employer this is
+        return bool(self.sector_company_rx.search(company or "") or self.sector_industry_rx.search(industries or ""))
 
-    def role_fit(self, title: str, emp=None):
-        low = norm(title)
-        raw = (title or "").lower()
-        if self.has_domain_marker(title) or self.is_pure_play(emp):
+    def has_domain_marker(self, title: str) -> bool:
+        """A development/public-sector word in the title, ignoring look-alikes such as 'business development'."""
+        return bool(self.domain_marker_rx.search(self.marker_ignore_rx.sub(" ", title or "")))
+
+    def role_fit(self, title: str, emp=None, sector: bool = False):
+        """(class name, class config) for a title, or (None, None).
+
+        A title naming the domain, or any listed title at a development-sector employer, is classed directly.
+        Function-only titles elsewhere ("Program Manager", "Transformation Lead") are 'transferable': they pass
+        only if the description supplies the context. Bare grades are 'generic' at known employers only.
+        """
+        low, raw = norm(title), (title or "").lower()
+        sector = sector or self.is_pure_play(emp)
+        if sector or self.has_domain_marker(title):
             for name, cfg, patterns in self.role_classes:
                 if any(p.search(raw) or p.search(low) for p in patterns):
                     return name, cfg
-        if self.is_generic_title(title):
+        if any(p.search(raw) for p in self.transferable_rx) or self.is_corporate_title(title):
+            return "transferable", self.cfg["role"]["transferable"]
+        if (emp or sector) and self.is_generic_title(title, any_length=sector):
             return "generic", self.cfg["role"]["generic"]
         return None, None
+
+    def is_corporate_title(self, title: str) -> bool:
+        return any(p.search(title or "") for p in self.corporate_rx)
+
+    def family(self, title: str) -> str:
+        """Role family shown on the dashboard. First match wins; the order is in config."""
+        return next((fid for fid, _, rx in self.families if rx.search(title or "")), self.families[-1][0])
+
+    def read_priority(self, job: dict):
+        """How much a listing deserves a description read; None when reading cannot change the outcome."""
+        title, emp = job.get("title", ""), self.match_employer(job.get("company", ""))
+        if self.title_exclusion(title, emp) or not self.locate(job.get("location", ""), job.get("assume_india", False))["india"]:
+            return None
+        sector = self.is_dev_sector(job.get("company", ""), emp, job.get("industries") or "")
+        cls = self.role_fit(title, emp, sector)[0] or ("generic" if job.get("generic_candidate") and emp else None)
+        if not cls:
+            return None
+        points = {"core": 30, "strong": 26, "adjacent": 20, "transferable": 14, "generic": 12}[cls]
+        return points + (20 if sector else 8 if emp else 0) + (6 if self.has_domain_marker(title) else 0)
 
     def skills(self, text: str):
         matched, points = {}, 0
@@ -155,6 +210,7 @@ class Scorer:
         return {
             "has_anchor": bool(self.hard_anchor_rx.search(text or "")),
             "has_jd_excl": bool(self.jd_excl_rx.search(text or "")),
+            "has_corp_excl": bool(self.corp_excl_rx.search(text or "")),
         }
 
     def check_required_degree(self, text: str) -> bool:
@@ -300,22 +356,23 @@ class Scorer:
             city_group=place["group"],
         )
 
+        sector = self.is_dev_sector(job.get("company", ""), emp, job.get("industries") or "")
+        job["dev_sector"], job["family"] = sector, self.family(title)
+
         # Title-only exclusions run before role classification so excluded grades/roles
         # are reported honestly instead of being silently dropped as "irrelevant".
         title_excl = self.title_exclusion(title, emp)
-        cls, role_cfg = self.role_fit(title, emp)
+        cls, role_cfg = self.role_fit(title, emp, sector)
         if not cls and job.get("generic_candidate"):
             cls, role_cfg = "generic", cfg["role"]["generic"]
         if not cls:
-            job["score"] = None
-            job["excluded"] = title_excl or "irrelevant"
-            job["band"] = None
-            return job
+            return self._reject(job, title_excl or "irrelevant")
 
         stored = job.get("skill_hits")
         if stored and len(desc) < 200:
-            matched = stored
-            skill_pts = sum(min(grp["cap"], len(stored.get(name, [])) * grp["each"]) for name, grp, _ in self.skill_groups)
+            # Hits recorded under a label that no longer exists came from a rule that was dropped or tightened.
+            matched = {name: [label for label, _ in terms if label in stored.get(name, [])] for name, _, terms in self.skill_groups}
+            skill_pts = sum(min(grp["cap"], len(matched[name]) * grp["each"]) for name, grp, _ in self.skill_groups)
             gen_check = job.get("generic_check") or {}
             qual_check = job.get("qual_check")
             if qual_check is None:
@@ -328,31 +385,27 @@ class Scorer:
         core_hits = len(matched.get("core", []))
         read = bool(stored) or len(desc) >= 200
 
-        if cls == "generic":
-            # Generic titles from Big 4 / corporate employers require explicit domain anchor + core hits + zero JD exclusions.
-            enough = (
-                bool(gen_check.get("has_anchor"))
-                and core_hits >= role_cfg["min_core_hits"]
-                and not bool(gen_check.get("has_jd_excl"))
-            )
+        if cls in ("generic", "transferable"):
             if not read:
-                job["score"] = None
-                job["excluded"] = title_excl or "pending_description"
-                job["band"] = None
-                return job
+                return self._reject(job, title_excl or "pending_description")
+            clean = not gen_check.get("has_jd_excl")
+            if sector:
+                enough = core_hits >= role_cfg["min_core_hits_sector"]
+            else:
+                enough = clean and bool(gen_check.get("has_anchor")) and core_hits >= role_cfg["min_core_hits"]
             if not enough:
-                job["score"] = None
-                job["excluded"] = title_excl or "irrelevant"
-                job["band"] = None
-                return job
+                corp = cfg["role"]["corporate"]
+                if (self.is_corporate_title(title) and clean and gen_check.get("has_corp_excl") is False
+                        and len(matched.get("execution", [])) >= corp["min_execution_hits"]):
+                    cls, role_cfg = "corporate", corp
+                else:
+                    return self._reject(job, title_excl or "irrelevant")
 
-        if cls == "generic":
-            role_pts = role_cfg["program_manager_points"] if re.search(r"program(?:me)?\s+manager", title, re.I) else role_cfg["points"]
-            cap = role_cfg.get("cap", 100)
-        else:
-            role_pts, cap = role_cfg["points"], role_cfg.get("cap", 100)
-        if cls == "adjacent" and core_hits >= role_cfg["boost_core_hits"]:
-            role_pts, cap = role_cfg["boost_points"], role_cfg["boost_cap"]
+        role_pts, cap, boosted = role_cfg["points"], role_cfg.get("cap", 100), False
+        if role_cfg.get("boost_core_hits") and core_hits >= role_cfg["boost_core_hits"]:
+            role_pts, cap, boosted = role_cfg["boost_points"], role_cfg["boost_cap"], True
+        if cls == "generic" and core_hits < role_cfg["min_core_hits"]:
+            role_pts, cap = role_cfg["points_thin"], role_cfg["cap_thin"]  # sector employer, little stated scope
 
         title_only = len(desc) < 200 and not stored
         if title_only:
@@ -361,6 +414,8 @@ class Scorer:
 
         if emp:
             emp_pts = emp.get("points") or cfg["employer"]["tier_points"].get(emp["tier"], 10)
+        elif sector:
+            emp_pts = cfg["employer"]["dev_sector"]
         else:
             emp_pts = (
                 cfg["employer"]["non_target_sector"]
@@ -394,17 +449,15 @@ class Scorer:
             and qual_check["min_experience_years"] > self.max_exp_years
         ):
             excluded = "experience_over_limit"
-        if (
-            not excluded
-            and cls == "adjacent"
-            and read
-            and core_hits < role_cfg["context_core_hits"]
-            and not self.has_domain_marker(title)
-            and not self.is_pure_play(emp)
-        ):
-            excluded = "no_domain_context"
+        if not excluded and read and not sector and cls in ("core", "strong", "adjacent"):
+            # A domain word in the title is a claim; the description has to back it up.
+            if core_hits < (role_cfg["context_core_hits"] if cls == "adjacent" else 1):
+                excluded = "no_domain_context"
         if not excluded and level and level.get("tier1_only") and not tier1_firm:
-            excluded = "junior_grade"
+            asked = qual_check.get("min_experience_years")
+            entry_level = asked is not None and asked <= self.junior_exp_years
+            if entry_level or not (sector and level.get("sector_ok")):
+                excluded = "junior_grade"
         if not excluded and total < cfg["threshold"]:
             excluded = "below_threshold"
 
@@ -418,7 +471,7 @@ class Scorer:
             "seniority": sen_pts,
             "location": place["points"],
             "fresh": fresh,
-            "role_class": role_cfg["label"] + (" (domain context in description)" if cls == "adjacent" and role_pts > role_cfg["points"] else ""),
+            "role_class": role_cfg["label"] + (" (strong domain context)" if boosted else ""),
             "seniority_label": sen_label,
             "title_only": title_only,
         }
@@ -427,11 +480,16 @@ class Scorer:
         job["band"] = self.band(total) if not excluded else None
         return job
 
-    def is_generic_title(self, title: str) -> bool:
+    @staticmethod
+    def _reject(job, reason):
+        job.update(score=None, excluded=reason, band=None)
+        return job
+
+    def is_generic_title(self, title: str, any_length: bool = False) -> bool:
         """A bare management/consulting grade such as 'Manager' or 'Senior Associate'."""
         words = re.sub(r"[^a-z ]+", " ", (title or "").lower()).split()
         max_w = self.cfg["role"]["generic"]["max_words"]
-        if not (0 < len(words) <= max_w):
+        if not words or (len(words) > max_w and not any_length):
             return False
         if self.generic_title_rx and self.generic_title_rx.search(title or ""):
             return True
