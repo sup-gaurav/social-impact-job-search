@@ -61,6 +61,7 @@ class Scan:
         self.secondary_used = False
         self.details = {"read": 0, "failed": 0, "unread": 0}
         self.touched = set()
+        self.skipped_titles = []
 
     # ------------------------------------------------------------ helpers
     def phase(self, number, name):
@@ -83,26 +84,35 @@ class Scan:
     def prepare_companies(self, queries):
         """Prepare searches without HTTP; a cache miss uses the existing keyword fallback."""
         resolved = 0
+        employers = {e["id"]: e for e in self.employers["employers"]}
         for q in queries:
             entry = self.archive["learned"].get(q["employer_id"], {})
             hits = entry.get("linkedin_ids") if entry.get("ids_rule") == IDS_RULE else None
             if hits:
-                q.update(company_ids=[h["id"] for h in hits], keywords=linkedin.or_terms(self.search["linkedin"]["company_terms"]),
-                         mode="company_filter", company_names=[h["name"] for h in hits])
+                # A development organisation is relevant by itself, so take every opening; filter others by domain terms.
+                q.update(company_ids=[h["id"] for h in hits], keywords=self.filtered_keywords(employers[q["employer_id"]]),
+                         mode="company_filter", company_names=[h["name"] for h in hits],
+                         max_pages=self.search["linkedin"]["max_pages_company"])
                 resolved += 1
             else:
                 q["mode"] = "keyword"
+                # Without a company filter most results are other employers, so one page is enough.
+                q["max_pages"] = min(q["max_pages"], self.search["linkedin"].get("max_pages_company_fallback", q["max_pages"]))
         return resolved
 
+    def filtered_keywords(self, emp):
+        """Keywords used alongside LinkedIn's exact company filter."""
+        return "" if self.scorer.is_dev_sector(emp["name"], emp) else linkedin.or_terms(self.search["linkedin"]["company_terms"])
+
     def refresh_company_ids(self, queries, budget):
-        """Best-effort cache maintenance for future scans, after all LinkedIn job reads."""
+        """Resolve missing or stale LinkedIn company ids. Runs before the secondary window, which uses the result."""
         stats = {"attempted": 0, "refreshed": 0}
         employers = {e["id"]: e for e in self.employers["employers"]}
         stale = self.started - timedelta(days=30)
         # pages that share an employer's name but are not the employer (stadiums, fan pages, foreign branches)
         reject = re.compile(self.search["linkedin"].get("company_name_reject") or r"(?!)", re.I)
         for q in queries:
-            if budget.spent or self.guard.aborted or stats["attempted"] >= 15:
+            if budget.spent or self.guard.aborted or stats["attempted"] >= self.args.max_lookups:
                 break
             emp = employers[q["employer_id"]]
             entry = self.archive["learned"].setdefault(emp["id"], {})
@@ -275,26 +285,17 @@ class Scan:
     def merge(self):
         """Phase 5: cross-platform dedup. LinkedIn is the source of truth for posting time."""
         jobs, now = self.archive["jobs"], iso(self.started)
-        touched = set()
+        touched, titles = set(), Counter()
         skipped = 0
         for obs in self.observations:
             emp = self.scorer.match_employer(obs["company"])
-            is_phase1 = str(obs.get("via") or "").startswith("C")
-            if obs["platform"] == "linkedin" and not linkedin.title_passes_prefilter(obs["title"], self.scoring, is_phase1=is_phase1):
-                skipped += 1
-                continue
-            cls = self.scorer.role_fit(obs["title"], emp)[0]
-            generic = False
+            sector = obs["platform"] == "reliefweb" or self.scorer.is_dev_sector(obs["company"], emp)
+            cls = self.scorer.role_fit(obs["title"], emp, sector)[0]
             if not cls:
                 skipped += 1
+                titles[f"{obs['title']} · {obs['company']}"] += 1
                 continue
-            if cls == "generic":
-                # Generic grade titles pass pre-filtering only from Phase 1 (employer-restricted) searches
-                # or direct ATS/ReliefWeb feeds; Phase 2 skill queries cannot archive bare generic titles.
-                if obs["platform"] == "linkedin" and not is_phase1:
-                    skipped += 1
-                    continue
-                generic = True
+            generic = cls == "generic"  # a bare grade at a known employer: the job id, not the title, identifies it
             place = self.scorer.locate(obs["location"], obs["assume_india"])
             company_key = emp["id"] if emp else norm_company(obs["company"])
             key = stable_id(company_key, "generic", obs["job_id"]) if generic else stable_id(company_key, norm_title(obs["title"]), place["city"])
@@ -333,6 +334,7 @@ class Scan:
             if obs.get("description") and len(obs["description"]) > max(job.get("desc_chars", 0), len(job.get("description") or "")):
                 job["description"] = obs["description"]
         self.funnel["irrelevant_titles"] = skipped
+        self.skipped_titles = [title for title, _ in titles.most_common(150)]
         self.touched = touched
         return touched
 
@@ -342,7 +344,7 @@ class Scan:
             desc = job.get("description") or ""
             if len(desc) >= 200:
                 full_text = job["title"] + "\n" + desc
-                job["skill_hits"] = self.scorer.skills(full_text)[1]
+                job["skill_hits"], job["evidence_rev"] = self.scorer.skills(full_text)[1], self.scorer.evidence_rev
                 job["generic_check"] = self.scorer.generic_evidence(full_text)
                 job["qual_check"] = self.scorer.jd_qualification_checks(full_text)
                 job["desc_chars"], job["excerpt"] = len(desc), desc[:700]
@@ -371,36 +373,27 @@ class Scan:
 
     # ------------------------------------------------------------ enrich
     def enrich(self, budget):
-        """Read LinkedIn descriptions for the most promising unread roles."""
+        """Read LinkedIn descriptions, best prospects first.
+
+        Covers unread roles, plus recent roles whose stored keyword hits predate the current dictionary.
+        """
         candidates = []
-        # Roles seen in this run, plus recent ones from earlier runs that were published on their title alone.
-        recent = self.windows["secondary_hours"]
         for key, job in self.archive["jobs"].items():
-            if key not in self.touched:
-                seen = self.best_posted(job)
-                if not seen or age_hours(parse_iso(seen["posted_at"]), self.started) > recent:
-                    continue
-            if job.get("detail_at") or job.get("skill_hits") or len(job.get("description") or "") >= 200:
-                continue
-            li = next((s for s in job["sources"].values() if s["platform"] == "linkedin"), None)
-            if not li:
-                continue
             best = self.best_posted(job)
             age = age_hours(parse_iso(best["posted_at"]), self.started) if best else None
-            probe = self.scorer.score(dict(job), age)
+            outdated = bool(job.get("skill_hits")) and job.get("evidence_rev") != self.scorer.evidence_rev
+            unread = not (job.get("detail_at") or job.get("skill_hits") or len(job.get("description") or "") >= 200)
+            if job.get("closed") or not (unread or outdated):
+                continue
+            limit_hours = self.windows["reread_hours"] if outdated else self.windows["secondary_hours"]
+            if (age is None or age > limit_hours) and (outdated or key not in self.touched):
+                continue
+            li = next((s for s in job["sources"].values() if s["platform"] == "linkedin"), None)
+            priority = self.scorer.read_priority(job) if li else None
+            if priority is None:
+                continue
             stale = age is None or age > self.windows["primary_hours"]
-            if probe["excluded"] == "pending_description":
-                candidates.append((stale, -40, key, li["job_id"]))
-                continue
-            if not probe["score"] or probe["excluded"] in (
-                "non_india", "junior", "clinical_medical", "k12_academic",
-                "it_engineering", "finance_tax_sales", "hr_payroll",
-                "required_degree", "experience_over_limit", "junior_grade", "irrelevant",
-            ):
-                continue
-            if probe["score"]["role"] < 20:
-                continue
-            candidates.append((stale, -probe["score"]["base"], key, li["job_id"]))
+            candidates.append((stale, -priority, key, li["job_id"]))
         candidates.sort()
         limit = max(0, self.args.max_details - self.details["read"])
         read = failed = 0
@@ -412,7 +405,7 @@ class Scan:
                 failed += 1
                 continue
             job = self.archive["jobs"][key]
-            job["detail_at"] = iso(now_utc())
+            job["detail_at"], job["evidence_rev"] = iso(now_utc()), self.scorer.evidence_rev
             for field in ("description", "seniority_level", "employment_type", "job_function", "industries",
                           "applicants_text", "applicants_n", "apply_url", "closed"):
                 if detail.get(field) not in (None, ""):
@@ -468,6 +461,7 @@ class Scan:
                 "closed": bool(job.get("closed")), "excerpt": job.get("excerpt") or (job.get("description") or "")[:700],
                 "desc_chars": job.get("desc_chars") or len(job.get("description") or ""),
                 "score": scored["score"], "matched": scored["matched"], "excluded": scored["excluded"], "band": scored["band"],
+                "family": scored["family"], "dev_sector": scored["dev_sector"],
             })
         out.sort(key=lambda j: (j["excluded"] is not None, -(j["score"]["total"]), j["posted_at"] or ""))
         primary, secondary = self.windows["primary_hours"], self.windows["secondary_hours"]
@@ -492,6 +486,7 @@ class Scan:
                         status = self.ats_status.get(key, {})
                         if status.get("listings_read"):
                             status[field] += 1
+        self.funnel["families_secondary"] = dict(Counter(j["family"] for j in q72).most_common())
         self.funnel.update(
             observations=len(self.observations) if finished else self.funnel.get("observations", 0), roles_in_archive=len(jobs), published=len(out), dropped_low_relevance=dropped,
             qualified_total=len(qualified), qualified_primary=len(q30), qualified_secondary=len(q72),
@@ -518,6 +513,7 @@ class Scan:
             "duration_seconds": round((now - self.started).total_seconds()), "trigger": os.environ.get("SCAN_TRIGGER") or os.environ.get("GITHUB_EVENT_NAME") or "local",
             "run_id": run_id, "run_url": f"https://github.com/{repo}/actions/runs/{run_id}" if run_id and repo else None,
             "secondary_window_used": self.secondary_used, "phases": [{k: v for k, v in p.items() if not k.startswith("_")} for p in self.phases],
+            "skipped_titles": self.skipped_titles,
             "sources": self.sources, "funnel": self.funnel, "queries": self.queries, "ats": self.ats_status,
             "coverage_note": "Counts reflect what public, logged-out sources returned to this runner. A failed, capped or blocked source is a gap, not zero vacancies.",
         }
@@ -545,8 +541,8 @@ class Scan:
             known = learned.get(emp.get("same_as") or emp["id"], {})
             entry["linkedin_slug"] = known.get("linkedin_slug")
             entry["linkedin_ids"] = [h["id"] for h in known.get("linkedin_ids") or []]
-            terms = self.search["linkedin"]["company_terms"]
-            entry["linkedin_keywords"] = linkedin.or_terms(terms) if entry["linkedin_ids"] else linkedin.company_keywords(emp["query"], terms)
+            entry["linkedin_keywords"] = (self.filtered_keywords(emp) if entry["linkedin_ids"]
+                                          else linkedin.company_keywords(emp["query"], self.search["linkedin"]["company_terms"]))
             employers.append(entry)
         return {"categories": self.employers["categories"], "tiers": self.employers["tiers"], "employers": employers,
                 "scoring": self.scoring, "search": self.search}
@@ -599,6 +595,7 @@ class Scan:
             if args.rescore and status and status.get("state") == "complete":
                 self.phases, self.queries, self.ats_status = status.get("phases", []), status.get("queries", []), status.get("ats", {})
                 self.sources, self.funnel = status.get("sources", {}), status.get("funnel", {})
+                self.skipped_titles = status.get("skipped_titles", [])
                 self.started = parse_iso(status.get("started")) or self.started
                 self.guard.events = self.sources.get("linkedin", {}).get("throttle_events", 0)
                 self.touched = {j["id"] for j in (load_json(DATA / "jobs.json", {}) or {}).get("jobs", []) if j.get("in_latest_scan")}
@@ -650,14 +647,19 @@ class Scan:
             self.enrich(detail_budget)
         found = self.qualified_in_window(primary)
         self.funnel["qualified_primary_before_supplement"] = found
+        with Budget(args.lookup_minutes * 60) as lookup_budget:
+            refresh = self.refresh_company_ids(company, lookup_budget)
         if found < self.windows["secondary_trigger_below"] and not args.no_secondary:
             self.secondary_used = True
             p2b = self.phase("2b", f"Secondary window ({secondary}h) volume supplement")
+            self.prepare_companies(company)
+            # Keyword fallbacks return mostly other employers; the wider window is worth it only with an exact filter.
+            wider = skill + [q for q in company if q["mode"] == "company_filter"]
             with li_budget:
-                done = self.run_linkedin(skill + company, secondary, li_budget)
-            self.close(p2b, "ok" if done == len(skill) + len(company) else "partial" if done else "failed",
-                       reason=f"only {found} roles cleared the threshold in {primary}h", queries=len(skill) + len(company), completed=done,
-                       **self.search_counts(len(skill) + len(company)))
+                done = self.run_linkedin(wider, secondary, li_budget)
+            self.close(p2b, "ok" if done == len(wider) else "partial" if done else "failed",
+                       reason=f"only {found} roles cleared the threshold in {primary}h", queries=len(wider), completed=done,
+                       **self.search_counts(len(wider)))
 
         p3 = self.phase(3, "Naukri.com")
         rows, nk = naukri.canary(Http(min_gap=1, max_gap=2))
@@ -688,8 +690,6 @@ class Scan:
         touched = self.merge()
         with detail_budget:
             detail = self.enrich(detail_budget)
-        with li_budget, Budget(min(60, li_budget.left)) as lookup_budget:
-            refresh = self.refresh_company_ids(company, lookup_budget)
         self.sources["linkedin"] = {"details": detail, "id_refresh": refresh}
         self.close(p5, "ok" if not detail["failed"] and not detail["unread"] else "partial", unique_roles=len(touched), descriptions=detail)
 
@@ -712,10 +712,12 @@ def main():
     parser.add_argument("--rescore", action="store_true", help="re-apply scoring to the archive without any network calls")
     parser.add_argument("--warm-company-ids", action="store_true", help="resolve LinkedIn f_C company ids into state/archive.json and exit")
     parser.add_argument("--max-queries", type=int, default=0, help="limit queries per phase (smoke test")
-    parser.add_argument("--max-details", type=int, default=int(os.environ.get("MAX_DETAILS", 220)))
+    parser.add_argument("--max-details", type=int, default=int(os.environ.get("MAX_DETAILS", 320)))
+    parser.add_argument("--max-lookups", type=int, default=int(os.environ.get("MAX_LOOKUPS", 40)), help="LinkedIn company ids to resolve per scan")
+    parser.add_argument("--lookup-minutes", type=float, default=float(os.environ.get("LOOKUP_MINUTES", 4)))
     parser.add_argument("--no-secondary", action="store_true")
     parser.add_argument("--linkedin-minutes", type=float, default=float(os.environ.get("LINKEDIN_MINUTES", 40)))
-    parser.add_argument("--detail-minutes", type=float, default=float(os.environ.get("DETAIL_MINUTES", 15)))
+    parser.add_argument("--detail-minutes", type=float, default=float(os.environ.get("DETAIL_MINUTES", 20)))
     parser.add_argument("--ats-minutes", type=float, default=float(os.environ.get("ATS_MINUTES", 8)))
     for kind in ("employer", "skill"):
         parser.add_argument(f"--{kind}-start", type=int, default=0, help="inclusive index")

@@ -1,6 +1,6 @@
 {
-  "version": "1.0",
-  "note": "Transparent 100-point rule-based score calibrated for senior Government Advisory, PMU, Development Sector, Livelihoods/Skilling, Public Health, Education, Gender, MEL/MIS and CSR program management roles in India.",
+  "version": "2.0",
+  "note": "Transparent 100-point rule-based score for mid-senior public-sector consulting, programme delivery, transformation, policy, MEL/MIS, proposals, capacity building, health, livelihoods, climate, digital governance and CSR/partnership roles in India. Titles open the door; the employer type and the description decide.",
   "weights": {
     "role": 35,
     "skills": 25,
@@ -35,14 +35,14 @@
     "secondary_hours": 72,
     "secondary_trigger_below": 10,
     "verified_single_platform_hours": 12,
-    "retain_days": 14
+    "retain_days": 14,
+    "reread_hours": 168
   },
   "prefilter": {
-    "domain_title_pattern": "program|programme|project|pmu|government|public|policy|livelihood|skill|health|csr|social|impact|rural|gender|women|\\bmel\\b|m&e|monitoring|evaluation|\\bmis\\b|grant|fundrais|partnership|development|governance|education|advisory|consulting|bid|proposal|sustainability|esg|philanthrop|nonprofit|\\bngo\\b|fellowship|\\bshg\\b|\\bfpo\\b|nsdc|srlm|nrlm|welfare|tribal|community",
     "generic_title_pattern": "\\b(manager|senior associate|consultant|associate|lead|director|officer|advisor|specialist|head)\\b"
   },
   "role": {
-    "domain_marker": "pmu|project management unit|government|public sector|livelihood|skill|public health|health system|mobile medical|telemedicine|csr|corporate social|social impact|rural|gender|women|\\bmel\\b|m&e|monitoring and evaluation|\\bngo\\b|policy|grant|fundrais|philanthrop|development|governance|education|fellowship|\\bshg\\b|\\bfpo\\b|nsdc|srlm|nrlm|\\bsdg\\b|sustainability|\\besg\\b|nonprofit|social sector|digital public infrastructure|\\bdpi\\b|welfare|tribal|community",
+    "domain_marker": "\\bpmu\\b|project management unit|government|\\bgovt\\b|public sector|public policy|public affairs|livelihood|skilling|skill development|public health|health system|health program|healthcare program|nutrition|maternal|mobile medical|telemedicine|\\bcsr\\b|corporate social|social (?:impact|sector|development|protection|inclusion|performance|welfare|policy)|rural|gender|women|\\bmerl?s?\\b|\\bmels?\\b|\\bm&e\\b|monitoring (?:and|&) evaluation|monitoring,? evaluation|impact (?:evaluation|assessment|measurement)|\\bngo\\b|policy|\\bgrants?\\b|fund.?rais|philanthrop|development|governance|education|fellowship|\\bshg\\b|\\bfpos?\\b|nsdc|srlm|nrlm|\\bsdgs?\\b|sustainability|\\besg\\b|climate|nonprofit|non-profit|digital public infrastructure|\\bdpi\\b|govtech|e-?governance|welfare|tribal|community|agricultur|farmer|\\bmsmes?\\b|entrepreneurship|\\bwash\\b|sanitation|safeguards?|resettlement|socio-?economic|humanitarian|smart cit|urban",
     "pure_play_categories": [
       "multilaterals_un",
       "philanthropies_foundations",
@@ -64,67 +64,86 @@
     ],
     "core": {
       "points": 35,
-      "label": "Direct bullseye advisory / development / PMU title",
+      "label": "Direct match: public-sector consulting, PMU or development programme title",
       "patterns": [
         "\\bpmu\\b",
         "project management unit",
         "government advisory",
         "public sector",
-        "state lead",
-        "state program",
-        "state programme",
+        "state (?:lead|head|manager|director)",
+        "state (?:program|project)(?:me)?",
         "livelihood",
         "skilling",
         "skill development",
-        "\\bcsr\\b",
-        "corporate social responsibility",
         "social impact",
+        "social development",
+        "social sector",
         "public health",
-        "health systems",
+        "health systems?",
         "mobile medical",
         "telemedicine",
+        "nutrition",
         "women entrepreneurship",
         "women empowerment",
         "\\bgender\\b",
         "deputy team lead",
-        "team lead.{0,20}\\bpmu\\b",
-        "development consulting",
+        "team lead(?:er)?.{0,20}\\bpmu\\b",
+        "development consult",
         "policy manager",
         "policy lead",
         "rural development",
-        "program(?:me)?\\s+(?:manager|lead|director|head|officer)"
+        "program(?:me)?s?\\s+(?:manager|management|lead|director|head|officer|specialist)",
+        "(?:manager|lead|head|director|officer)\\s*[,–—-]*\\s*program(?:me)?s?\\b",
+        "technical support unit"
       ],
       "cap": 100
     },
     "strong": {
       "points": 30,
-      "label": "Strong core program / MEL / partnerships / policy title",
+      "label": "Strong match: project, MEL, policy, proposals, CSR or partnerships title",
       "patterns": [
-        "lead project manager",
-        "project manager",
-        "\\bmel\\b",
-        "m&e",
-        "monitoring and evaluation",
-        "partnerships?\\s+(?:manager|lead|head|director)",
-        "grants?\\s+(?:manager|lead|head|director)",
-        "fundrais(?:ing|er)\\s+(?:manager|lead|head|director)",
+        "project\\s+(?:manager|lead|director|head|officer|coordinator)",
+        "\\bmels?\\b",
+        "\\bmerl?s?\\b",
+        "\\bm&e\\b",
+        "monitoring.{0,6}evaluation",
+        "impact (?:evaluation|assessment|measurement)",
+        "\\bcsr\\b",
+        "corporate social responsibility",
+        "partnerships?",
+        "grants?\\s+(?:manager|lead|head|director|management)",
+        "fund.?rais",
         "bid manager",
-        "proposal manager",
+        "proposal",
         "public policy",
-        "esg.{0,20}program",
-        "sustainability.{0,20}program",
+        "public affairs",
+        "government (?:relations|affairs|partnerships|liaison)",
+        "\\bgovt\\b.{0,12}relation",
+        "esg",
+        "sustainability",
+        "climate",
         "ai for social impact",
         "digital public infrastructure",
         "\\bdpi\\b",
+        "govtech",
+        "e-?governance",
         "fellowship.{0,20}(?:manager|lead|head|director)",
-        "(?:manager|lead|head|director).{0,20}fellowship"
+        "(?:manager|lead|head|director).{0,20}fellowship",
+        "safeguards?",
+        "resettlement",
+        "socio-?economic",
+        "capacity building",
+        "entrepreneurship",
+        "\\bmsmes?\\b",
+        "agricultur",
+        "program(?:me)?\\s+(?:coordinator|associate|operations)"
       ],
       "cap": 100
     },
     "adjacent": {
-      "points": 20,
-      "label": "Adjacent consulting / research / advisory title",
-      "boost_points": 27,
+      "points": 24,
+      "label": "Adjacent consulting, research, training or advisory title",
+      "boost_points": 29,
       "boost_core_hits": 3,
       "patterns": [
         "senior associate",
@@ -132,19 +151,22 @@
         "managing consultant",
         "senior consultant",
         "\\bconsultant\\b",
-        "research manager",
-        "strategy.{0,12}operations",
-        "capacity building",
+        "research (?:manager|lead|head|associate|specialist|officer|consultant)",
+        "strategy",
         "curriculum",
-        "program(?:me)? specialist",
-        "technical advisor",
+        "\\btraining\\b",
+        "learning (?:and|&) development",
+        "technical (?:advisor|specialist|lead|director)",
         "senior advisor",
-        "\\badvisor\\b"
+        "\\badvisor\\b",
+        "policy",
+        "governance",
+        "community",
+        "urban"
       ],
       "cap": 74,
       "boost_cap": 89,
-      "context_core_hits": 2,
-      "context_title": "pmu|government|public|livelihood|skill|health|csr|social|impact|rural|gender|mel|policy|grant|education|development|governance|nonprofit"
+      "context_core_hits": 2
     },
     "generic": {
       "label": "Generic management/consulting title, rescued from description",
@@ -153,8 +175,90 @@
       "cap": 100,
       "min_core_hits": 3,
       "max_words": 7,
-      "hard_anchors": "government advisory|public sector|\\bpmu\\b|project management unit|social impact|development sector|livelihoods?|rural development|public health|corporate social responsibility|\\bcsr\\b|scheme convergence|\\bshg\\b|\\bfpo\\b|\\bnsdc\\b|\\bsrlm\\b|\\bnrlm\\b|\\bsdg\\b|nonprofit|philanthrop|foundation|state government|rural entrepreneurship",
-      "jd_exclusions": "\\bsap\\b|\\babap\\b|\\bjava\\b|statutory audit|internal audit|direct tax|indirect tax|transfer pricing|credit risk|investment banking|software development lifecycle|salesforce developer|\\bdevops\\b|kubernetes|chartered accountant|equity research"
+      "hard_anchors": "government advisory|public sector|\\bpmu\\b|project management unit|social impact|social sector|development sector|livelihoods?|rural development|public health|corporate social responsibility|\\bcsr\\b|scheme convergence|\\bshgs?\\b|\\bfpos?\\b|\\bnsdc\\b|\\bsrlm\\b|\\bnrlm\\b|\\bsdgs?\\b|non-?profit|\\bngos?\\b|philanthrop|(?:state|central|local) governments?|government (?:schemes?|programm?e?s?|departments?|officials?|agenc(?:y|ies)|bodies|stakeholders?|clients?)|rural entrepreneurship|international development|development partners?|underserved|marginali[sz]ed",
+      "jd_exclusions": "\\bsap\\b|\\babap\\b|\\bjava\\b|statutory audit|internal audit|direct tax|indirect tax|transfer pricing|credit risk|investment banking|software development lifecycle|salesforce developer|\\bdevops\\b|kubernetes|chartered accountant|equity research",
+      "min_core_hits_sector": 1,
+      "points_thin": 24,
+      "cap_thin": 79
+    },
+    "marker_ignore": "(?:business|software|product|application|app|web|website|drug|battery(?: pack)?|process|clinical|formulation|sales|market|channel|technology|platform|curriculum vitae|real estate|land|talent|game|franchise|new product|brand|customer|leadership) development|r&d|development (?:cent(?:er|re)|engineer|program manager)|research (?:and|&) development|(?:data|ai|it|corporate|cloud|information|model|sap|sox|clinical|security) governance|governance,? risk|\\bgrc\\b|(?:insurance|privacy|security|credit|underwriting) policy|policy (?:servicing|administration)|(?:medical|patient|customer|partner) education|developer community|community (?:manager|management|moderat)[^-–|]*(?:social media|discord|gaming)?|urban company",
+    "transferable": {
+      "label": "Transferable title, confirmed by the description",
+      "points": 27,
+      "cap": 84,
+      "boost_core_hits": 3,
+      "boost_points": 32,
+      "boost_cap": 94,
+      "min_core_hits_sector": 1,
+      "min_core_hits": 2,
+      "patterns": [
+        "(?:program|project)(?:me)?s?\\b.{0,24}(?:manager|management|lead|director|head|officer|coordinator|specialist|associate)",
+        "(?:manager|lead|director|head|officer|coordinator|specialist)\\b.{0,30}(?:program|project)(?:me)?s?\\b",
+        "\\bpmo\\b",
+        "implementation",
+        "(?:state|regional|zonal|district|cluster)\\s+(?:manager|head|lead|director|coordinator|consultant)",
+        "strategy",
+        "strategic (?:initiatives?|projects?|partnerships?|alliances?)",
+        "transformation",
+        "change management",
+        "chief of staff",
+        "founder'?s office",
+        "operations?\\s+(?:manager|lead|head|director|excellence)",
+        "(?:manager|lead|head|director)\\b.{0,12}operations?\\b",
+        "business excellence",
+        "stakeholder",
+        "institutional (?:partnerships?|relations|development)",
+        "alliances?",
+        "external (?:affairs|relations)",
+        "\\bmis\\b",
+        "\\bevaluation\\b",
+        "\\bmonitoring\\b",
+        "research (?:manager|lead|head|associate|specialist|officer|consultant)",
+        "knowledge management",
+        "\\bbids?\\b",
+        "\\btenders?\\b",
+        "\\brfps?\\b",
+        "procurement",
+        "proposals?",
+        "\\btraining\\b",
+        "learning (?:and|&) development",
+        "\\bl&d\\b",
+        "capability",
+        "organi[sz]ation(?:al)? development",
+        "talent development",
+        "curriculum",
+        "\\bhr\\b|human resources?|people (?:and|&) culture",
+        "diversity",
+        "incubat",
+        "accelerator",
+        "enterprise development",
+        "value chain",
+        "market linkage",
+        "healthcare"
+      ]
+    },
+    "corporate": {
+      "label": "Corporate transformation / PMO / capability role (transferable skills, no public-sector context)",
+      "points": 25,
+      "cap": 69,
+      "min_execution_hits": 4,
+      "patterns": [
+        "\\bpmo\\b",
+        "transformation",
+        "change management",
+        "chief of staff",
+        "founder'?s office",
+        "strategic initiatives?",
+        "strategy (?:and|&) operations",
+        "business excellence",
+        "(?:government|public|external) (?:relations|affairs)",
+        "learning (?:and|&) development",
+        "\\bl&d\\b",
+        "organi[sz]ation(?:al)? development",
+        "capability (?:building|development)",
+        "training manager"
+      ],
+      "jd_exclusions": "\\bscrum\\b|\\bjira\\b|\\bsprints?\\b|software engineering|cloud migration|\\baws\\b|\\bazure\\b|\\bapis?\\b|\\boracle\\b|\\bworkday\\b|\\bservicenow\\b|semiconductor|clinical trials?|pharmacovigilance|six sigma|warehouse|\\bcapex\\b|mortgage|\\bkyc\\b|\\baml\\b|sales targets?|\\bquota\\b|manufacturing plant|night shift|us shift"
     }
   },
   "skills": {
@@ -162,94 +266,68 @@
       "each": 3,
       "cap": 15,
       "terms": {
-        "PMU": "\\bpmu\\b",
-        "Project Management Unit": "project management unit",
-        "Government advisory": "government advisory",
-        "Public sector": "public sector",
+        "PMU / Project Management Unit": "\\bpmu\\b|project management unit",
+        "Government advisory / public sector": "government advisory|government consulting|public sector|public services",
+        "Government programmes & schemes": "government (?:schemes?|program(?:me)?s?|initiatives?|departments?|officials?|agenc(?:y|ies)|bodies|stakeholders?|clients?|partners?)|scheme convergence|flagship (?:scheme|program)|state governments?|line departments?",
+        "Social impact / development sector": "social impact|development sector|social sector|international development|non-?profit|\\bngos?\\b|development partners?",
         "Livelihoods": "livelihoods?",
-        "Rural development": "rural development",
-        "Skill development": "skill development",
-        "Skilling": "\\bskilling\\b",
-        "Public health": "public health",
-        "CSR": "\\bcsr\\b",
-        "Corporate social responsibility": "corporate social responsibility",
-        "Social impact": "social impact",
-        "Women entrepreneurship": "women entrepreneurship",
-        "Women empowerment": "women empowerment",
-        "Gender": "\\bgender\\b",
-        "Scheme convergence": "scheme convergence",
-        "Policy implementation": "policy implementation",
+        "Rural development": "rural development|rural (?:communit|entrepreneur|enterprise|area|household|women)",
+        "Skilling": "\\bskilling\\b|skill development|vocational training|\\bnsdc\\b|sector skill",
+        "Public health": "public health|primary health ?care|community health|\\bnhm\\b|mohfw|health program(?:me)?s?",
         "Health systems": "health systems?",
-        "Education": "\\beducation\\b",
-        "SDG": "\\bsdgs?\\b",
-        "SHG": "\\bshgs?\\b",
-        "Self help group": "self.?help groups?",
-        "FPO": "\\bfpos?\\b",
-        "Micro-enterprise": "micro.?enterprises?",
-        "Market linkage": "market linkages?",
-        "NSDC": "\\bnsdc\\b",
-        "SRLM": "\\bsrlm\\b",
-        "NRLM": "\\bnrlm\\b",
-        "Mobile medical unit": "mobile medical units?|\\bmmu\\b",
-        "Telemedicine": "telemedicine",
-        "Rural entrepreneurship": "rural entrepreneurship"
+        "Nutrition & maternal-child health": "nutrition|maternal|child health|\\brmnch|\\bicds\\b|anganwadi",
+        "CSR": "\\bcsr\\b|corporate social responsibility",
+        "Women's empowerment & gender": "women'?s? (?:entrepreneur|empower|led|leadership|econom)|gender (?:equality|equity|mainstream|justice|transformat|responsive|lens|inclusi|integration|and (?:development|inclusion|social))|\\bgedsi\\b|girls'? education",
+        "Education programmes": "education (?:program|sector|system|department|outcome|initiative|reform|access|project)|quality education|school education|foundational (?:literacy|learning)|\\bfln\\b|learning outcomes",
+        "SDG": "\\bsdgs?\\b|sustainable development goals?",
+        "SHG / FPO / collectives": "\\bshgs?\\b|self.?help groups?|\\bfpos?\\b|farmer producer|cooperatives\\b",
+        "Entrepreneurship & MSME": "micro.?enterprises?|\\bmsmes?\\b|enterprise development|entrepreneurship|incubation|start-?up ecosystem",
+        "Agriculture & market linkage": "market linkages?|smallholder|farmers\\b|agricultural? (?:program|extension|value|development)|value chains? development",
+        "SRLM / NRLM": "\\bsrlms?\\b|\\bn?rlm\\b|\\baajeevika\\b",
+        "Mobile medical / telemedicine": "mobile medical units?|\\bmmus?\\b|telemedicine|telehealth",
+        "Policy & governance": "policy (?:implementation|reform|research|advocacy|design|brief|recommendation|analysis|formulation)|public policy|good governance|governance reform",
+        "Community mobilisation": "community (?:mobili[sz]ation|engagement|development|outreach|participation|based|led)|underserved|marginali[sz]ed|vulnerable (?:communit|population|group)",
+        "Climate & environment": "climate (?:change|action|resilien|adaptation|finance)|environmental sustainability|natural resource management",
+        "WASH / urban / local bodies": "\\bwash\\b (?:program|sector)|sanitation|urban local bod|\\bulbs?\\b|municipal|panchayat|smart cit",
+        "Social protection & inclusion": "social protection|social inclusion|social welfare|tribal|persons? with disabilit(?:y|ies) (?:program|inclusion)|safeguards"
       }
     },
     "execution": {
       "each": 2,
       "cap": 6,
       "terms": {
-        "MEL": "\\bmel\\b",
-        "M&E": "\\bm&e\\b|m and e",
-        "Monitoring and evaluation": "monitoring (?:and|&) evaluation",
-        "MIS": "\\bmis\\b",
-        "Governance framework": "governance framework",
-        "KPI": "\\bkpis?\\b",
-        "Stakeholder management": "stakeholder management|stakeholder engagement",
-        "Government liaison": "government liaison",
-        "Senior bureaucrat": "senior bureaucrats?",
-        "IAS": "\\bias\\b",
-        "Ministry": "\\bministr(?:y|ies)\\b",
-        "State government": "state government",
-        "Proposal": "\\bproposals?\\b",
-        "RFP": "\\brfps?\\b",
-        "EoI": "\\beois?\\b",
-        "Bid management": "bid management",
-        "Fundraising": "fundraising|fund.?raising",
-        "Grant management": "grant(?:s)? management",
-        "Donor relations": "donor relations|donor management",
+        "MEL / M&E": "\\bmels?\\b|\\bmerl\\b|\\bm&e\\b|monitoring,? (?:and|&)? ?evaluation|monitoring (?:and|&) evaluation",
+        "MIS & reporting": "\\bmis\\b|progress report|donor report|programm?e? report",
+        "Programme management": "program(?:me)? management|project management|program(?:me)? implementation|program(?:me)? delivery|end-to-end (?:program|project|delivery)",
+        "KPI & governance framework": "\\bkpis?\\b|governance framework|results framework|log.?frame|theory of change",
+        "Stakeholder management": "stakeholder (?:management|engagement|coordination|relations)|manage stakeholders|multi-?stakeholder",
+        "Government liaison": "government liaison|liais(?:e|on|ing) with (?:the )?(?:government|state|ministr|department)|\\bias\\b|senior bureaucrats?|\\bministr(?:y|ies)\\b",
+        "Proposals & bids": "\\bproposals?\\b|\\brfps?\\b|\\beois?\\b|bid management|\\btenders?\\b|concept notes?",
+        "Procurement & contracts": "procurement|vendor management|contract management",
+        "Fundraising & grants": "fund.?raising|grants? management|resource mobili[sz]ation|donor (?:relations|management|engagement)",
         "Partnerships": "\\bpartnerships?\\b",
-        "Industry linkages": "industry linkages?",
-        "Curriculum design": "curriculum design|curriculum development",
-        "Capacity building": "capacity building",
-        "Mixed-method research": "mixed.?method(?:s)? research",
-        "Impact assessment": "impact assessment|impact evaluation",
-        "Policy brief": "policy briefs?",
-        "Concept note": "concept notes?",
-        "Budget management": "budget management",
-        "District level": "district.?level|\\bdistricts\\b",
-        "Block level": "block.?level"
+        "Capacity building & training": "capacity.?building|training (?:modules?|programs?|programmes?|delivery|needs)|workshops?|curriculum (?:design|development)|facilitat(?:e|ion) (?:training|workshop)",
+        "Research & assessment": "mixed.?method|qualitative|primary research|field research|needs assessment|impact (?:assessment|evaluation)|baseline|policy briefs?|research design",
+        "Budget management": "budget(?:ing|s)? (?:management|planning|control|monitoring|tracking|oversight)|manage (?:\\w+ ){0,3}budgets?|financial management|utili[sz]ation certificate",
+        "Field / district delivery": "district.?level|\\bdistricts\\b|block.?level|field (?:teams?|visits?|operations|implementation|staff)",
+        "Change & transformation": "change management|transformation (?:program|roadmap|initiative|agenda|office)|organi[sz]ational (?:change|development|transformation)",
+        "Strategy & roadmaps": "strategic (?:plan|initiative|roadmap|priorit|advis)|implementation plan|roadmaps?|operating model",
+        "Process improvement": "process (?:improvement|optimi[sz]ation|excellence|re-?engineering)|standard operating procedures?|\\bsops?\\b",
+        "Team leadership": "lead(?:ing)? (?:a |the )?(?:multi-?disciplinary|cross-?functional|diverse|large|team)|people management|team (?:leadership|management)|cross-?functional teams?"
       }
     },
     "tech": {
       "each": 2,
       "cap": 4,
       "terms": {
-        "GenAI": "\\bgenai\\b",
-        "Generative AI": "generative ai",
-        "LLM": "\\bllms?\\b",
-        "AI for social impact": "ai for social impact",
-        "Digital public infrastructure": "digital public infrastructure",
-        "DPI": "\\bdpi\\b",
-        "Voice AI": "voice ai",
-        "Dashboard": "\\bdashboards?\\b",
-        "Data visualization": "data visuali[sz]ation",
-        "Power BI": "power ?bi",
-        "Tableau": "\\btableau\\b",
-        "Excel": "\\bexcel\\b",
-        "E-commerce onboarding": "e.?commerce onboarding",
+        "GenAI / LLM": "\\bgen(?:erative)?[ -]?ai\\b|\\bllms?\\b",
+        "AI for social impact": "ai for (?:social impact|good|development)",
+        "Digital public infrastructure": "digital public (?:infrastructure|goods?)|\\bdpi\\b|e-?governance|govtech|digital governance",
+        "Dashboards": "\\bdashboards?\\b|data visuali[sz]ation",
+        "Power BI / Tableau": "power ?bi|\\btableau\\b",
+        "Excel": "\\b(?:ms|microsoft|advanced)[ -]*(?:office|excel)\\b|\\bexcel,|proficien\\w+ in excel",
         "Financial inclusion": "financial inclusion",
-        "Sociology": "\\bsociology\\b"
+        "Sociology / social sciences": "\\bsociology\\b|social sciences?|social work|development studies"
       }
     },
     "title_only_scale": 0.6
@@ -273,14 +351,20 @@
       "T1-UN",
       "T1-PHIL",
       "T1-INGO"
-    ]
+    ],
+    "sector_company_pattern": "foundation|\\btrusts?\\b(?! bank)|\\bngo\\b|non-?profit|\\bsociety\\b|sanst?h?an\\b|\\bsamiti\\b|sangh|\\bsewa\\b|\\bseva\\b|welfare|philanthrop|united nations|unicef|undp|\\bun women\\b|\\bwwf\\b|oxfam|world vision|red cross|united way|actionaid|water ?aid|helpage|habitat for humanity|save the children|\\bplan india\\b|fhi ?360|heifer|\\bjsi\\b|john snow|vital strategies|livelihoods?\\b|ground ?zero|development wala|\\bgovernment\\b|\\bgovt\\b|ministry of|directorate of|skill (?:development|council|university)|sector skill|social (?:impact|action|welfare|responsibility|innovation)|\\bniti\\b|swasthya|institute for human settlements|avanti fellows|rocket learning|iteach|public health|british asian trust|population council|sightsavers|\\bidh\\b|chemonics|\\bdai\\b|\\brti international|\\bicrw\\b|\\bcips\\b|swayam|akshara|akanksha|leadership for equity|transform schools|project management unit|mission\\b(?! critical)",
+    "sector_industries": "non-?profit|civic and social|philanthrop|government administration|government relations|public policy|international affairs|public health|think tanks|individual and family services|community services|public assistance|public safety programs|humanitarian|social advocacy",
+    "sector_tiers": [
+      "T2-CSR"
+    ],
+    "dev_sector": 10
   },
   "seniority": {
     "levels": [
       {
-        "label": "Senior Manager / Program Manager / Lead / Director / Head",
+        "label": "Manager / Program Manager / Lead / Head / Director / VP",
         "points": 10,
-        "pattern": "senior manager|sr\\.? manager|program(?:me)? manager|program(?:me)? lead|state lead|pmu lead|practice lead|csr lead|deputy team lead|team lead|\\blead\\b|associate director|deputy director|\\bdirector\\b|\\bhead\\b|principal consultant|managing consultant|senior program(?:me)? officer|program(?:me)? officer|\\bp3\\b|\\bp4\\b|\\bnob\\b|\\bnoc\\b|\\bmanager\\b",
+        "pattern": "senior manager|sr\\.? manager|program(?:me)? manager|program(?:me)? lead|state lead|pmu lead|practice lead|csr lead|deputy team lead|team lead|\\blead\\b|associate director|deputy director|\\bdirector\\b|\\bhead\\b|principal consultant|managing consultant|senior program(?:me)? officer|program(?:me)? officer|\\bp3\\b|\\bp4\\b|\\bnob\\b|\\bnoc\\b|\\bmanager\\b|vice president|\\bs?[ae]?vp\\b|general manager|\\b[ad]?gm\\b|\\bchief\\b|project director|chief of staff",
         "cap": 100
       },
       {
@@ -294,12 +378,17 @@
         "points": 5,
         "tier1_only": true,
         "pattern": "\\bconsultant\\b|\\bassociate\\b|\\bspecialist\\b|research manager|senior officer|sr\\.? officer|assistant manager|deputy manager|associate manager|\\badvisor\\b|\\bofficer\\b",
-        "cap": 74
+        "cap": 74,
+        "sector_ok": true
       }
     ],
     "unknown_points": 5,
     "unknown_cap": 89,
     "overrides": [
+      {
+        "pattern": "\\bchief\\b.{0,20}\\bofficer\\b|chief of staff|vice president|general manager",
+        "level": 0
+      },
       {
         "pattern": "associate director|deputy director",
         "level": 0
@@ -398,14 +487,15 @@
     "restricted_degrees": "\\b(?:m\\.?\\s*b\\.?\\s*a\\.?|p\\.?\\s*g\\.?\\s*d\\.?\\s*m\\.?|b\\.?\\s*sc\\.?|bachelor\\s+of\\s+science|b\\.?\\s*c\\.?\\s*a\\.?|bachelor\\s+of\\s+computer\\s+applications?)\\b",
     "essential_cues": "\\b(essential|must[\\s-]?have|mandatory|required|requires|requiring|minimum\\s+qualification|educational?\\s+qualification|qualification\\s*:|eligibility\\s*:|should\\s+(?:hold|have|possess)|candidate\\s+must\\s+(?:hold|have|possess)|only\\s+(?:mba|pgdm|bsc|bca))\\b",
     "preferred_cues": "\\b(prefer(?:red|ably)?|desirable|desired|nice[\\s-]?to[\\s-]?have|good[\\s-]?to[\\s-]?have|plus|advantage(?:ous)?|added\\s+advantage|bonus|optional)\\b",
-    "alternative_degrees": "\\b(m\\.?\\s*a\\.?\\b|master(?:'?s)?\\s+(?:degree|in)\\s+(?:social|sociology|public\\s+policy|public\\s+health|development|economics|arts|education|humanities|international|rural|any|relevant|related)|master(?:'?s)?\\s+degree\\s+in\\s+(?:a\\s+)?relevant|any\\s+(?:graduate|post[\\s-]?graduate|master|bachelor|discipline|stream)|post[\\s-]?graduate\\s+(?:degree\\s+)?in\\s+(?:social|public|development|any|relevant)|sociology|social\\s+sciences?|social\\s+work|public\\s+policy|public\\s+health|development\\s+studies|rural\\s+development|\\bmpp\\b|\\bmpa\\b|\\bmsw\\b|\\bmph\\b|b\\.?\\s*a\\.?\\b|bachelor\\s+of\\s+arts|humanities|equivalent\\s+(?:master|post[\\s-]?graduate|degree))\\b",
-    "program_context_ignore": "\\b(pgdm\\s+program(?:me)?|mba\\s+students?|mba\\s+graduates?\\s+program|teaching\\s+(?:mba|pgdm|bsc|bca)|faculty\\s+for)\\b"
+    "alternative_degrees": "\\b(m\\.?\\s*a\\.?\\b|master(?:'?s)?\\s+(?:degree|in)\\s+(?:social|sociology|public\\s+policy|public\\s+health|development|economics|arts|education|humanities|international|rural|any|relevant|related)|master(?:'?s)?\\s+degree\\s+in\\s+(?:a\\s+)?relevant|any\\s+(?:graduate|post[\\s-]?graduate|master|bachelor|discipline|stream)|post[\\s-]?graduate\\s+(?:degree\\s+)?in\\s+(?:social|public|development|any|relevant)|sociology|social\\s+sciences?|social\\s+work|public\\s+policy|public\\s+health|development\\s+studies|rural\\s+development|\\bmpp\\b|\\bmpa\\b|\\bmsw\\b|\\bmph\\b|b\\.?\\s*a\\.?\\b|bachelor\\s+of\\s+arts|humanities|equivalent\\s+(?:master|post[\\s-]?graduate|degree)|(?:mba|pgdm)\\s*(?:or|/)\\s*(?:an?\\s+)?equivalent|(?:or|/)\\s*(?:an?\\s+)?(?:other\\s+)?(?:master(?:'?s)?|post[\\s-]?graduate)(?!\\s+(?:diploma|of\\s+business))|(?:master(?:'?s)?|post[\\s-]?graduate|post[\\s-]?graduation)(?:\\s+degree)?\\s*(?:or|/)\\s*(?:an?\\s+)?(?:mba|pgdm))\\b",
+    "program_context_ignore": "\\b(pgdm\\s+program(?:me)?|mba\\s+students?|mba\\s+graduates?\\s+program|teaching\\s+(?:mba|pgdm|bsc|bca)|faculty\\s+for)\\b",
+    "junior_max_experience_years": 2
   },
   "exclusions": [
     {
       "id": "junior",
       "label": "Intern, trainee, apprentice, volunteer, entry-level fellow or field role",
-      "title": "\\bintern(ship)?\\b|\\btrainee\\b|\\bapprentice\\b|\\bvolunteer\\b|\\bfellow(ship)?\\b|field mobiliz|field executive|community health worker|\\basha\\b|\\banm\\b|data entry|office assistant|\\bdriver\\b|receptionist|stenographer|fresher|campus",
+      "title": "\\bintern(ship)?\\b|\\btrainee\\b|\\bapprentice\\b|\\bvolunteer\\b|\\bfellow(ship)?\\b|field mobiliz|field executive|community health worker|\\basha\\b|\\banm\\b|data entry|office assistant|\\bdriver\\b|receptionist|stenographer|fresher|campus|\\bjunior\\b|\\bjr\\b|block coordinator|cluster coordinator|village|field (?:officer|supervisor|coordinator|sales|staff)|technical assistant|\\bclerk\\b|\\btelecaller\\b",
       "unless_title": "(fellowship\\s+(program|programme|manager|lead|head|director|coordinator))|((program|programme|project)\\s+(manager|lead|head|director).*fellowship)",
       "kept_when": "Fellowship Program Manager / Lead / Director roles are kept; entry-level fellowships and internships are excluded."
     },
@@ -444,6 +534,13 @@
       "kept_when": "Kept only when explicitly tied to skilling, NSDC, livelihoods, or development-sector scope."
     },
     {
+      "id": "off_profile",
+      "label": "Specialist function outside this profile (finance, legal, design, engineering, marketing, sales, customer support, insurance, clinical science)",
+      "title": "account(?:ing|ant|s payable|s receivable)|\\baccounts\\b|bookkeep|legal counsel|\\blawyer\\b|\\blitigation\\b|[-–—]\\s*legal\\b(?! program)|legal (?:associate|manager|officer|advisor|head)|company secretary|visual design|graphic|\\bux\\b|\\bui\\b|\\bfilm\\b|video|motion design|creative|content (?:writer|manager|creator)|copywriter|social media|\\bseo\\b|performance marketing|\\bmarketing\\b|customer (?:care|success|support|experience|service|onboarding)|client servic|relationship manager|insurance (?:advisor|agent|sales)|\\bbima\\b|\\blic\\b|financial advisor|wealth|wellness|\\bfinance\\b|admissions?|placement officer|information technology|\\bit (?:manager|associate|head|lead)\\b|artist|public relations|\\bpr\\b|chief technology|\\bcto\\b|engineering manager|\\bengineer(?:ing)?\\b|architect|cyber|\\boracle\\b|\\bsalesforce\\b|\\bworkday\\b|\\bservicenow\\b|network|information security|\\bgrc\\b|risk and compliance|data scien|machine learning|\\bmlops\\b|quality assurance|\\bqa\\b|\\bhse\\b|\\bhsse\\b|supply chain|logistics (?:manager|head|lead|coordinator)|warehouse|merchandis|retail store|store manager|hotel|restaurant|\\bchef\\b|medical (?:advisor|affairs|writer|science)|clinical|pharmacovigilance|regulatory affairs|\\bsales\\b|aftersales|\\bpre-?sales\\b|solutions? (?:consultant|architect|design)|technical (?:program|project|product|account) manager|forward deployed|actuar|\\btreasury\\b|\\bfp&a\\b|real estate|\\bai\\b.{0,10}(?:coding|training|trainer|evaluat)",
+      "unless_title": "\\bpmu\\b|project management unit|public health|livelihood|social impact|\\bcsr\\b|corporate social|skill development|government|public sector|rural|\\bgrants?\\b|legal polic|policy|social (?:development|behaviou?r)|community|sustainab|climate|urban|climate finance|program(?:me)?s? (?:manager|lead).{0,6}(?:finance|legal)|financial inclusion",
+      "kept_when": "Checked on the title only. Kept when the title itself names a development, health-programme, policy or government scope."
+    },
+    {
       "id": "required_degree",
       "label": "Requires PGDM, MBA, BSc, or BCA as an essential / must-have qualification",
       "kept_when": "Kept when optional/preferred or when alternative degrees (e.g. Master's in Social Sciences, Public Policy, Sociology, Development Studies, or any graduate) are also accepted."
@@ -459,18 +556,82 @@
     },
     {
       "id": "no_domain_context",
-      "label": "Adjacent title with insufficient development/advisory context in description",
-      "kept_when": "Applies to consulting or research titles once the description has been read."
+      "label": "Title looked relevant but the description shows no public-sector or development context",
+      "kept_when": "Applied after the description is read, and never to development-sector employers."
     },
     {
       "id": "junior_grade",
-      "label": "Consultant, Associate, or Officer grade at a non-Tier-1 employer",
-      "kept_when": "Tier-3 grades are allowed only at Tier-1 employers and capped at score 74."
+      "label": "Consultant, Associate, Specialist or Officer grade outside Tier-1 and development-sector employers",
+      "kept_when": "These grades are kept (capped at 74) at Tier-1 employers and at any development-sector employer recognised by name or LinkedIn industry, unless the posting asks for 2 years' experience or less."
     },
     {
       "id": "below_threshold",
       "label": "Score below 60"
     }
   ],
-  "junior_title_cap": 74
+  "families": [
+    {
+      "id": "csr_partnerships",
+      "label": "CSR, partnerships & fundraising",
+      "pattern": "\\bcsr\\b|corporate social|partnership|alliances?|fund.?rais|philanthrop|donor|\\bgrants?\\b"
+    },
+    {
+      "id": "mel_research",
+      "label": "MEL, MIS, research & insights",
+      "pattern": "\\bmels?\\b|\\bmerl?s?\\b|\\bm&e\\b|monitoring|evaluation|impact (?:assessment|measurement)|\\bmis\\b|research|insights?|knowledge management|surveillance|\\bdata\\b"
+    },
+    {
+      "id": "proposals_procurement",
+      "label": "Bids, proposals & procurement",
+      "pattern": "\\bbids?\\b|proposal|\\btenders?\\b|\\brfps?\\b|procurement|business development"
+    },
+    {
+      "id": "health",
+      "label": "Public health & nutrition",
+      "pattern": "health|nutrition|medical|telemedicine|maternal|polio|immuni[sz]ation|\\bwash\\b|sanitation"
+    },
+    {
+      "id": "livelihoods_enterprise",
+      "label": "Livelihoods, skilling & enterprise",
+      "pattern": "livelihood|skill|rural|agri|farmer|entrepreneur|enterprise development|\\bmsmes?\\b|incubat|accelerator|value chain|market linkage|women|gender|tribal|\\bshgs?\\b|\\bfpos?\\b"
+    },
+    {
+      "id": "capacity_people",
+      "label": "Training, capacity & people development",
+      "pattern": "training|learning|\\bl&d\\b|capacity|capability|talent|curriculum|\\bhr\\b|human resource|people|organi[sz]ation(?:al)? development|diversity|fellowship"
+    },
+    {
+      "id": "policy_govt",
+      "label": "Policy & government relations",
+      "pattern": "policy|government (?:relations|affairs|partnerships|liaison)|govt|public affairs|external (?:affairs|relations)|stakeholder|advocacy|safeguards?|resettlement|socio-?economic"
+    },
+    {
+      "id": "climate_esg",
+      "label": "Climate, ESG & urban",
+      "pattern": "climate|sustainab|\\besg\\b|environment|energy|urban|infrastructure|conservation"
+    },
+    {
+      "id": "gov_consulting",
+      "label": "Government consulting & PMU",
+      "pattern": "\\bpmu\\b|project management unit|government|public sector|governance|technical support unit|consultant|consulting|advisory|advisor|senior associate"
+    },
+    {
+      "id": "transformation_strategy",
+      "label": "Transformation, strategy & digital",
+      "pattern": "transformation|strateg|change management|chief of staff|founder'?s office|\\bpmo\\b|business excellence|digital|\\bai\\b|product manager|govtech"
+    },
+    {
+      "id": "programme_delivery",
+      "label": "Programme & project delivery",
+      "pattern": "program|project|implementation|operations?|state|regional|zonal|district|cluster|education|community|development|social"
+    },
+    {
+      "id": "general_management",
+      "label": "General management",
+      "pattern": "."
+    }
+  ],
+  "digest": {
+    "max_per_family": 3
+  }
 }
