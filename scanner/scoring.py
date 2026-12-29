@@ -76,15 +76,48 @@ class Scorer:
         self.sector_industry_rx = _rx(emp_cfg["sector_industries"])
         self.sector_tiers = set(emp_cfg.get("sector_tiers", []))
         self.tier1_tiers = set(emp_cfg.get("tier1_tiers", []))
+        self.tier_caps = emp_cfg.get("tier_caps") or {}
+        self.require_target_employer = bool(emp_cfg.get("require_target_employer", False))
 
         qr = scoring.get("qualification_rules") or {}
         self.max_exp_years = float(qr.get("max_min_experience_years", 9)) if qr else None
         self.junior_exp_years = float(qr.get("junior_max_experience_years", 0))
+        self.min_salary_lpa = float(qr["min_salary_lpa"]) if qr.get("min_salary_lpa") is not None else None
         self.restricted_deg_rx = _rx(qr["restricted_degrees"]) if qr.get("restricted_degrees") else None
         self.essential_cue_rx = _rx(qr["essential_cues"]) if qr.get("essential_cues") else None
         self.preferred_cue_rx = _rx(qr["preferred_cues"]) if qr.get("preferred_cues") else None
         self.alt_deg_rx = _rx(qr["alternative_degrees"]) if qr.get("alternative_degrees") else None
         self.prog_ctx_ignore_rx = _rx(qr["program_context_ignore"]) if qr.get("program_context_ignore") else None
+        self.tech_tools_rx = _rx(qr["technical_tools"]) if qr.get("technical_tools") else None
+        self.tech_r_rx = _rx(qr["technical_r_context"]) if qr.get("technical_r_context") else None
+        self.tech_bi_rx = _rx(qr["technical_bi_required"]) if qr.get("technical_bi_required") else None
+        self.risk_jd_rx = _rx(qr["risk_jd_pattern"]) if qr.get("risk_jd_pattern") else None
+
+        self._sal_ignore_rx = _rx(
+            r"\b(?:grants?|fundrais\w*|funding|project\s+budget|program(?:me)?\s+budget|csr\s+budget|csr\s+spend|"
+            r"corpus|turnover|revenue|portfolio|disburs\w*|mobiliz\w*|mobils\w*|raised|outlay|allocation|crores?|\bcr\b)\b"
+        )
+        self._sal_cue_rx = _rx(
+            r"\b(?:salary|ctc|compensation|remuneration|package|stipend|per\s+annum|p\.?a\.?|annually|\blpa\b|l\.?p\.?a\.?|"
+            r"per\s+month|p\.?m\.?|monthly|take[\s-]?home|fixed\s+pay|gross\s+salary)\b|/\s*(?:yr|year|month|mo)\b"
+        )
+        self._sal_lpa_range_rx = _rx(
+            r"(?:₹|rs\.?|inr)?\s*(\d+(?:\.\d+)?)\s*(?:lpa|lakhs?|lacs?|l)?\s*(?:-|–|—|to)\s*"
+            r"(?:₹|rs\.?|inr)?\s*(\d+(?:\.\d+)?)\s*(?:lpa|l\.?p\.?a\.?|lakhs?|lacs?|l\b)"
+        )
+        self._sal_lpa_single_rx = _rx(
+            r"(?:₹|rs\.?|inr)?\s*(\d+(?:\.\d+)?)\s*(?:lpa|l\.?p\.?a\.?|lakhs?\s*(?:p\.?a\.?|per\s+annum|/\s*yr|/\s*year|annually)|"
+            r"lacs?\s*(?:p\.?a\.?|per\s+annum|/\s*yr|/\s*year|annually)|l\s*(?:/\s*yr|/\s*year|p\.?a\.?))"
+        )
+        self._sal_monthly_rx = _rx(
+            r"(?:₹|rs\.?|inr)?\s*(\d[\d,]*(?:\.\d+)?)\s*(k|lakhs?|lacs?)?\s*"
+            r"(?:(?:-|–|—|to)\s*(?:₹|rs\.?|inr)?\s*(\d[\d,]*(?:\.\d+)?)\s*(k|lakhs?|lacs?)?\s*)?"
+            r"(?:per\s+month|p\.?m\.?|/\s*month|/\s*mo\b|monthly)"
+        )
+        self._sal_inr_annual_rx = _rx(
+            r"(?:₹|rs\.?|inr)\s*(\d[\d,]{4,})\s*(?:(?:-|–|—|to)\s*(?:₹|rs\.?|inr)?\s*(\d[\d,]{4,}))?\s*"
+            r"(?:per\s+annum|p\.?a\.?|/\s*yr|/\s*year|annually)?"
+        )
 
         self._sec_preferred_rx = _rx(r"\b(?:preferred|desirable|good[\s-]?to[\s-]?have|nice[\s-]?to[\s-]?have)\b")
         self._sec_essential_rx = _rx(r"\b(?:essential|must[\s-]?have|mandatory|qualifications?|education|eligibility|requirements?)\b")
@@ -149,11 +182,11 @@ class Scorer:
         return bool(emp and (emp.get("category") in self.pure_play_cats or emp.get("id") in self.pure_play_ids))
 
     def is_dev_sector(self, company: str, emp=None, industries: str = "") -> bool:
-        """Development, public or non-profit employer: by target list, by name, or by LinkedIn industry."""
+        """Development, public or non-profit employer from the curated target list."""
         if self.is_pure_play(emp) or (emp and emp.get("tier") in self.sector_tiers):
             return True
-        if emp:
-            return False  # the target list already says what kind of employer this is
+        if emp or self.require_target_employer:
+            return False
         return bool(self.sector_company_rx.search(company or "") or self.sector_industry_rx.search(industries or ""))
 
     def has_domain_marker(self, title: str) -> bool:
@@ -189,6 +222,10 @@ class Scorer:
     def read_priority(self, job: dict):
         """How much a listing deserves a description read; None when reading cannot change the outcome."""
         title, emp = job.get("title", ""), self.match_employer(job.get("company", ""))
+        if self.require_target_employer and not emp:
+            return None
+        if job.get("easy_apply") is True:
+            return None
         if self.title_exclusion(title, emp) or not self.locate(job.get("location", ""), job.get("assume_india", False))["india"]:
             return None
         sector = self.is_dev_sector(job.get("company", ""), emp, job.get("industries") or "")
@@ -196,7 +233,8 @@ class Scorer:
         if not cls:
             return None
         points = {"core": 30, "strong": 26, "adjacent": 20, "transferable": 14, "generic": 12}[cls]
-        return points + (20 if sector else 8 if emp else 0) + (6 if self.has_domain_marker(title) else 0)
+        emp_bonus = self.cfg["employer"]["tier_points"].get(emp["tier"], 10) if emp else 0
+        return points + emp_bonus + (6 if self.has_domain_marker(title) else 0)
 
     def skills(self, text: str):
         matched, points = {}, 0
@@ -303,10 +341,67 @@ class Scorer:
                     found.extend(clause_vals)
         return max(found) if found else None
 
+    def max_stated_salary_lpa(self, text: str) -> float | None:
+        """Return the highest stated annual compensation upper bound in INR LPA, or None if unstated."""
+        found: list[float] = []
+        for raw_line in (text or "").splitlines():
+            for clause in re.split(r";|\.\s+", raw_line):
+                c = clause.strip()
+                if not c or self._sal_ignore_rx.search(c) or not self._sal_cue_rx.search(c):
+                    continue
+                is_monthly = bool(re.search(r"per\s+month|p\.?m\.?|/\s*month|/\s*mo\b|monthly", c, re.I))
+                if is_monthly:
+                    for m in self._sal_monthly_rx.finditer(c):
+                        hi_str = m.group(3) or m.group(1)
+                        unit = (m.group(4) or m.group(2) or "").lower()
+                        num = float(hi_str.replace(",", ""))
+                        if unit == "k":
+                            lpa = (num * 1000 * 12) / 100_000
+                        elif "lakh" in unit or "lac" in unit:
+                            lpa = num * 12
+                        else:
+                            lpa = (num * 12) / 100_000
+                        if 0.5 <= lpa <= 200.0:
+                            found.append(round(lpa, 2))
+                    continue
+                matched_lpa = False
+                for m in self._sal_lpa_range_rx.finditer(c):
+                    hi = float(m.group(2))
+                    if 1.0 <= hi <= 200.0:
+                        found.append(hi)
+                        matched_lpa = True
+                if not matched_lpa:
+                    for m in self._sal_lpa_single_rx.finditer(c):
+                        val = float(m.group(1))
+                        if 1.0 <= val <= 200.0:
+                            found.append(val)
+                            matched_lpa = True
+                if not matched_lpa:
+                    for m in self._sal_inr_annual_rx.finditer(c):
+                        hi_str = m.group(2) or m.group(1)
+                        lpa = float(hi_str.replace(",", "")) / 100_000
+                        if 1.0 <= lpa <= 200.0:
+                            found.append(round(lpa, 2))
+        return max(found) if found else None
+
+    def check_technical_profile(self, text: str) -> list[str]:
+        """Return matched technical tools or risk-management JD markers, empty if clean."""
+        hits: list[str] = []
+        t = text or ""
+        for rx in (self.tech_tools_rx, self.tech_r_rx, self.tech_bi_rx, self.risk_jd_rx):
+            if rx:
+                for m in rx.finditer(t):
+                    tok = re.sub(r"\s+", " ", m.group(0).strip().lower())
+                    if tok not in hits:
+                        hits.append(tok)
+        return hits[:8]
+
     def jd_qualification_checks(self, text: str) -> dict:
         return {
             "required_degree": self.check_required_degree(text),
             "min_experience_years": self.min_required_experience(text),
+            "max_salary_lpa": self.max_stated_salary_lpa(text),
+            "technical_tools": self.check_technical_profile(text),
         }
 
     def seniority(self, title: str):
@@ -375,7 +470,7 @@ class Scorer:
             skill_pts = sum(min(grp["cap"], len(matched[name]) * grp["each"]) for name, grp, _ in self.skill_groups)
             gen_check = job.get("generic_check") or {}
             qual_check = job.get("qual_check")
-            if qual_check is None:
+            if qual_check is None or "technical_tools" not in qual_check:
                 qual_check = self.jd_qualification_checks(title + "\n" + (job.get("excerpt") or ""))
         else:
             full_text = title + "\n" + desc
@@ -394,12 +489,7 @@ class Scorer:
             else:
                 enough = clean and bool(gen_check.get("has_anchor")) and core_hits >= role_cfg["min_core_hits"]
             if not enough:
-                corp = cfg["role"]["corporate"]
-                if (self.is_corporate_title(title) and clean and gen_check.get("has_corp_excl") is False
-                        and len(matched.get("execution", [])) >= corp["min_execution_hits"]):
-                    cls, role_cfg = "corporate", corp
-                else:
-                    return self._reject(job, title_excl or "irrelevant")
+                return self._reject(job, title_excl or "irrelevant")
 
         role_pts, cap, boosted = role_cfg["points"], role_cfg.get("cap", 100), False
         if role_cfg.get("boost_core_hits") and core_hits >= role_cfg["boost_core_hits"]:
@@ -429,17 +519,31 @@ class Scorer:
             sen_pts, sen_label, sen_cap = level["points"], level["label"], level.get("cap", 100)
         else:
             sen_pts, sen_label, sen_cap = cfg["seniority"]["unknown_points"], "Not stated", cfg["seniority"]["unknown_cap"]
-        cap = min(cap, sen_cap)
+        tier_cap = self.tier_caps.get(emp["tier"], 100) if emp else 100
+        cap = min(cap, sen_cap, tier_cap)
 
         base = role_pts + skill_pts + emp_pts + sen_pts + place["points"]
         fresh = self.freshness(age_hours, job.get("applicants_n"))
         total = min(cap, base + fresh)
 
         excluded = None
-        if not place["india"]:
+        if job.get("easy_apply") is True:
+            excluded = "easy_apply"
+        if not excluded and self.require_target_employer and not emp:
+            excluded = "non_target_employer"
+        if not excluded and not place["india"]:
             excluded = "non_india"
         if not excluded:
             excluded = title_excl
+        if not excluded and qual_check.get("technical_tools"):
+            excluded = "technical_profile"
+        if (
+            not excluded
+            and self.min_salary_lpa is not None
+            and qual_check.get("max_salary_lpa") is not None
+            and qual_check["max_salary_lpa"] < self.min_salary_lpa
+        ):
+            excluded = "salary_below_min"
         if not excluded and qual_check.get("required_degree"):
             excluded = "required_degree"
         if (

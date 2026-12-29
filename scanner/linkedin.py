@@ -92,6 +92,7 @@ def parse_cards(markup: str) -> list[dict]:
                 "posted_date": when.get("datetime") if when else None,
                 "badge": benefit.get_text(" ", strip=True) if benefit else "",
                 "url": f"https://www.linkedin.com/jobs/view/{job_id}",
+                **({"easy_apply": True} if "easy apply" in node.get_text(" ", strip=True).lower() else {}),
             }
         )
     return cards
@@ -196,6 +197,21 @@ def parse_detail(markup: str) -> dict:
             out["apply_url"] = unquote(query["url"][0]) if query.get("url") else link
     if soup.select_one(".closed-job") or "no longer accepting applications" in soup.get_text(" ", strip=True).lower()[:4000]:
         out["closed"] = True
+    low_html = (markup or "").lower()
+    has_offsite = bool(
+        out.get("apply_url")
+        or "apply-link-offsite" in low_html
+        or "offsite-apply-icon" in low_html
+    )
+    has_onsite = bool(
+        "apply-link-onsite" in low_html
+        or "onsite-apply" in low_html
+        or soup.select_one("[data-tracking-control-name*='apply-link-onsite']")
+    )
+    if has_onsite and not has_offsite:
+        out["easy_apply"] = True
+    elif has_offsite:
+        out["easy_apply"] = False
     return out
 
 

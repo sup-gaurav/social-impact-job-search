@@ -4,13 +4,13 @@
       "PMU",
       "government",
       "public sector",
-      "skilling",
-      "livelihoods",
-      "public health",
+      "public policy",
+      "government affairs",
       "social impact",
       "CSR",
-      "policy",
-      "development sector"
+      "livelihoods",
+      "public health",
+      "transformation"
     ],
     "max_pages_company": 2,
     "company_name_reject": "stadium|plaza|chapter|lambda|changers|wi-?fi|bahamas|indonesia|viet ?nam|polska|italia|brasil|france|philippines|sri lanka|canada|\\busa\\b",
@@ -138,33 +138,33 @@
       },
       {
         "id": "S21",
-        "set": "Programme Delivery & Transformation",
-        "label": "Programme / Project Manager + NGO / Foundation",
-        "keywords": "(\"program manager\" OR \"programme manager\" OR \"project manager\") AND (\"NGO\" OR \"non-profit\" OR \"foundation\")"
+        "set": "Big 4, MBB & Premier MNC Advisory",
+        "label": "Government Advisory / Public Sector Consulting (Big 4 / MBB)",
+        "keywords": "(\"government advisory\" OR \"public sector consulting\") AND (\"Big 4\" OR \"PwC\" OR \"Deloitte\" OR \"EY\" OR \"KPMG\" OR \"Accenture\" OR \"BCG\" OR \"McKinsey\")"
       },
       {
         "id": "S22",
-        "set": "Programme Delivery & Transformation",
+        "set": "Big 4, MBB & Premier MNC Advisory",
         "label": "State / Regional Programme Leadership",
-        "keywords": "\"state program manager\" OR \"state project manager\" OR \"state coordinator\" OR \"regional program manager\" OR \"state head\""
+        "keywords": "\"state program manager\" OR \"state project manager\" OR \"state head\" OR \"regional program manager\""
       },
       {
         "id": "S23",
-        "set": "Programme Delivery & Transformation",
-        "label": "Programme Operations / Implementation",
-        "keywords": "(\"program operations\" OR \"program implementation\" OR \"implementation manager\") AND (\"government\" OR \"NGO\" OR \"community\")"
+        "set": "Big 4, MBB & Premier MNC Advisory",
+        "label": "Transformation / PMO / Strategy & Operations (Public Sector)",
+        "keywords": "(\"transformation\" OR \"PMO\" OR \"strategy and operations\") AND (\"public sector\" OR \"government\" OR \"state government\")"
       },
       {
         "id": "S24",
-        "set": "Programme Delivery & Transformation",
-        "label": "PMO + Government / Public Sector",
-        "keywords": "(\"PMO\" OR \"program management office\") AND (\"government\" OR \"public sector\" OR \"ministry\")"
+        "set": "Big 4, MBB & Premier MNC Advisory",
+        "label": "Public Affairs / Government Relations (MNC / Advisory)",
+        "keywords": "(\"public affairs\" OR \"government relations\" OR \"government affairs\") AND (\"manager\" OR \"lead\" OR \"director\" OR \"head\")"
       },
       {
         "id": "S25",
-        "set": "Programme Delivery & Transformation",
-        "label": "Transformation / Strategy + Public or Social Sector",
-        "keywords": "(\"transformation\" OR \"strategy\") AND (\"public sector\" OR \"social sector\" OR \"state government\")"
+        "set": "Big 4, MBB & Premier MNC Advisory",
+        "label": "Sustainability / CSR Head or Manager (MNC / Corporate)",
+        "keywords": "(\"sustainability\" OR \"CSR\") AND (\"head\" OR \"director\" OR \"senior manager\" OR \"lead\") AND (\"India\" OR \"ESG\" OR \"policy\")"
       },
       {
         "id": "S26",
@@ -256,11 +256,12 @@
     "search_terms": [
       "program",
       "government",
+      "public sector",
       "social impact",
       "public health",
       "policy",
       "strategy",
-      "transformation"
+      "CSR"
     ],
     "max_pages": 1,
     "max_details_per_employer": 20

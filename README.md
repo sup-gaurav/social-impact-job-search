@@ -18,14 +18,17 @@ A free, self-refreshing job search dashboard for mid-senior **public-sector cons
 
 Failed, capped, rate-limited, blocked, or unconfigured sources are always surfaced as explicit coverage gaps — never as zero vacancies.
 
-## Target Employer Universe (120 Employers, 6 Categories)
+## Target Employer Universe (160 Curated Premier Employers, 7 Categories)
 
-- **Gov Advisory & Consulting** (22) — Big 4 G&PS, MBB, Dalberg, Bridgespan, Samagra, Sattva, Primus Partners, BDO India, IPE Global, Intellecap, MSC, Palladium, Abt Global, OPM, Athena Infonomics, Kearney
-- **UN & Multilaterals** (15) — World Bank Group, ADB, UNDP, UNICEF, UNFPA, UN Women, WHO, ILO, UNESCO, WFP, UNOPS, FAO, GIZ India, British Council, AIIB
-- **Philanthropies & Foundations** (24) — Gates Foundation, Tata Trusts, Reliance Foundation, Azim Premji Foundation, Piramal Foundation, MSDF, Rockefeller, Ford, CIFF, Omidyar Network India, CSF, Wadhwani Foundation, Wadhwani AI, 2AI, HCLFoundation, Infosys Foundation, Bharti Airtel Foundation, Rohini Nilekani Philanthropies, ATE Chandra Foundation, Dasra, GiveIndia, Social Alpha, Acumen, Villgro
-- **INGOs, Health & Livelihoods** (34) — Tier-1 evidence/health/livelihoods leaders (IDinsight, J-PAL South Asia, Evidence Action, PATH, CHAI, Jhpiego, TechnoServe, Digital Green, Noora Health, Educate Girls, Pratham, Room to Read) plus 22 national/international implementing NGOs
-- **Policy & Skilling Ecosystem** (10) — NSDC, QCI, Invest India, CPR, CEEW, ORF, Swaniti Initiative, Janaagraha, Pahle India Foundation, WRI India
-- **Corporate CSR** (15) — Dedicated corporate foundations and major corporate CSR arms (strictly filtered to CSR/social-impact terms)
+- **Big 4, MBB & Advisory MNCs** (36) — 24 `T1-PREMIER` (PwC India, Deloitte India, EY India, KPMG India, McKinsey, BCG, Bain, Accenture India, Kearney, Oliver Wyman, Arthur D. Little, Roland Berger, L.E.K. Consulting, Alvarez & Marsal, Grant Thornton Bharat, BDO India, IBM Consulting, Capgemini India, Mercer, Aon India, Protiviti India, RSM India, S&P Global, Moody's) + 12 `T1-DEV` (Dalberg, Bridgespan, Palladium, Abt Global, OPM, IPE Global, MSC, Intellecap, Samagra, Sattva, Primus Partners, Athena Infonomics)
+- **Premier MNCs (India)** (24 `T1-MNC`) — TCS, Infosys, Wipro, Cognizant, HCLTech, Google India, Microsoft India, Amazon India, Meta India, Mastercard, Visa, JPMorganChase, Citi India, HSBC India, Standard Chartered, Barclays India, Shell India, Siemens India, Schneider Electric India, Hindustan Unilever, Nestlé India, Coca-Cola India, PepsiCo India, Bosch India
+- **UN & Multilaterals** (15 `T1-UN`) — World Bank Group, ADB, UNDP, UNICEF, UNFPA, UN Women, WHO, ILO, UNESCO, WFP, UNOPS, FAO, GIZ India, British Council, AIIB
+- **Philanthropies & Foundations** (24 `T1-PHIL`) — Gates Foundation, Tata Trusts, Reliance Foundation, Azim Premji Foundation, Piramal Foundation, MSDF, Rockefeller, Ford, CIFF, Omidyar Network India, CSF, Wadhwani Foundation, Wadhwani AI, 2AI, HCLFoundation, Infosys Foundation, Bharti Airtel Foundation, Rohini Nilekani Philanthropies, ATE Chandra Foundation, Dasra, GiveIndia, Social Alpha, Acumen, Villgro
+- **INGOs, Health & Livelihoods** (36) — 12 `T1-INGO` leaders + 24 `T2-INGO` implementing NGOs (including FHI 360 & Vital Strategies)
+- **Policy & Skilling Ecosystem** (10 `T2-POL`) — NSDC, QCI, Invest India, CPR, CEEW, ORF, Swaniti Initiative, Janaagraha, Pahle India Foundation, WRI India
+- **Corporate CSR** (15) — 10 dedicated corporate foundations (`T2-CSR`) + 5 parent Indian conglomerates (`T3-CSR`)
+
+**Verified ATS Feeds (8):** `pwc-india`, `accenture-india`, `mastercard`, `gates-foundation`, `path`, `wri-india` (Workday) + `ai-access-initiative-2ai`, `acumen` (Greenhouse).
 
 ## Manual Development Job Boards (Search Launcher Tab)
 
@@ -64,6 +67,10 @@ FINAL_SCORE = min(cap, role fit (0-35) + skills match (0-25) + employer tier (0-
 - **Role families:** every role gets one of 12 families. The dashboard filters by family, and the top 10 takes at most 3 from any one family before filling up.
 - **Seniority caps:** Manager/Lead/Head/Director/VP -> 100; Senior Associate/Senior Consultant/Project Manager -> 89; Consultant/Associate/Specialist/Officer -> 74, at Tier-1 and development-sector employers only, and not when the posting asks for 2 years or less.
 - **Title-only exclusions:** interns and field-entry roles, clinical practice, teaching, engineering/IT, finance/tax/audit/sales, HR operations, and specialist functions outside the profile (legal, design, marketing, customer support, insurance).
+- **Curated Premier Employer Priority (v3.0):** Shortlisting requires a matched employer from the 160-firm curated universe (`non_target_employer` excludes startups, recruiting agencies, and small unlisted orgs). Tier caps ensure PwC-equivalent firms lead the ranking: `T1-PREMIER` / `T1-MNC` / `T1-UN` / `T1-DEV` (cap 100), `T1-PHIL` (cap 98), `T1-INGO` (cap 90), `T2-POL` / `T2-CSR` (cap 86), `T3-CSR` (cap 84), `T2-INGO` (cap 78).
+- **No Easy Apply (`easy_apply`):** LinkedIn Easy Apply (`public_jobs_apply-link-onsite`) listings are excluded completely; only external career-portal applications qualify.
+- **Salary Floor (`salary_below_min`):** Any listing that explicitly states a compensation bracket whose upper bound is **below ₹20 LPA** (annual LPA, raw INR, or monthly × 12) is excluded. Unstated salaries and project/grant/CSR budgets are ignored.
+- **No Technical / Risk-Management Profiles (`technical_profile`):** Excludes risk-management, quantitative/statistical, data-science/engineering/governance, BI-development, cloud/ERP, and JDs requiring technical tools (`Python`, `SQL`, `R`, `Stata`, `SPSS`, `SAS`, `AWS`/`Azure`/`GCP`, `SAP`, `Jira`, hands-on `Power BI`/`Tableau`, etc.).
 - **Essential Degree & Experience Exclusions:** Jobs requiring **PGDM, MBA, BSc, or BCA** as an essential / must-have qualification (unless optional/preferred or non-restricted alternative degrees are accepted), and jobs requiring **more than 9 years of experience** (minimum > 9 years, e.g. `10+ years`, `10–15 years`, or `>9 years`).
 - **Tuning:** the Coverage tab lists the titles skipped before reading. After a change to the skill dictionary, roles from the last 7 days have their descriptions read again, because the archive keeps keyword hits rather than full text.
 

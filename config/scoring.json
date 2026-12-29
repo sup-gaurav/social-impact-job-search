@@ -1,6 +1,6 @@
 {
-  "version": "2.0",
-  "note": "Transparent 100-point rule-based score for mid-senior public-sector consulting, programme delivery, transformation, policy, MEL/MIS, proposals, capacity building, health, livelihoods, climate, digital governance and CSR/partnership roles in India. Titles open the door; the employer type and the description decide.",
+  "version": "3.0",
+  "note": "Transparent 100-point rule-based score prioritizing PwC-equivalent Big 4, MBB, Global Advisory and Premier MNCs in India, plus Multilaterals, Philanthropies, and Tier-1 Development Consultancies. Excludes Easy Apply listings, stated salaries below ₹20 LPA, technical/coding/risk-management profiles, and unlisted low-tier firms.",
   "weights": {
     "role": 35,
     "skills": 25,
@@ -238,27 +238,12 @@
       ]
     },
     "corporate": {
-      "label": "Corporate transformation / PMO / capability role (transferable skills, no public-sector context)",
-      "points": 25,
-      "cap": 69,
-      "min_execution_hits": 4,
-      "patterns": [
-        "\\bpmo\\b",
-        "transformation",
-        "change management",
-        "chief of staff",
-        "founder'?s office",
-        "strategic initiatives?",
-        "strategy (?:and|&) operations",
-        "business excellence",
-        "(?:government|public|external) (?:relations|affairs)",
-        "learning (?:and|&) development",
-        "\\bl&d\\b",
-        "organi[sz]ation(?:al)? development",
-        "capability (?:building|development)",
-        "training manager"
-      ],
-      "jd_exclusions": "\\bscrum\\b|\\bjira\\b|\\bsprints?\\b|software engineering|cloud migration|\\baws\\b|\\bazure\\b|\\bapis?\\b|\\boracle\\b|\\bworkday\\b|\\bservicenow\\b|semiconductor|clinical trials?|pharmacovigilance|six sigma|warehouse|\\bcapex\\b|mortgage|\\bkyc\\b|\\baml\\b|sales targets?|\\bquota\\b|manufacturing plant|night shift|us shift"
+      "label": "Removed in v3.0",
+      "points": 0,
+      "cap": 0,
+      "min_execution_hits": 999,
+      "patterns": [],
+      "jd_exclusions": ""
     }
   },
   "skills": {
@@ -323,9 +308,7 @@
         "GenAI / LLM": "\\bgen(?:erative)?[ -]?ai\\b|\\bllms?\\b",
         "AI for social impact": "ai for (?:social impact|good|development)",
         "Digital public infrastructure": "digital public (?:infrastructure|goods?)|\\bdpi\\b|e-?governance|govtech|digital governance",
-        "Dashboards": "\\bdashboards?\\b|data visuali[sz]ation",
-        "Power BI / Tableau": "power ?bi|\\btableau\\b",
-        "Excel": "\\b(?:ms|microsoft|advanced)[ -]*(?:office|excel)\\b|\\bexcel,|proficien\\w+ in excel",
+        "Dashboards": "\\bdashboards?\\b|executive reporting",
         "Financial inclusion": "financial inclusion",
         "Sociology / social sciences": "\\bsociology\\b|social sciences?|social work|development studies"
       }
@@ -334,21 +317,38 @@
   },
   "employer": {
     "tier_points": {
-      "T1-GOV": 15,
-      "T1-UN": 15,
-      "T1-PHIL": 15,
-      "T1-INGO": 15,
-      "T2-INGO": 12,
-      "T2-POL": 12,
-      "T2-CSR": 12,
-      "T3-CSR": 10
+      "T1-PREMIER": 15,
+      "T1-MNC": 15,
+      "T1-UN": 14,
+      "T1-DEV": 14,
+      "T1-PHIL": 14,
+      "T1-INGO": 12,
+      "T2-POL": 11,
+      "T2-CSR": 11,
+      "T3-CSR": 10,
+      "T2-INGO": 9
     },
-    "non_target_sector": 8,
-    "non_target_other": 5,
+    "tier_caps": {
+      "T1-PREMIER": 100,
+      "T1-MNC": 100,
+      "T1-UN": 100,
+      "T1-DEV": 100,
+      "T1-PHIL": 98,
+      "T1-INGO": 90,
+      "T2-POL": 86,
+      "T2-CSR": 86,
+      "T3-CSR": 84,
+      "T2-INGO": 78
+    },
+    "require_target_employer": true,
+    "non_target_sector": 0,
+    "non_target_other": 0,
     "sector_hint": "foundation|trust|nonprofit|ngo|social|impact|development|policy|government|public sector|advisory|consulting|philanthrop|csr|health|livelihood|skill|education|research|institute|council|mission",
     "tier1_tiers": [
-      "T1-GOV",
+      "T1-PREMIER",
+      "T1-MNC",
       "T1-UN",
+      "T1-DEV",
       "T1-PHIL",
       "T1-INGO"
     ],
@@ -489,15 +489,42 @@
     "preferred_cues": "\\b(prefer(?:red|ably)?|desirable|desired|nice[\\s-]?to[\\s-]?have|good[\\s-]?to[\\s-]?have|plus|advantage(?:ous)?|added\\s+advantage|bonus|optional)\\b",
     "alternative_degrees": "\\b(m\\.?\\s*a\\.?\\b|master(?:'?s)?\\s+(?:degree|in)\\s+(?:social|sociology|public\\s+policy|public\\s+health|development|economics|arts|education|humanities|international|rural|any|relevant|related)|master(?:'?s)?\\s+degree\\s+in\\s+(?:a\\s+)?relevant|any\\s+(?:graduate|post[\\s-]?graduate|master|bachelor|discipline|stream)|post[\\s-]?graduate\\s+(?:degree\\s+)?in\\s+(?:social|public|development|any|relevant)|sociology|social\\s+sciences?|social\\s+work|public\\s+policy|public\\s+health|development\\s+studies|rural\\s+development|\\bmpp\\b|\\bmpa\\b|\\bmsw\\b|\\bmph\\b|b\\.?\\s*a\\.?\\b|bachelor\\s+of\\s+arts|humanities|equivalent\\s+(?:master|post[\\s-]?graduate|degree)|(?:mba|pgdm)\\s*(?:or|/)\\s*(?:an?\\s+)?equivalent|(?:or|/)\\s*(?:an?\\s+)?(?:other\\s+)?(?:master(?:'?s)?|post[\\s-]?graduate)(?!\\s+(?:diploma|of\\s+business))|(?:master(?:'?s)?|post[\\s-]?graduate|post[\\s-]?graduation)(?:\\s+degree)?\\s*(?:or|/)\\s*(?:an?\\s+)?(?:mba|pgdm))\\b",
     "program_context_ignore": "\\b(pgdm\\s+program(?:me)?|mba\\s+students?|mba\\s+graduates?\\s+program|teaching\\s+(?:mba|pgdm|bsc|bca)|faculty\\s+for)\\b",
-    "junior_max_experience_years": 2
+    "junior_max_experience_years": 2,
+    "min_salary_lpa": 20,
+    "technical_tools": "\\b(?:python|sql|mysql|postgresql|postgres|pl/?sql|t-?sql|nosql|mongodb|r\\s+programming|stata|spss|\\bsas\\b|alteryx|pyspark|apache\\s+spark|\\bspark\\b|hadoop|databricks|snowflake|bigquery|redshift|airflow|\\bdbt\\b|kafka|\\betl\\b|sql\\s+server|power\\s+query|\\bdax\\b|looker|qlik(?:view|sense)?|\\bjava\\b|javascript|typescript|c\\+\\+|c#|golang|\\bscala\\b|\\bruby\\b|\\bphp\\b|matlab|\\bvba\\b|shell\\s+scripting|\\bbash\\b|tensorflow|pytorch|scikit-?learn|machine\\s+learning\\s+models?|deep\\s+learning|\\bmlops\\b|data\\s+pipelines?|data\\s+warehous\\w*|data\\s+modell?ing|arcgis|qgis|\\baws\\b|\\bazure\\b|\\bgcp\\b|google\\s+cloud|docker|kubernetes|terraform|ci/cd|\\bgit\\b|github|jenkins|rest\\s+apis?|graphql|microservices|\\bsap\\b|\\babap\\b|salesforce|servicenow|\\bjira\\b)\\b",
+    "technical_r_context": "(?:\\bpython\\b|\\bsql\\b|\\bstata\\b|\\bspss\\b|\\bsas\\b|programming|statistical|analytics|scripting|coding)[^.\\n]{0,30}\\bR\\b|\\bR\\b[^.\\n]{0,30}(?:programming|statistical|python|sql|stata|spss|sas)",
+    "technical_bi_required": "(?:proficien\\w+|expertise|hands-?on|strong\\s+skills?|experience\\s+(?:in|with)|knowledge\\s+of|working\\s+knowledge\\s+of)\\s+(?:[\\w/,\\s]{0,25})?(?:power\\s*bi|tableau)|(?:power\\s*bi|tableau)\\s*(?:&|and|/|,)[^.\\n]{0,20}(?:sql|python|dax|alteryx|data\\s+model|etl)",
+    "risk_jd_pattern": "\\b(?:enterprise\\s+risk\\s+management|operational\\s+risk|market\\s+risk|credit\\s+risk|model\\s+risk|third[\\s-]?party\\s+risk|it\\s+risk|cyber\\s+risk|risk\\s+modell?ing|risk\\s+quantification|sox\\s+compliance|internal\\s+audit|grc\\s+framework)\\b"
   },
   "exclusions": [
     {
+      "id": "easy_apply",
+      "label": "LinkedIn Easy Apply listing",
+      "kept_when": "Only external career-portal applications are shown."
+    },
+    {
+      "id": "non_target_employer",
+      "label": "Employer outside curated premier / target universe (startups, staffing agencies, small unlisted orgs)",
+      "kept_when": "Prioritizes Big 4, MBB, Global Advisory, Premier MNCs, Multilaterals, Philanthropies, and Tier-1 INGOs."
+    },
+    {
+      "id": "salary_below_min",
+      "label": "Stated salary bracket is below ₹20 LPA",
+      "kept_when": "Unstated salaries are kept; project/grant/CSR budgets are ignored."
+    },
+    {
+      "id": "technical_profile",
+      "label": "Technical, coding, BI-development, data-science, or risk-management role / tool requirement",
+      "title": "\\brisk\\s+(?:manage|model|analyt|quant|audit|govern|officer|lead|head|director|consultant|specialist)|quantitative|statistician|data\\s+(?:govern|analyt|analyst|scien|engineer|architect|pipeline|warehouse)|\\bbi\\s+(?:developer|analyst|lead|engineer)|business\\s+intelligence|gis\\s+(?:specialist|analyst|lead)|surveillance\\s*(?:&|and)\\s*data|python|sql|\\bsap\\b|\\berp\\b|\\bcloud\\b|cyber\\s*security|infosec|product\\s+manager|\\btech\\s+lead\\b",
+      "unless_title": "government\\s+advisory|public\\s+sector\\s+consulting|social\\s+impact",
+      "kept_when": "Excludes roles requiring Python, SQL, R, Stata, SPSS, SAS, AWS/Azure/GCP, SAP, Jira, hands-on Power BI/Tableau, or risk-management focus."
+    },
+    {
       "id": "junior",
-      "label": "Intern, trainee, apprentice, volunteer, entry-level fellow or field role",
-      "title": "\\bintern(ship)?\\b|\\btrainee\\b|\\bapprentice\\b|\\bvolunteer\\b|\\bfellow(ship)?\\b|field mobiliz|field executive|community health worker|\\basha\\b|\\banm\\b|data entry|office assistant|\\bdriver\\b|receptionist|stenographer|fresher|campus|\\bjunior\\b|\\bjr\\b|block coordinator|cluster coordinator|village|field (?:officer|supervisor|coordinator|sales|staff)|technical assistant|\\bclerk\\b|\\btelecaller\\b",
-      "unless_title": "(fellowship\\s+(program|programme|manager|lead|head|director|coordinator))|((program|programme|project)\\s+(manager|lead|head|director).*fellowship)",
-      "kept_when": "Fellowship Program Manager / Lead / Director roles are kept; entry-level fellowships and internships are excluded."
+      "label": "Intern, trainee, apprentice, volunteer, assistant, coordinator, entry-level fellow or field role",
+      "title": "\\bintern(ship)?\\b|\\btrainee\\b|\\bapprentice\\b|\\bvolunteer\\b|\\bfellow(ship)?\\b|field mobiliz|field executive|community health worker|\\basha\\b|\\banm\\b|data entry|office assistant|\\bdriver\\b|receptionist|stenographer|fresher|campus|\\bjunior\\b|\\bjr\\b|block coordinator|cluster coordinator|village|field (?:officer|supervisor|coordinator|sales|staff)|technical assistant|\\bclerk\\b|\\btelecaller\\b|\\bassistant\\b|\\bcoordinator\\b",
+      "unless_title": "(fellowship\\s+(program|programme|manager|lead|head|director|coordinator))|((program|programme|project)\\s+(manager|lead|head|director).*fellowship)|assistant\\s+(?:director|vice\\s+president|general\\s+manager)|(?:state|national|regional|program(?:me)?)\\s+coordinator",
+      "kept_when": "Assistant Director/VP/GM, Fellowship Program Manager, and State/National/Program Coordinator roles are kept; junior assistants, interns, and field-entry roles are excluded."
     },
     {
       "id": "clinical_medical",

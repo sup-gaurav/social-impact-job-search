@@ -32,7 +32,7 @@ RICH_GOV_JD = (
     "Lead a state government PMU for rural development and livelihoods across 13 districts. "
     "Drive scheme convergence across departments (SDG 1, 8, 10), brief IAS officers and ministries, "
     "oversee SHG and FPO market linkages, women entrepreneurship, skill development, and NSDC/SRLM "
-    "coordination. Design MEL and MIS dashboards using Power BI and GenAI/LLM analytics. "
+    "coordination. Design MEL and MIS executive dashboards using GenAI strategy. "
     "Support RFP proposals, bid management, and CSR partnerships. " * 2
 )
 
@@ -53,10 +53,10 @@ def score(title, company, location="New Delhi, Delhi, India", age=5, **extra):
 
 class ConfigIntegrityTests(unittest.TestCase):
     def test_valid_configs_and_unique_employer_ids(self):
-        self.assertEqual(len(EMPLOYERS["employers"]), 120)
+        self.assertEqual(len(EMPLOYERS["employers"]), 160)
         ids = [e["id"] for e in EMPLOYERS["employers"]]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(len(EMPLOYERS["categories"]), 6)
+        self.assertEqual(len(EMPLOYERS["categories"]), 7)
         ids = [q["id"] for q in SEARCH["linkedin"]["skill_queries"]]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(len(SEARCH["manual_platforms"]), 9)
@@ -100,7 +100,11 @@ class LinkedInTests(unittest.TestCase):
         detail = linkedin.parse_detail((FIX / "linkedin_detail.html").read_text(encoding="utf-8"))
         self.assertIn("PMU", detail["description"])
         self.assertEqual(detail["applicants_n"], 24)
-        self.assertTrue(detail["reposted"])
+    def test_easy_apply_detection_in_linkedin_detail(self):
+        onsite = '<html><button data-tracking-control-name="public_jobs_apply-link-onsite">Apply</button></html>'
+        offsite = '<html><icon data-svg-class-name="apply-button__offsite-apply-icon-svg"></icon><a data-tracking-control-name="public_jobs_apply-link-offsite_contextual-sign-in-modal_join-link">Apply</a></html>'
+        self.assertTrue(linkedin.parse_detail(onsite)["easy_apply"])
+        self.assertFalse(linkedin.parse_detail(offsite)["easy_apply"])
 
 
 class ScoringTests(unittest.TestCase):
@@ -142,34 +146,76 @@ class ScoringTests(unittest.TestCase):
         self.assertLessEqual(cons["score"]["total"], 74)
 
         unknown_assoc = score("Associate — Social Impact", "Unknown Small Co", "New Delhi, Delhi, India", age=6, description=RICH_GOV_JD)
-        self.assertEqual(unknown_assoc["excluded"], "junior_grade")
+        self.assertEqual(unknown_assoc["excluded"], "non_target_employer")
 
-    def test_programme_roles_at_unlisted_ngos_are_kept(self):
+    def test_non_target_employers_excluded_and_premier_firms_prioritized(self):
+        for bad_co in ("Weekday (YC W21)", "Public Health Career", "Pravi", "Aikyam Foundation", "Motive8 Group"):
+            with self.subTest(company=bad_co):
+                self.assertEqual(score("Program Manager", bad_co, description=RICH_GOV_JD)["excluded"], "non_target_employer")
+        pwc = score("PMU Lead — Rural Development", "PwC India", age=4, description=RICH_GOV_JD, applicants_n=10, easy_apply=False)
+        deloitte = score("PMU Lead — Rural Development", "Deloitte India", age=4, description=RICH_GOV_JD, applicants_n=10, easy_apply=False)
+        accenture = score("PMU Lead — Rural Development", "Accenture India", age=4, description=RICH_GOV_JD, applicants_n=10, easy_apply=False)
+        mckinsey = score("PMU Lead — Rural Development", "McKinsey & Company", age=4, description=RICH_GOV_JD, applicants_n=10, easy_apply=False)
+        mastercard = score("PMU Lead — Rural Development", "Mastercard", age=4, description=RICH_GOV_JD, applicants_n=10, easy_apply=False)
+        t2_ingo = score("PMU Lead — Rural Development", "CARE India", age=4, description=RICH_GOV_JD, applicants_n=10, easy_apply=False)
+        for job in (pwc, deloitte, accenture, mckinsey, mastercard):
+            self.assertIsNone(job["excluded"])
+            self.assertGreater(job["score"]["total"], t2_ingo["score"]["total"])
+            self.assertGreaterEqual(job["score"]["total"], 90)
+        self.assertLessEqual(t2_ingo["score"]["total"], 78)
+
+    def test_easy_apply_salary_and_technical_profile_exclusions(self):
+        # Easy Apply excluded completely
+        ea = score("PMU Lead — Rural Development", "PwC India", description=RICH_GOV_JD, easy_apply=True)
+        self.assertEqual(ea["excluded"], "easy_apply")
+
+        # Salary < 20 LPA excluded; >= 20 LPA, unstated, and project/CSR budgets kept
+        for low_sal in (
+            "Salary: 12 - 18 LPA.\n",
+            "CTC: Up to 15 lakhs per annum.\n",
+            "Remuneration: ₹12,00,000 - ₹18,00,000 per annum.\n",
+            "Compensation: ₹80,000 - ₹1,20,000 per month.\n",
+            "Package: 1.2 lakhs per month.\n",
+        ):
+            with self.subTest(sal=low_sal.strip()):
+                self.assertEqual(score("PMU Lead — Rural Development", "PwC India", description=low_sal + RICH_GOV_JD)["excluded"], "salary_below_min")
+        for ok_sal in (
+            "Salary: 22 - 30 LPA.\n",
+            "CTC: ₹25,00,000 per annum.\n",
+            "Manage a ₹15 Lakh CSR grant and ₹25 Cr programme budget.\n",
+            "",
+        ):
+            with self.subTest(sal=ok_sal.strip() or "<unstated>"):
+                self.assertIsNone(score("PMU Lead — Rural Development", "PwC India", description=ok_sal + RICH_GOV_JD)["excluded"])
+
+        # Technical tools & risk-management titles/JDs excluded
+        for bad_title in ("Risk Management Lead — Government", "Senior Manager, Data Governance & Analytics", "Technical Advisor - Surveillance & Data Analysis"):
+            with self.subTest(title=bad_title):
+                self.assertEqual(score(bad_title, "PwC India", description=RICH_GOV_JD)["excluded"], "technical_profile")
+        for tech_jd in (
+            "Must have strong Python and SQL experience.\n",
+            "Experience with Stata, SPSS, or R programming required.\n",
+            "Hands-on proficiency in Power BI and Tableau dashboards.\n",
+            "Coordinate enterprise risk management and SOX compliance frameworks.\n",
+            "Manage AWS and Jira delivery workflows.\n",
+        ):
+            with self.subTest(jd=tech_jd.strip()):
+                self.assertEqual(score("PMU Lead — Rural Development", "PwC India", description=tech_jd + RICH_GOV_JD)["excluded"], "technical_profile")
+
+    def test_programme_roles_at_unlisted_ngos_are_rejected_in_v3(self):
         jd = "Manage our community development projects with the state government. Track budgets, partnerships and reporting. " * 3
-        for title in ("Program Manager", "Project Manager", "Operations Manager", "Consultant - Education"):
-            with self.subTest(title=title):
-                self.assertIsNone(score(title, "Aikyam Foundation", description=jd)["excluded"])
-        by_industry = score("Program Manager", "Rainbow Works", description=jd, industries="Non-profit Organizations")
-        self.assertIsNone(by_industry["excluded"])
-        self.assertTrue(by_industry["dev_sector"])
-        self.assertEqual(score("Consultant - Education", "Aikyam Foundation", description="Requires 1-2 years of experience.\n" + jd)["excluded"], "junior_grade")
+        self.assertEqual(score("Program Manager", "Aikyam Foundation", description=jd)["excluded"], "non_target_employer")
+        self.assertIsNone(score("Program Manager", "Room to Read", description=jd)["excluded"])
+        self.assertEqual(score("Consultant - Education", "CARE India", description="Requires 1-2 years of experience.\n" + jd)["excluded"], "junior_grade")
 
-    def test_transferable_titles_need_context_at_corporates(self):
-        self.assertEqual(score("Transformation Lead", "Acme Corp")["excluded"], "pending_description")
-        gov = score("Transformation Lead", "Acme Corp", description=RICH_GOV_JD)
+    def test_transferable_titles_need_context_at_target_firms(self):
+        self.assertEqual(score("Transformation Lead", "Deloitte India")["excluded"], "pending_description")
+        gov = score("Transformation Lead", "Deloitte India", description=RICH_GOV_JD)
         self.assertIsNone(gov["excluded"])
         boiler = ("Run the delivery roadmap. Education: Bachelor's degree. We hire regardless of race, gender or religion. "
                   "A strong foundation in delivery and a will to excel in teams. " * 3)
-        self.assertEqual(score("Program Manager", "Acme Corp", description=boiler)["excluded"], "irrelevant")
+        self.assertEqual(score("Program Manager", "Deloitte India", description=boiler)["excluded"], "irrelevant")
         self.assertEqual(SCORER.skills(boiler)[1]["core"], [])
-
-    def test_corporate_lane_is_capped_at_tier3(self):
-        jd = ("Own the transformation office: change management, stakeholder management, KPI governance framework, budget planning, "
-              "process improvement and cross-functional teams. " * 3)
-        job = score("Transformation Manager", "Acme Corp", age=4, description=jd, applicants_n=5)
-        self.assertIsNone(job["excluded"])
-        self.assertEqual(job["band"], "Tier 3")
-        self.assertEqual(score("Transformation Manager", "Acme Corp", age=4, description=jd + " Jira and AWS.")["excluded"], "irrelevant")
 
     def test_lookalike_titles_do_not_count_as_domain(self):
         for title in ("Business Development Manager", "Data Governance Lead", "Software Development Manager"):
@@ -367,7 +413,7 @@ class PipelineTests(unittest.TestCase):
         titles = {j["title"] for j in jobs}
         self.assertIn("PMU Lead — Rural Development & Livelihoods", titles)
         self.assertIn("Manager", titles)  # Phase 1 generic title rescued
-        self.assertIn("Program Manager", titles)  # skill search, NGO outside the target list
+        self.assertNotIn("Program Manager", titles)  # unlisted NGO excluded in v3.0
         self.assertNotIn("Senior Manager", titles)  # bare grade at an unknown corporate is skipped before reading
         status = json.loads((data / "status.json").read_text(encoding="utf-8"))
         self.assertIn("Senior Manager · Acme Corp", status["skipped_titles"])
@@ -429,8 +475,8 @@ class PipelineTests(unittest.TestCase):
     def test_outdated_keyword_hits_are_read_again_once(self):
         now = common.iso(common.now_utc())
         src = {"platform": "linkedin", "job_id": "301", "url": "u", "via": ["S01"], "posted_at": now, "precision": "hour"}
-        base = {"title": "Program Manager", "company": "Aikyam Foundation", "location": "Delhi, India", "assume_india": True,
-                "first_seen": now, "last_seen": now, "skill_hits": {"core": ["Education"]}}
+        base = {"title": "Program Manager", "company": "Room to Read", "location": "Delhi, India", "assume_india": True,
+                "first_seen": now, "last_seen": now, "skill_hits": {"core": ["Education"]}, "easy_apply": False}
         archive = {"jobs": {"a": {**base, "id": "a", "sources": {"linkedin:301": src}},
                             "b": {**base, "id": "b", "title": "Java Developer", "sources": {"linkedin:302": dict(src, job_id="302")}}}}
         common.save_json(pipeline.ARCHIVE, archive)

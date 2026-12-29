@@ -1,36 +1,21 @@
-# Top 10 public-sector, programme & development roles
+# Top 5 public-sector, programme & development roles
 
-Scan finished 29 Dec 2026, 10:22 IST. Window: last 30 hours. 36 roles cleared the threshold in the last 30 hours. Tier 1: 0 · Tier 2: 13 · Tier 3: 23.
+Scan finished 29 Dec 2026, 12:51 IST. Window: last 72 hours. 0 roles cleared the threshold in the last 30 hours. No qualified roles in primary window.
 
-1. **Senior Manager / Principal, Data Governance & Responsible AI** · Athena Infonomics · Delhi NCR
-   Score 89 · Tier 2 · 4h ago · verified fresh · MEL, MIS, research & insights · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4505838026) · [Listing](https://www.linkedin.com/jobs/view/4505838026)
-2. **Program Officer** · Public Health Career · Other India
-   Score 89 · Tier 2 · 5h ago · verified fresh · Programme & project delivery · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4506693851) · [Listing](https://www.linkedin.com/jobs/view/4506693851)
-3. **Lead – FPC Accelerator & Market Linkage** · SwitchON Foundation (Environment Conservation Society) · Kolkata
-   Score 86 · Tier 2 · 15h ago · fresh, single source · Livelihoods, skilling & enterprise · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4505585404) · [Listing](https://www.linkedin.com/jobs/view/4505585404)
-4. **Senior Manager MEL** · Weekday (YC W21) · Lucknow
-   Score 83 · Tier 2 · 16h ago · fresh, single source · MEL, MIS, research & insights · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4505017079) · [Listing](https://www.linkedin.com/jobs/view/4505017079)
-5. **State Program Manager (Two Vacancies)** · Pure Earth India · Guwahati
-   Score 83 · Tier 2 · 18h ago · fresh, single source · Programme & project delivery · 71 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4506694735) · [Listing](https://www.linkedin.com/jobs/view/4506694735)
-6. **Programme Manager, Punjab** · Nexus3P Foundation · Delhi NCR
-   Score 83 · Tier 2 · 22h ago · fresh, single source · Programme & project delivery · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4505564109) · [Listing](https://www.linkedin.com/jobs/view/4505564109)
-7. **Deputy Director – Skilling, Innovation & Partnerships** · Shri Khushal Das University-Official · Delhi NCR
-   Score 81 · Tier 2 · 22h ago · fresh, single source · CSR, partnerships & fundraising · 27 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4505557479) · [Listing](https://www.linkedin.com/jobs/view/4505557479)
-8. **Fundraising - Corporate Social Responsibility** · Pramith Foundation For Science and Economic Change · Mumbai
-   Score 81 · Tier 2 · 23h ago · fresh, single source · CSR, partnerships & fundraising · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4505541834) · [Listing](https://www.linkedin.com/jobs/view/4505541834)
-9. **Senior Executive, Resource Mobilisation &#038; Partnerships** · Protsahan India Foundation · Delhi NCR
-   Score 80 · Tier 2 · 11h ago · verified fresh · CSR, partnerships & fundraising · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4505598684) · [Listing](https://www.linkedin.com/jobs/view/4505598684)
-10. **Executive Planning & MIS** · Tata Steel Foundation · Bhubaneswar
-   Score 75 · Tier 2 · 19h ago · fresh, single source · MEL, MIS, research & insights · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4505578144) · [Listing](https://www.linkedin.com/jobs/view/4505578144)
+1. **Deputy Director, Family Health** · Gates Foundation · Delhi NCR
+   Score 86 · Tier 2 · 46h ago · recent · Public health & nutrition · Over 200 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4490788330) · [Listing](https://www.linkedin.com/jobs/view/4490788330)
+2. **Manager - Business Consulting PI - GOV - CNS - BC - Transformation Delivery - New Delhi** · EY India · Delhi NCR
+   Score 81 · Tier 2 · 1d ago · recent · Government consulting & PMU · Over 200 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4472942062) · [Listing](https://www.linkedin.com/jobs/view/4472942062)
+3. **Specialist Manager - Sustainability - Hyderabad** · Deloitte India · Hyderabad
+   Score 73 · Tier 3 · 2d ago · recent · Climate, ESG & urban · Over 200 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4469014913) · [Listing](https://www.linkedin.com/jobs/view/4469014913)
+4. **Specialist Manager - Sustainability - Hyderabad** · Deloitte India · Hyderabad
+   Score 73 · Tier 3 · 2d ago · recent · Climate, ESG & urban · Over 200 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4469014913) · [Listing](https://www.linkedin.com/jobs/view/4469014913)
+5. **Senior Consultant - Business Consulting PI - GOV - CNS - BC - Transformation Delivery - New Delhi** · EY India · Delhi NCR
+   Score 68 · Tier 3 · 2d ago · recent · Government consulting & PMU · 47 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4463041726) · [Listing](https://www.linkedin.com/jobs/view/4463041726)
 
 Coverage: LinkedIn 155/160 queries answered, career portals 4/6, ReliefWeb not_configured, Naukri error.

@@ -263,7 +263,7 @@ class Scan:
 
         # Serialize Workday tenants with polite pacing to avoid WAF HTTP 429 bursts.
         if wd_targets:
-            wd_http = Http(min_gap=1.5, max_gap=2.5, timeout=20)
+            wd_http = Http(min_gap=2.5, max_gap=4.0, timeout=20)
             for emp in wd_targets:
                 before = wd_http.requests
                 seen_at = now_utc()
@@ -331,6 +331,8 @@ class Scan:
                     self.archive["learned"].setdefault(emp["id"], {})["linkedin_slug"] = obs["company_slug"]
             if obs.get("apply_url"):
                 job["apply_url"] = obs["apply_url"]
+            if obs.get("easy_apply") is not None:
+                job["easy_apply"] = bool(obs["easy_apply"])
             if obs.get("description") and len(obs["description"]) > max(job.get("desc_chars", 0), len(job.get("description") or "")):
                 job["description"] = obs["description"]
         self.funnel["irrelevant_titles"] = skipped
@@ -383,12 +385,13 @@ class Scan:
             age = age_hours(parse_iso(best["posted_at"]), self.started) if best else None
             outdated = bool(job.get("skill_hits")) and job.get("evidence_rev") != self.scorer.evidence_rev
             unread = not (job.get("detail_at") or job.get("skill_hits") or len(job.get("description") or "") >= 200)
-            if job.get("closed") or not (unread or outdated):
-                continue
-            limit_hours = self.windows["reread_hours"] if outdated else self.windows["secondary_hours"]
-            if (age is None or age > limit_hours) and (outdated or key not in self.touched):
-                continue
             li = next((s for s in job["sources"].values() if s["platform"] == "linkedin"), None)
+            missing_easy_flag = bool(li and job.get("easy_apply") is None and not job.get("easy_apply_checked"))
+            if job.get("closed") or not (unread or outdated or missing_easy_flag):
+                continue
+            limit_hours = self.windows["reread_hours"] if (outdated or missing_easy_flag) else self.windows["secondary_hours"]
+            if (age is None or age > limit_hours) and (outdated or missing_easy_flag or key not in self.touched):
+                continue
             priority = self.scorer.read_priority(job) if li else None
             if priority is None:
                 continue
@@ -405,9 +408,9 @@ class Scan:
                 failed += 1
                 continue
             job = self.archive["jobs"][key]
-            job["detail_at"], job["evidence_rev"] = iso(now_utc()), self.scorer.evidence_rev
+            job["detail_at"], job["evidence_rev"], job["easy_apply_checked"] = iso(now_utc()), self.scorer.evidence_rev, True
             for field in ("description", "seniority_level", "employment_type", "job_function", "industries",
-                          "applicants_text", "applicants_n", "apply_url", "closed"):
+                          "applicants_text", "applicants_n", "apply_url", "closed", "easy_apply"):
                 if detail.get(field) not in (None, ""):
                     job[field] = detail[field][:8000] if field == "description" else detail[field]
             if detail.get("reposted"):
@@ -461,9 +464,9 @@ class Scan:
                 "closed": bool(job.get("closed")), "excerpt": job.get("excerpt") or (job.get("description") or "")[:700],
                 "desc_chars": job.get("desc_chars") or len(job.get("description") or ""),
                 "score": scored["score"], "matched": scored["matched"], "excluded": scored["excluded"], "band": scored["band"],
-                "family": scored["family"], "dev_sector": scored["dev_sector"],
+                "family": scored["family"], "dev_sector": scored["dev_sector"], "easy_apply": job.get("easy_apply"),
             })
-        out.sort(key=lambda j: (j["excluded"] is not None, -(j["score"]["total"]), j["posted_at"] or ""))
+        out.sort(key=lambda j: (j["excluded"] is not None, -(j["score"]["total"]), -(j["score"]["employer"]), j["posted_at"] or ""))
         primary, secondary = self.windows["primary_hours"], self.windows["secondary_hours"]
 
         def within(job, hours):
