@@ -1,67 +1,66 @@
 {
  "schema": 1,
  "state": "complete",
- "started": "2026-12-29T08:22:43Z",
- "finished": "2026-12-29T09:06:52Z",
- "duration_seconds": 2649,
+ "started": "2026-12-29T10:03:10Z",
+ "finished": "2026-12-29T10:30:42Z",
+ "duration_seconds": 1652,
  "trigger": "manual",
- "run_id": "52472183776",
- "run_url": "https://github.com/sup-gaurav/social-impact-job-search/actions/runs/52472183776",
+ "run_id": "52489733978",
+ "run_url": "https://github.com/sup-gaurav/social-impact-job-search/actions/runs/52489733978",
  "secondary_window_used": true,
  "phases": [
   {
    "id": 1,
    "name": "LinkedIn company scans",
    "state": "partial",
-   "started": "2026-12-29T08:22:43Z",
+   "started": "2026-12-29T10:03:10Z",
    "seconds": 0.0,
-   "queries": 160,
-   "completed": 156,
+   "queries": 260,
+   "completed": 257,
    "window_hours": 30,
-   "company_filter": 98,
-   "keyword_fallback": 62,
-   "attempted": 160,
+   "company_filter": 100,
+   "keyword_fallback": 160,
+   "attempted": 260,
    "outcomes": {
-    "ok": 156,
-    "throttled": 4
+    "ok": 257,
+    "throttled": 3
    }
   },
   {
    "id": 2,
    "name": "LinkedIn skill searches",
    "state": "partial",
-   "started": "2026-12-29T08:22:43Z",
+   "started": "2026-12-29T10:03:10Z",
    "seconds": 0.0,
    "queries": 40,
-   "completed": 31,
+   "completed": 39,
    "window_hours": 30,
    "attempted": 40,
    "outcomes": {
-    "throttled": 9,
-    "ok": 31
+    "ok": 39,
+    "throttled": 1
    }
   },
   {
    "id": "2b",
    "name": "Secondary window (72h) volume supplement",
-   "state": "partial",
-   "started": "2026-12-29T08:42:11Z",
-   "seconds": 1308.7,
-   "reason": "only 0 roles cleared the threshold in 30h",
-   "queries": 140,
-   "completed": 137,
-   "attempted": 140,
+   "state": "ok",
+   "started": "2026-12-29T10:08:21Z",
+   "seconds": 1189.9,
+   "reason": "only 3 roles cleared the threshold in 30h",
+   "queries": 155,
+   "completed": 155,
+   "attempted": 155,
    "outcomes": {
-    "ok": 137,
-    "throttled": 3
+    "ok": 155
    }
   },
   {
    "id": 3,
    "name": "Naukri.com",
    "state": "manual",
-   "started": "2026-12-29T09:04:00Z",
-   "seconds": 27.1,
+   "started": "2026-12-29T10:28:11Z",
+   "seconds": 27.6,
    "source_state": "error",
    "error": "HTTPSConnectionPool(host='www.naukri.com', port=443): Read timed out. (read timeout=25)"
   },
@@ -69,8 +68,8 @@
    "id": 4,
    "name": "Career-portal (ATS) checks",
    "state": "partial",
-   "started": "2026-12-29T09:04:27Z",
-   "seconds": 84.9,
+   "started": "2026-12-29T10:28:39Z",
+   "seconds": 94.0,
    "portals": 8,
    "responded": 3,
    "reliefweb": "not_configured"
@@ -78,13 +77,13 @@
   {
    "id": 5,
    "name": "Deduplication, enrichment and ranking",
-   "state": "partial",
-   "started": "2026-12-29T09:05:52Z",
-   "seconds": 59.6,
-   "unique_roles": 379,
+   "state": "ok",
+   "started": "2026-12-29T10:30:13Z",
+   "seconds": 29.2,
+   "unique_roles": 426,
    "descriptions": {
-    "read": 148,
-    "failed": 2,
+    "read": 77,
+    "failed": 0,
     "unread": 0
    }
   },
@@ -92,134 +91,150 @@
    "id": 6,
    "name": "Scoring, top-10 digest and publication",
    "state": "ok",
-   "started": "2026-12-29T09:06:52Z",
+   "started": "2026-12-29T10:30:42Z",
    "seconds": 0.0
   }
  ],
  "skipped_titles": [
   "Government and Parliamentary Relations Manager · Igniting Minds Organization®",
   "Senior Consultant - Ai Advisory · Sambodhi Research and Communications Pvt. Ltd.",
-  "Access Field Manager · Novartis India",
   "Chief Public Partnerships Officer (CPPO) · The/Nudge",
   "Senior Engagement Consultant · WSP in India",
+  "Associate Director - Healing Services · ARPAN",
   "Senior Manager / Manager - Management Consulting · Mercados Energy Markets India",
-  "Head - Social Science · Transform Schools",
+  "Assistant Manager / Manager - Research · ARPAN",
   "Head of Commercial Solutions and Strategic Engagement (m-f-d) · Forest Stewardship Council",
+  "Head - Social Science · Transform Schools",
   "Analyst · Quality Council of India(QCI)",
   "Regulatory Affairs Lead · Adani Green Energy Ltd.",
   "Assistant Manager – Wider World · Inventure Academy",
   "Actuarial Program Strategist -UNDP-Milliman Global Actuarial Initiative (GAIN) · Milliman India",
-  "Consultant / Sr. Consultant - Irrigation and Water Resources · Pravi",
   "Public Relations Specialist · Sofomation",
-  "Senior Academic Specialist – Literacy, New Delhi · Ground Zero",
-  "Program Advisory, Consulting & Execution Senior Manager, Vice President · Citi",
-  "Senior Advisory Expert- Freelance- Nagaland · ICF",
-  "Senior Executive, Resource Mobilisation &#038; Partnerships · Protsahan India Foundation",
-  "Sector Specialist · YES BANK",
+  "General Manager · Axis Consultants",
+  "Consultant / Sr. Consultant - Irrigation and Water Resources · Pravi",
   "Quality & Performance Squad Leader · Infosys",
-  "M3 · Lupin",
-  "Life Skills Education Mentors · The Hans Foundation",
-  "Co-Founder · Rural Monk Ventures Private Limited",
-  "Chief Finance and Operating Officer · THE American India Foundation Trust",
-  "Research Intern · Council on Energy, Environment and Water (CEEW)",
-  "Tax Consultant II-TTC-SAP FICO AMS-Hyderabad/Bengaluru/Mumbai/Pune/Gurugram/Chennai/Kolkata · Deloitte",
-  "Delivery Manager I · UST",
-  "Chief Business Officer (From Child Development Platform) · Beyond Border Consultants",
-  "Consultant - Traffic Decongestion · A-PAG",
-  "Manager - Broking Compliance · ICICI Securities",
-  "Environmental Specialist · Career Update",
-  "Chief Manager – Quality & Service Excellence · Axis Max Life Insurance Limited",
-  "Client Relationship Manager · SAT n paper",
-  "Process Trainer- Finance Operations · British Council",
-  "Manager, Economic Modelling · Novartis India",
-  "Customer Success Technical Architect · IBM",
-  "Manager, Market Access · Novartis India",
-  "Manager · Novartis India",
-  "Placement- Manager/Sr Manager-Sohna (Gurgaon) · Apeejay Stya Education (Svran Foundation)",
-  "Data Protection Officer · Data Security Council of India",
   "Manager - Management Consulting · Mercados Energy Markets India",
-  "Head – Information Security & Compliance · TAC Security",
-  "Director- Security Consulting · NTT DATA, Inc.",
+  "Program Advisory, Consulting & Execution Senior Manager, Vice President · Citi",
+  "M3 · Lupin",
+  "Senior Academic Specialist – Literacy, New Delhi · Ground Zero",
+  "Senior Executive, Resource Mobilisation &#038; Partnerships · Protsahan India Foundation",
+  "Tax Consultant II-TTC-SAP FICO AMS-Hyderabad/Bengaluru/Mumbai/Pune/Gurugram/Chennai/Kolkata · Deloitte",
+  "Life Skills Education Mentors · The Hans Foundation",
+  "Chief Finance and Operating Officer · THE American India Foundation Trust",
+  "Environmental Specialist · Career Update",
+  "Sector Specialist · YES BANK",
+  "Chief Business Officer (From Child Development Platform) · Beyond Border Consultants",
+  "Delivery Manager I · UST",
+  "Chief Manager – Quality & Service Excellence · Axis Max Life Insurance Limited",
+  "Co-Founder · Rural Monk Ventures Private Limited",
+  "Manager - Broking Compliance · ICICI Securities",
+  "Government Business Development Executive · Sapio Analytics",
   "Solutions Architect, Trust & Safety | TP.ai · TP",
+  "Client Relationship Manager · SAT n paper",
+  "Placement- Manager/Sr Manager-Sohna (Gurgaon) · Apeejay Stya Education (Svran Foundation)",
+  "Agile - EY-GDS Consulting-AI And DATA-Metadata-Senior · EY",
+  "Customer Success Technical Architect · IBM",
+  "Tech & Data - AI Governance - Senior Manager · PwC Acceleration Center India",
+  "Head – Information Security & Compliance · TAC Security",
   "Digital Business Manager (up to 130k) · Pacific 2000",
-  "Senior Manager - Value Offering · Unacademy",
-  "Client Relationship Associate · MHTECHIN™",
+  "Process Trainer- Finance Operations · British Council",
+  "Senior Manager - Business Consulting PI - TMT - CNS - BC - FINANCE - Bangalore · EY",
+  "Business Development Manager · IG Education Foundation",
+  "Engineering Manager - Data Science · Vestas",
+  "Principal Data & AI Governance Analyst · Providence India",
+  "Data Protection Officer · Data Security Council of India",
+  "Head – Longevity & Preventive Health · Leading Healthcare & Digital Health Enterprise",
+  "Research Intern · Council on Energy, Environment and Water (CEEW)",
+  "Fintech - EPM Oracle ARCS - Senior · EY",
+  "AI Governance · Infosys",
+  "Center Manager - DDU GKY 2.0 · FICCI Research and Analysis Centre",
+  "Senior Consultant- Responsible Consumption · WSP in India",
+  "Engineering Manager · INDIAN SCHOOL OF BUSINESS MANAGEMENT AND ADMINISTRATION",
+  "Digital Trust Consultant · Persistent Systems",
+  "Manager II - Professional Services · OpenGov Inc.",
+  "Transitions - Assistant Vice President · State Street",
+  "Consultant - Traffic Decongestion · A-PAG",
   "Area Head - Tractor Loans · IDFC FIRST Bank",
-  "Manager - School Outreach & Institutional Business Development · Future Varsity Education Group",
   "Senior Manager / Manager – PMS & AIF Distribution (Alternate Asset) - Rz · IAssess Consultants LLP",
   "Franchise Development Manager for swapping stations · Transcil Sustainable Services Pvt. ltd.",
   "Branch Head-MFI in Villupuram region-Tamil Nadu · NABFINS LTD",
-  "Business Developer · JAQUAR FOUNDATION",
-  "Principal Data & AI Governance Analyst · Providence India",
-  "Manager - Regulatory Affairs · Bayer",
-  "AI Governance · Infosys",
-  "Senior Consultant- Responsible Consumption · WSP in India",
-  "Life Sciences - Solutions & BD · Cognizant",
-  "Senior Consultant, Information Governance & Privacy Services | Technology · FTI Consulting",
-  "Digital Trust Consultant · Persistent Systems",
-  "Tech & Data - AI Governance - Senior Manager · PwC Acceleration Center India",
-  "Senior Manager - Business Advisory · Meesho",
-  "Director, Cyber Risk Practice India and South Asia · Visa",
-  "UVM Consultant_FY27Q4 · Infosys",
-  "Transitions - Assistant Vice President · State Street",
-  "Manager- Student Engagement & Welfare · UDIT - University of Design, Innovation and Technology",
-  "Area Sales Manager · Greaves Electric Mobility",
-  "Senior Business Development Manager · GrayQuest",
-  "Founder · Shasana",
-  "Regional Business Manager - Gurgaon · Lupin",
-  "Chief Operating Officer (COO) (PSS08183) · Personnel Search Services Group",
+  "Category Manager · Urban Company",
   "Senior Manager AI/ML Engineering · Optum India",
   "Power Bi,Data Analytics role · Turner Construction Company",
-  "Head – Executive Networks (the premium Membership vertical) · Leading Global Business & Policy Forum",
-  "Biogas / CBG Business Development Manager (Renewable) · Cleangrid Energy",
-  "Transport Planner · Mott MacDonald",
+  "Agentic AI Governance Manager · EisnerAmper India",
+  "Senior Consultant - Business Consulting PI - TMT - CNS - BC - FINANCE - Bangalore · EY",
+  "Manager - Regulatory Affairs · Bayer",
+  "Quality Head - Quality Assurance, Quality Management System, ISO Standards · Career Update",
+  "Life Sciences - Solutions & BD · Cognizant",
+  "Consultant - Business Consulting Risk - Regulatory Compliance - FS - Mumbai/ Kochi · EY",
+  "Senior Manager - Business Advisory · Meesho",
+  "Business Development Manager(IT Government) · Appinventiv",
+  "Senior Executive – Government & PSU Sales · iDream Education",
+  "Wellness Manager · Prudent Insurance Brokers Pvt Ltd.",
+  "Senior Manager - Value Offering · Unacademy",
+  "Social Media Manager · True Hope Foundation",
+  "Manager- Student Engagement & Welfare · UDIT - University of Design, Innovation and Technology",
+  "Client Relationship Associate · MHTECHIN™",
+  "Manager - School Outreach & Institutional Business Development · Future Varsity Education Group",
+  "Area Sales Manager · Greaves Electric Mobility",
+  "Founder · Shasana",
+  "Business Development Lead (Remote and Unpaid) · Stairlessjourney",
+  "Senior Fitness Lead - Onsite · VMax Wellness",
+  "Supplier Quality Performance Manager F/M · Alstef Group",
+  "New-FAAS FO Senior · EY",
   "Engineering Delivery Lead · MathCo",
   "Area Head MGF FTL, Canada · A.P. Moller - Maersk",
   "Value Stream Lead · Weatherford",
-  "Engineering Manager - Data Science · Vestas",
-  "Assistant Vice President · EXL",
-  "Government Business Development Executive · Sapio Analytics",
+  "Data Protection Officer · JioStar",
+  "SAP GRC - Lead Technical Consultant - 16517 · Fujitsu",
+  "Enterprise Data Migration/ETL- Sr. Consultant- Sales & Service- Customer · Deloitte",
+  "Transitions - Senior Manager · State Street",
   "RC-RISK MANAGEMENT-NON FS TPRM -Non-Cyber-Manager · EY",
-  "Manager · Bank of America",
   "Department Chair - Informatics and Data Management · National Cancer Research Foundation (NCRF)",
-  "State Employee · Mobile Shop",
+  "RC-RISK MANAGEMENT-NON FS TPRM - Non-Cyber-Senior · EY",
   "Associate Manager - Regulatory and Commercial · Adani Power",
   "Regulatory and Clinical Business Analyst · Infosys",
   "IOT_PLM Teamcenter Developer_Q3FY27_JL4 · Infosys",
-  "Consultant - Business Consulting Risk - Regulatory Compliance - FS - Mumbai/ Kochi · EY",
+  "Structural Engineer · Erekrut... Recruitment Made Easy",
+  "Civil project planner ( PMP Certified) · 4K Sports Infra Private Limited",
+  "Product Development Lead (TTFC1214SF RM 4714) · Source-Right",
   "Associate Director - IT Risk Advisory and RAS Practice Leader (India GCC) · Riveron India",
-  "Manager II - Professional Services · OpenGov Inc.",
-  "Senior Technical Delivery Manager · Ishan Technologies",
-  "Wellness Manager · Prudent Insurance Brokers Pvt Ltd.",
-  "Higher ed Learning Consultant · skillofy_ai",
+  "Director, Cyber Risk Practice India and South Asia · Visa",
+  "Management Consultant · TransGanization",
+  "Associate Manager – Business Process Solutions (UK Shift) · EduRun Group",
+  "Advisory Deputy Manager - Class Action Settlement Administration · EisnerAmper India",
+  "BUSINESS DEVELOPMENT & TENDERING · Saptagon Asia Pvt Ltd. (Formerly Known as G-Eng Advisory Services Pvt Ltd)",
+  "System Analyst · Dhruva Space",
+  "Sales Engineer East- Municipal · Hach",
+  "Chief Business Officer - Govt-PSU · Syndrome NewEdge",
+  "Service Delivery Manager - Sales Support · Huron",
+  "Bidding Specialist · TBEA Energy (India) Private Limited",
+  "Specjalista ds. zamówień publicznych · IMMITIS Sp. z o.o.",
+  "Civil Estimator - Rate Analysis, BOQ Preparation, QTO · Building Services Design & Energy Institute - MEPa2z",
   "Social Media Coordinator · Numoo Hiring Solutions",
   "Event Management Specialist · Projectsoulfulness",
-  "Senior Video Editor · True Hope Foundation",
-  "Head - Fashion Design & Technology · Kumaraguru College of Technology",
   "Field cordinator · Visionary Global Consultancy",
   "Manager – Veterinary Business Relations · Growel Feeds Private Limited",
   "Executive Territory Manager · Syngenta",
   "Territory Sales Manager · Agrifirst - Farmers First",
   "Business Development Executive · Countrywide Commodity Repository Limited",
-  "Territory Manager - Sales · BASF",
   "Territory Manager - Vellore · Elanco",
   "Territory Manager Personal Loans DSA, Indore · Abacus Consultants",
   "Area Sales Manager · Agrifirst - Farmers First",
+  "Territory Sales Manager · Avanse Financial Services Ltd.",
   "Senior Territory Manager - Lucknow · Elanco",
   "Area Head - Mortgage Loans (Bangalore-DSA Vertical) · Finance Buddha",
   "Area Sales Manager · TekPillar®",
-  "Business Development Manager · GrayQuest",
+  "Regional Sales Manager · Urban Money",
+  "Senior Business Development Manager · GrayQuest",
   "Development Organiser (Technical) · Saarthi",
   "EIR · Kapiva",
-  "Corporate Sales Executive · Grow Billion Trees",
-  "Engineering Leader · Ema",
-  "Founder Office - Operations · Asymmetric Labs",
-  "Full Stack Engineer, Kivi · Sarvam",
   "Principal Director · KCES College of Engineering and Management,Jalgaon",
-  "Senior Fitness Lead - Onsite · VMax Wellness",
+  "Principal Software Engineer: Foundry Agents - CoreAI · Microsoft",
   "Lead Technical Product Manager · Optum India",
   "Senior Manager, Agentforce · Teladoc Health",
   "Salesforce Health Cloud - Manager / Senior Manager · SalesForce-ad",
+  "Regional Business Manager - Gurgaon · Lupin",
   "Manager, Product · Availity",
   "Technical Lead · Indigrators",
   "3876963-Manager · EXL",
@@ -227,26 +242,10 @@
   "Product Manager · TechsoIT",
   "Website Manager · Labcorp",
   "Senior Manager- Maketing (Digital Platforms & User Experience) · Medanta",
+  "R&D Data Product Manager · Astellas Pharma",
   "Lead Product Manager · Insight Global",
-  "Senior Software Architect · ModMed India",
-  "Advisor Application Designer · Gainwell Technologies",
   "Vendor Management Leader · Solventum",
-  "Supplier Quality Performance Manager F/M · Alstef Group",
-  "Senior Manager - Business Consulting PI - TMT - CNS - BC - FINANCE - Bangalore · EY",
-  "School Partnerships & Institutional Sales Manager · Mentora Health",
-  "Business Intelligence Senior Officer · Alter Domus",
-  "Associate - Performance Management System · MS GES",
-  "Power BI Analyst · JobSPhere",
-  "Senior Reporting Analyst · EXL",
-  "Data Engineering Analyst · Optum India",
-  "Junior BI Developer · ABC Fitness",
-  "Lead Data Analyst · CreditSea",
-  "Senior Analyst (Finance Data & Analytics) Husky (India) Chennai · Husky Technologies",
-  "DST Business Analyst and Business Intelligence Developer - Husky (Guindy,Chennai) · Husky Technologies",
-  "Financial Systems Analyst · Wolters Kluwer",
-  "FP and A Enabler · TaskUs",
-  "Data Analysis, Manager · State Street",
-  "Principal - Capital Partnerships · Artha Group"
+  "Operational Excellence & QA Manager · Onyx Venture Partners"
  ],
  "sources": {
   "naukri": {
@@ -262,21 +261,21 @@
   },
   "linkedin": {
    "details": {
-    "read": 148,
-    "failed": 2,
+    "read": 77,
+    "failed": 0,
     "unread": 0
    },
    "id_refresh": {
-    "attempted": 3,
-    "refreshed": 2,
+    "attempted": 16,
+    "refreshed": 15,
     "stopped": "HTTP 429"
    },
-   "queries": 340,
-   "ok": 324,
-   "capped": 125,
-   "throttle_events": 147,
+   "queries": 455,
+   "ok": 451,
+   "capped": 232,
+   "throttle_events": 75,
    "aborted": false,
-   "requests": 896,
+   "requests": 915,
    "state": "partial"
   },
   "ats": {
@@ -286,27 +285,26 @@
   }
  },
  "funnel": {
-  "irrelevant_titles": 1263,
-  "qualified_primary_before_supplement": 0,
+  "irrelevant_titles": 1568,
+  "qualified_primary_before_supplement": 3,
   "families_secondary": {
    "policy_govt": 4,
    "climate_esg": 2,
+   "proposals_procurement": 2,
+   "general_management": 1,
    "health": 1,
-   "gov_consulting": 1,
-   "mel_research": 1,
-   "transformation_strategy": 1,
-   "proposals_procurement": 1
+   "gov_consulting": 1
   },
-  "observations": 3197,
-  "roles_in_archive": 1733,
-  "published": 237,
-  "dropped_low_relevance": 1496,
+  "observations": 4622,
+  "roles_in_archive": 1804,
+  "published": 244,
+  "dropped_low_relevance": 1560,
   "qualified_total": 59,
   "qualified_primary": 5,
   "qualified_secondary": 11,
   "tier1_primary": 0,
-  "tier2_primary": 2,
-  "tier3_primary": 3
+  "tier2_primary": 3,
+  "tier3_primary": 2
  },
  "queries": [
   {
@@ -444,15 +442,19 @@
    "id": "C08",
    "kind": "company",
    "label": "Accenture India",
-   "keywords": "\"Accenture\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "keywords": "\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\"",
    "location": "India",
-   "mode": "keyword",
+   "mode": "company_filter",
+   "company_names": [
+    "Accenture",
+    "Accenture in India"
+   ],
    "employer_id": "accenture-india",
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 1,
-   "returned": 10,
+   "pages": 2,
+   "returned": 20,
    "capped": true
   },
   {
@@ -478,16 +480,20 @@
    "id": "C10",
    "kind": "company",
    "label": "Oliver Wyman",
-   "keywords": "\"Oliver Wyman\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "keywords": "\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\"",
    "location": "India",
-   "mode": "keyword",
+   "mode": "company_filter",
+   "company_names": [
+    "Oliver Wyman",
+    "Oliver Wyman Vector"
+   ],
    "employer_id": "oliver-wyman",
    "set": null,
    "window_hours": 30,
    "state": "ok",
    "pages": 1,
-   "returned": 10,
-   "capped": true
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C11",
@@ -562,8 +568,10 @@
    "employer_id": "grant-thornton-bharat",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C16",
@@ -940,11 +948,373 @@
    "employer_id": "athena-infonomics",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 1,
+   "capped": false
   },
   {
    "id": "C37",
+   "kind": "company",
+   "label": "Guidehouse",
+   "keywords": "\"Guidehouse\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "guidehouse",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C38",
+   "kind": "company",
+   "label": "FTI Consulting",
+   "keywords": "\"FTI Consulting\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "fti-consulting",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C39",
+   "kind": "company",
+   "label": "Korn Ferry",
+   "keywords": "\"Korn Ferry\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "korn-ferry",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C40",
+   "kind": "company",
+   "label": "WTW (Willis Towers Watson)",
+   "keywords": "\"Willis Towers Watson India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "wtw",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C41",
+   "kind": "company",
+   "label": "Forvis Mazars",
+   "keywords": "\"Forvis Mazars\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "forvis-mazars",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C42",
+   "kind": "company",
+   "label": "Publicis Sapient",
+   "keywords": "\"Publicis Sapient\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "publicis-sapient",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C43",
+   "kind": "company",
+   "label": "ZS Associates",
+   "keywords": "\"ZS Associates\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "zs-associates",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C44",
+   "kind": "company",
+   "label": "Simon-Kucher",
+   "keywords": "\"Simon-Kucher\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "simon-kucher",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C45",
+   "kind": "company",
+   "label": "Baringa",
+   "keywords": "\"Baringa\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "baringa",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C46",
+   "kind": "company",
+   "label": "ERM (Environmental Resources Management)",
+   "keywords": "\"ERM India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "erm",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C47",
+   "kind": "company",
+   "label": "RTI International",
+   "keywords": "\"RTI International\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "rti-international",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C48",
+   "kind": "company",
+   "label": "DAI",
+   "keywords": "\"DAI\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "dai-global",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C49",
+   "kind": "company",
+   "label": "Chemonics International",
+   "keywords": "\"Chemonics International\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "chemonics",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C50",
+   "kind": "company",
+   "label": "Tetra Tech",
+   "keywords": "\"Tetra Tech\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "tetra-tech",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C51",
+   "kind": "company",
+   "label": "Mott MacDonald",
+   "keywords": "\"Mott MacDonald\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "mott-macdonald",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C52",
+   "kind": "company",
+   "label": "AECOM",
+   "keywords": "\"AECOM\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "aecom",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C53",
+   "kind": "company",
+   "label": "Arup",
+   "keywords": "\"Arup\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "arup",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C54",
+   "kind": "company",
+   "label": "ICF",
+   "keywords": "\"ICF\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "icf",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C55",
+   "kind": "company",
+   "label": "Mathematica",
+   "keywords": "\"Mathematica\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "mathematica",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C56",
+   "kind": "company",
+   "label": "FSG",
+   "keywords": "\"FSG\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "fsg",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C57",
+   "kind": "company",
+   "label": "Technopolis Group",
+   "keywords": "\"Technopolis Group\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "technopolis-group",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C58",
+   "kind": "company",
+   "label": "Ecorys",
+   "keywords": "\"Ecorys\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "ecorys",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C59",
+   "kind": "company",
+   "label": "NIRAS",
+   "keywords": "\"NIRAS\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "niras",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C60",
+   "kind": "company",
+   "label": "Verian",
+   "keywords": "\"Verian\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "verian",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C61",
    "kind": "company",
    "label": "Tata Consultancy Services",
    "keywords": "\"Tata Consultancy Services\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -959,7 +1329,7 @@
    "capped": true
   },
   {
-   "id": "C38",
+   "id": "C62",
    "kind": "company",
    "label": "Infosys",
    "keywords": "\"Infosys\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -974,7 +1344,7 @@
    "capped": true
   },
   {
-   "id": "C39",
+   "id": "C63",
    "kind": "company",
    "label": "Wipro",
    "keywords": "\"Wipro\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -989,7 +1359,7 @@
    "capped": true
   },
   {
-   "id": "C40",
+   "id": "C64",
    "kind": "company",
    "label": "Cognizant",
    "keywords": "\"Cognizant\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -1004,7 +1374,7 @@
    "capped": true
   },
   {
-   "id": "C41",
+   "id": "C65",
    "kind": "company",
    "label": "HCLTech",
    "keywords": "\"HCLTech\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -1019,7 +1389,7 @@
    "capped": true
   },
   {
-   "id": "C42",
+   "id": "C66",
    "kind": "company",
    "label": "Google India",
    "keywords": "\"Google\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -1034,7 +1404,7 @@
    "capped": true
   },
   {
-   "id": "C43",
+   "id": "C67",
    "kind": "company",
    "label": "Microsoft India",
    "keywords": "\"Microsoft\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -1049,7 +1419,7 @@
    "capped": true
   },
   {
-   "id": "C44",
+   "id": "C68",
    "kind": "company",
    "label": "Amazon India",
    "keywords": "\"Amazon\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -1064,7 +1434,7 @@
    "capped": true
   },
   {
-   "id": "C45",
+   "id": "C69",
    "kind": "company",
    "label": "Meta India",
    "keywords": "\"Meta\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -1079,7 +1449,7 @@
    "capped": true
   },
   {
-   "id": "C46",
+   "id": "C70",
    "kind": "company",
    "label": "Mastercard",
    "keywords": "\"Mastercard\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -1094,7 +1464,7 @@
    "capped": true
   },
   {
-   "id": "C47",
+   "id": "C71",
    "kind": "company",
    "label": "Visa",
    "keywords": "\"Visa\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -1109,7 +1479,7 @@
    "capped": true
   },
   {
-   "id": "C48",
+   "id": "C72",
    "kind": "company",
    "label": "JPMorganChase",
    "keywords": "\"JPMorganChase\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -1124,7 +1494,7 @@
    "capped": true
   },
   {
-   "id": "C49",
+   "id": "C73",
    "kind": "company",
    "label": "Citi India",
    "keywords": "\"Citi\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -1139,7 +1509,7 @@
    "capped": true
   },
   {
-   "id": "C50",
+   "id": "C74",
    "kind": "company",
    "label": "HSBC India",
    "keywords": "\"HSBC\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -1154,7 +1524,7 @@
    "capped": true
   },
   {
-   "id": "C51",
+   "id": "C75",
    "kind": "company",
    "label": "Standard Chartered",
    "keywords": "\"Standard Chartered\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -1169,7 +1539,7 @@
    "capped": true
   },
   {
-   "id": "C52",
+   "id": "C76",
    "kind": "company",
    "label": "Barclays India",
    "keywords": "\"Barclays\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -1184,7 +1554,7 @@
    "capped": true
   },
   {
-   "id": "C53",
+   "id": "C77",
    "kind": "company",
    "label": "Shell India",
    "keywords": "\"Shell\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -1199,7 +1569,7 @@
    "capped": true
   },
   {
-   "id": "C54",
+   "id": "C78",
    "kind": "company",
    "label": "Siemens India",
    "keywords": "\"Siemens\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -1214,7 +1584,7 @@
    "capped": true
   },
   {
-   "id": "C55",
+   "id": "C79",
    "kind": "company",
    "label": "Schneider Electric India",
    "keywords": "\"Schneider Electric\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -1229,7 +1599,7 @@
    "capped": true
   },
   {
-   "id": "C56",
+   "id": "C80",
    "kind": "company",
    "label": "Hindustan Unilever (HUL)",
    "keywords": "\"Hindustan Unilever\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -1244,7 +1614,7 @@
    "capped": true
   },
   {
-   "id": "C57",
+   "id": "C81",
    "kind": "company",
    "label": "Nestlé India",
    "keywords": "\"Nestle India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -1259,7 +1629,7 @@
    "capped": true
   },
   {
-   "id": "C58",
+   "id": "C82",
    "kind": "company",
    "label": "Coca-Cola India",
    "keywords": "\"Coca-Cola India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -1274,7 +1644,7 @@
    "capped": true
   },
   {
-   "id": "C59",
+   "id": "C83",
    "kind": "company",
    "label": "PepsiCo India",
    "keywords": "\"PepsiCo India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -1289,7 +1659,7 @@
    "capped": true
   },
   {
-   "id": "C60",
+   "id": "C84",
    "kind": "company",
    "label": "Bosch India",
    "keywords": "\"Bosch India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -1304,7 +1674,337 @@
    "capped": true
   },
   {
-   "id": "C61",
+   "id": "C85",
+   "kind": "company",
+   "label": "Apple India",
+   "keywords": "\"Apple India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "apple-india",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C86",
+   "kind": "company",
+   "label": "Cisco India",
+   "keywords": "\"Cisco India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "cisco-india",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C87",
+   "kind": "company",
+   "label": "Adobe India",
+   "keywords": "\"Adobe India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "adobe-india",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C88",
+   "kind": "company",
+   "label": "Intel India",
+   "keywords": "\"Intel India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "intel-india",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C89",
+   "kind": "company",
+   "label": "Qualcomm India",
+   "keywords": "\"Qualcomm India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "qualcomm-india",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C90",
+   "kind": "company",
+   "label": "Uber India",
+   "keywords": "\"Uber India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "uber-india",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C91",
+   "kind": "company",
+   "label": "Goldman Sachs India",
+   "keywords": "\"Goldman Sachs India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "goldman-sachs",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C92",
+   "kind": "company",
+   "label": "Morgan Stanley India",
+   "keywords": "\"Morgan Stanley India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "morgan-stanley",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C93",
+   "kind": "company",
+   "label": "Bank of America India",
+   "keywords": "\"Bank of America India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "bank-of-america",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C94",
+   "kind": "company",
+   "label": "Deutsche Bank India",
+   "keywords": "\"Deutsche Bank India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "deutsche-bank",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C95",
+   "kind": "company",
+   "label": "American Express India",
+   "keywords": "\"American Express India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "american-express",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C96",
+   "kind": "company",
+   "label": "PayPal India",
+   "keywords": "\"PayPal India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "paypal-india",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C97",
+   "kind": "company",
+   "label": "Johnson & Johnson India",
+   "keywords": "\"Johnson & Johnson India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "johnson-and-johnson",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C98",
+   "kind": "company",
+   "label": "Novartis India",
+   "keywords": "\"Novartis India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "novartis-india",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C99",
+   "kind": "company",
+   "label": "Pfizer India",
+   "keywords": "\"Pfizer India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "pfizer-india",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C100",
+   "kind": "company",
+   "label": "AstraZeneca India",
+   "keywords": "\"AstraZeneca India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "astrazeneca-india",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C101",
+   "kind": "company",
+   "label": "Roche India",
+   "keywords": "\"Roche India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "roche-india",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C102",
+   "kind": "company",
+   "label": "GSK India",
+   "keywords": "\"GSK India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "gsk-india",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C103",
+   "kind": "company",
+   "label": "Sanofi India",
+   "keywords": "\"Sanofi India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "sanofi-india",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C104",
+   "kind": "company",
+   "label": "Philips India",
+   "keywords": "\"Philips India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "philips-india",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C105",
+   "kind": "company",
+   "label": "Reckitt India",
+   "keywords": "\"Reckitt India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "reckitt-india",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C106",
+   "kind": "company",
+   "label": "BP India",
+   "keywords": "\"BP India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "bp-india",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C107",
    "kind": "company",
    "label": "World Bank Group",
    "keywords": "",
@@ -1326,7 +2026,7 @@
    "capped": false
   },
   {
-   "id": "C62",
+   "id": "C108",
    "kind": "company",
    "label": "Asian Development Bank",
    "keywords": "",
@@ -1348,7 +2048,7 @@
    "capped": false
   },
   {
-   "id": "C63",
+   "id": "C109",
    "kind": "company",
    "label": "UNDP",
    "keywords": "",
@@ -1366,7 +2066,7 @@
    "capped": false
   },
   {
-   "id": "C64",
+   "id": "C110",
    "kind": "company",
    "label": "UNICEF",
    "keywords": "",
@@ -1385,7 +2085,7 @@
    "capped": false
   },
   {
-   "id": "C65",
+   "id": "C111",
    "kind": "company",
    "label": "UNFPA",
    "keywords": "",
@@ -1403,7 +2103,7 @@
    "capped": false
   },
   {
-   "id": "C66",
+   "id": "C112",
    "kind": "company",
    "label": "UN Women",
    "keywords": "",
@@ -1425,7 +2125,7 @@
    "capped": false
   },
   {
-   "id": "C67",
+   "id": "C113",
    "kind": "company",
    "label": "World Health Organization",
    "keywords": "",
@@ -1437,11 +2137,13 @@
    "employer_id": "world-health-organization",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
-   "id": "C68",
+   "id": "C114",
    "kind": "company",
    "label": "International Labour Organization",
    "keywords": "",
@@ -1463,7 +2165,7 @@
    "capped": false
   },
   {
-   "id": "C69",
+   "id": "C115",
    "kind": "company",
    "label": "UNESCO",
    "keywords": "",
@@ -1483,7 +2185,7 @@
    "capped": false
   },
   {
-   "id": "C70",
+   "id": "C116",
    "kind": "company",
    "label": "World Food Programme",
    "keywords": "",
@@ -1505,7 +2207,7 @@
    "capped": false
   },
   {
-   "id": "C71",
+   "id": "C117",
    "kind": "company",
    "label": "UNOPS",
    "keywords": "",
@@ -1523,7 +2225,7 @@
    "capped": false
   },
   {
-   "id": "C72",
+   "id": "C118",
    "kind": "company",
    "label": "FAO",
    "keywords": "",
@@ -1542,7 +2244,7 @@
    "capped": false
   },
   {
-   "id": "C73",
+   "id": "C119",
    "kind": "company",
    "label": "GIZ India",
    "keywords": "",
@@ -1561,7 +2263,7 @@
    "capped": false
   },
   {
-   "id": "C74",
+   "id": "C120",
    "kind": "company",
    "label": "British Council",
    "keywords": "",
@@ -1583,7 +2285,7 @@
    "capped": false
   },
   {
-   "id": "C75",
+   "id": "C121",
    "kind": "company",
    "label": "Asian Infrastructure Investment Bank",
    "keywords": "",
@@ -1601,7 +2303,215 @@
    "capped": false
   },
   {
-   "id": "C76",
+   "id": "C122",
+   "kind": "company",
+   "label": "UNHCR",
+   "keywords": "\"UNHCR\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "unhcr",
+   "set": null,
+   "window_hours": 30,
+   "state": "throttled",
+   "returned": 0
+  },
+  {
+   "id": "C123",
+   "kind": "company",
+   "label": "UNEP",
+   "keywords": "\"UNEP\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "unep",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C124",
+   "kind": "company",
+   "label": "UN-Habitat",
+   "keywords": "\"UN-Habitat\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "un-habitat",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C125",
+   "kind": "company",
+   "label": "IFAD",
+   "keywords": "\"IFAD\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "ifad",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C126",
+   "kind": "company",
+   "label": "UNIDO",
+   "keywords": "\"UNIDO\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "unido",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C127",
+   "kind": "company",
+   "label": "UNAIDS",
+   "keywords": "\"UNAIDS\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "unaids",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C128",
+   "kind": "company",
+   "label": "UN Global Compact",
+   "keywords": "\"UN Global Compact\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "un-global-compact",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C129",
+   "kind": "company",
+   "label": "International Solar Alliance",
+   "keywords": "\"International Solar Alliance\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "international-solar-alliance",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C130",
+   "kind": "company",
+   "label": "Coalition for Disaster Resilient Infrastructure",
+   "keywords": "\"Coalition for Disaster Resilient Infrastructure\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "cdri",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C131",
+   "kind": "company",
+   "label": "British International Investment",
+   "keywords": "\"British International Investment\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "bii",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C132",
+   "kind": "company",
+   "label": "AFD (Agence Française de Développement)",
+   "keywords": "\"AFD India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "afd",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C133",
+   "kind": "company",
+   "label": "JICA India",
+   "keywords": "\"JICA India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "jica-india",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C134",
+   "kind": "company",
+   "label": "KfW Development Bank",
+   "keywords": "\"KfW Development Bank\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "kfw",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C135",
+   "kind": "company",
+   "label": "New Development Bank",
+   "keywords": "\"New Development Bank\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "new-development-bank",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C136",
    "kind": "company",
    "label": "Gates Foundation",
    "keywords": "",
@@ -1623,7 +2533,7 @@
    "capped": false
   },
   {
-   "id": "C77",
+   "id": "C137",
    "kind": "company",
    "label": "Tata Trusts",
    "keywords": "",
@@ -1645,7 +2555,7 @@
    "capped": false
   },
   {
-   "id": "C78",
+   "id": "C138",
    "kind": "company",
    "label": "Reliance Foundation",
    "keywords": "",
@@ -1667,7 +2577,7 @@
    "capped": false
   },
   {
-   "id": "C79",
+   "id": "C139",
    "kind": "company",
    "label": "Azim Premji Foundation",
    "keywords": "",
@@ -1685,7 +2595,7 @@
    "capped": false
   },
   {
-   "id": "C80",
+   "id": "C140",
    "kind": "company",
    "label": "Piramal Foundation",
    "keywords": "",
@@ -1704,7 +2614,7 @@
    "capped": false
   },
   {
-   "id": "C81",
+   "id": "C141",
    "kind": "company",
    "label": "Michael & Susan Dell Foundation",
    "keywords": "",
@@ -1724,7 +2634,7 @@
    "capped": false
   },
   {
-   "id": "C82",
+   "id": "C142",
    "kind": "company",
    "label": "Rockefeller Foundation",
    "keywords": "",
@@ -1745,7 +2655,7 @@
    "capped": false
   },
   {
-   "id": "C83",
+   "id": "C143",
    "kind": "company",
    "label": "Ford Foundation",
    "keywords": "",
@@ -1767,7 +2677,7 @@
    "capped": false
   },
   {
-   "id": "C84",
+   "id": "C144",
    "kind": "company",
    "label": "Children's Investment Fund Foundation",
    "keywords": "",
@@ -1785,7 +2695,7 @@
    "capped": false
   },
   {
-   "id": "C85",
+   "id": "C145",
    "kind": "company",
    "label": "Omidyar Network India",
    "keywords": "",
@@ -1806,7 +2716,7 @@
    "capped": false
   },
   {
-   "id": "C86",
+   "id": "C146",
    "kind": "company",
    "label": "Central Square Foundation",
    "keywords": "",
@@ -1824,7 +2734,7 @@
    "capped": false
   },
   {
-   "id": "C87",
+   "id": "C147",
    "kind": "company",
    "label": "Wadhwani Foundation",
    "keywords": "",
@@ -1842,7 +2752,7 @@
    "capped": false
   },
   {
-   "id": "C88",
+   "id": "C148",
    "kind": "company",
    "label": "Wadhwani AI",
    "keywords": "",
@@ -1863,7 +2773,7 @@
    "capped": false
   },
   {
-   "id": "C89",
+   "id": "C149",
    "kind": "company",
    "label": "AI Access Initiative (2AI)",
    "keywords": "",
@@ -1881,7 +2791,7 @@
    "capped": false
   },
   {
-   "id": "C90",
+   "id": "C150",
    "kind": "company",
    "label": "HCLFoundation",
    "keywords": "",
@@ -1899,7 +2809,7 @@
    "capped": false
   },
   {
-   "id": "C91",
+   "id": "C151",
    "kind": "company",
    "label": "Infosys Foundation",
    "keywords": "",
@@ -1917,7 +2827,7 @@
    "capped": false
   },
   {
-   "id": "C92",
+   "id": "C152",
    "kind": "company",
    "label": "Bharti Airtel Foundation",
    "keywords": "",
@@ -1939,7 +2849,7 @@
    "capped": false
   },
   {
-   "id": "C93",
+   "id": "C153",
    "kind": "company",
    "label": "Rohini Nilekani Philanthropies",
    "keywords": "",
@@ -1957,7 +2867,7 @@
    "capped": false
   },
   {
-   "id": "C94",
+   "id": "C154",
    "kind": "company",
    "label": "ATE Chandra Foundation",
    "keywords": "\"ATE Chandra Foundation\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -1972,7 +2882,7 @@
    "capped": true
   },
   {
-   "id": "C95",
+   "id": "C155",
    "kind": "company",
    "label": "Dasra",
    "keywords": "",
@@ -1990,7 +2900,7 @@
    "capped": false
   },
   {
-   "id": "C96",
+   "id": "C156",
    "kind": "company",
    "label": "GiveIndia",
    "keywords": "\"GiveIndia\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -2005,7 +2915,7 @@
    "capped": true
   },
   {
-   "id": "C97",
+   "id": "C157",
    "kind": "company",
    "label": "Social Alpha",
    "keywords": "",
@@ -2027,7 +2937,7 @@
    "capped": false
   },
   {
-   "id": "C98",
+   "id": "C158",
    "kind": "company",
    "label": "Acumen",
    "keywords": "",
@@ -2049,7 +2959,7 @@
    "capped": false
   },
   {
-   "id": "C99",
+   "id": "C159",
    "kind": "company",
    "label": "Villgro",
    "keywords": "",
@@ -2067,7 +2977,213 @@
    "capped": false
   },
   {
-   "id": "C100",
+   "id": "C160",
+   "kind": "company",
+   "label": "Bloomberg Philanthropies",
+   "keywords": "\"Bloomberg Philanthropies\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "bloomberg-philanthropies",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C161",
+   "kind": "company",
+   "label": "Wellcome Trust",
+   "keywords": "\"Wellcome Trust\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "wellcome-trust",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C162",
+   "kind": "company",
+   "label": "Open Society Foundations",
+   "keywords": "\"Open Society Foundations\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "open-society-foundations",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C163",
+   "kind": "company",
+   "label": "MacArthur Foundation",
+   "keywords": "\"MacArthur Foundation\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "macarthur-foundation",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C164",
+   "kind": "company",
+   "label": "Skoll Foundation",
+   "keywords": "\"Skoll Foundation\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "skoll-foundation",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C165",
+   "kind": "company",
+   "label": "IKEA Foundation",
+   "keywords": "\"IKEA Foundation\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "ikea-foundation",
+   "set": null,
+   "window_hours": 30,
+   "state": "throttled",
+   "returned": 0
+  },
+  {
+   "id": "C166",
+   "kind": "company",
+   "label": "Mastercard Foundation",
+   "keywords": "\"Mastercard Foundation\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "mastercard-foundation",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C167",
+   "kind": "company",
+   "label": "Laudes Foundation",
+   "keywords": "\"Laudes Foundation\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "laudes-foundation",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C168",
+   "kind": "company",
+   "label": "Global Energy Alliance for People and Planet (GEAPP)",
+   "keywords": "\"GEAPP India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "geapp",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C169",
+   "kind": "company",
+   "label": "ClimateWorks Foundation",
+   "keywords": "\"ClimateWorks Foundation\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "climateworks-foundation",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C170",
+   "kind": "company",
+   "label": "UBS Optimus Foundation",
+   "keywords": "\"UBS Optimus Foundation\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "ubs-optimus-foundation",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C171",
+   "kind": "company",
+   "label": "British Asian Trust",
+   "keywords": "\"British Asian Trust\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "british-asian-trust",
+   "set": null,
+   "window_hours": 30,
+   "state": "throttled",
+   "returned": 0
+  },
+  {
+   "id": "C172",
+   "kind": "company",
+   "label": "EdelGive Foundation",
+   "keywords": "\"EdelGive Foundation\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "edelgive-foundation",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C173",
+   "kind": "company",
+   "label": "Rainmatter Foundation",
+   "keywords": "\"Rainmatter Foundation\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "rainmatter-foundation",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C174",
    "kind": "company",
    "label": "IDinsight",
    "keywords": "",
@@ -2085,7 +3201,7 @@
    "capped": false
   },
   {
-   "id": "C101",
+   "id": "C175",
    "kind": "company",
    "label": "J-PAL South Asia",
    "keywords": "",
@@ -2103,7 +3219,7 @@
    "capped": false
   },
   {
-   "id": "C102",
+   "id": "C176",
    "kind": "company",
    "label": "Evidence Action",
    "keywords": "",
@@ -2121,7 +3237,7 @@
    "capped": false
   },
   {
-   "id": "C103",
+   "id": "C177",
    "kind": "company",
    "label": "PATH",
    "keywords": "",
@@ -2141,7 +3257,7 @@
    "capped": false
   },
   {
-   "id": "C104",
+   "id": "C178",
    "kind": "company",
    "label": "Clinton Health Access Initiative",
    "keywords": "",
@@ -2160,7 +3276,7 @@
    "capped": false
   },
   {
-   "id": "C105",
+   "id": "C179",
    "kind": "company",
    "label": "Jhpiego",
    "keywords": "",
@@ -2179,7 +3295,7 @@
    "capped": false
   },
   {
-   "id": "C106",
+   "id": "C180",
    "kind": "company",
    "label": "TechnoServe",
    "keywords": "",
@@ -2201,7 +3317,7 @@
    "capped": false
   },
   {
-   "id": "C107",
+   "id": "C181",
    "kind": "company",
    "label": "Digital Green",
    "keywords": "",
@@ -2223,7 +3339,7 @@
    "capped": false
   },
   {
-   "id": "C108",
+   "id": "C182",
    "kind": "company",
    "label": "Noora Health",
    "keywords": "",
@@ -2241,7 +3357,7 @@
    "capped": false
   },
   {
-   "id": "C109",
+   "id": "C183",
    "kind": "company",
    "label": "Educate Girls",
    "keywords": "",
@@ -2263,7 +3379,7 @@
    "capped": false
   },
   {
-   "id": "C110",
+   "id": "C184",
    "kind": "company",
    "label": "Pratham Education Foundation",
    "keywords": "",
@@ -2282,7 +3398,7 @@
    "capped": false
   },
   {
-   "id": "C111",
+   "id": "C185",
    "kind": "company",
    "label": "Room to Read",
    "keywords": "",
@@ -2304,7 +3420,7 @@
    "capped": false
   },
   {
-   "id": "C112",
+   "id": "C186",
    "kind": "company",
    "label": "CARE India",
    "keywords": "",
@@ -2326,7 +3442,7 @@
    "capped": false
   },
   {
-   "id": "C113",
+   "id": "C187",
    "kind": "company",
    "label": "Bal Raksha Bharat",
    "keywords": "",
@@ -2344,7 +3460,7 @@
    "capped": false
   },
   {
-   "id": "C114",
+   "id": "C188",
    "kind": "company",
    "label": "Population Services International",
    "keywords": "",
@@ -2366,7 +3482,7 @@
    "capped": false
   },
   {
-   "id": "C115",
+   "id": "C189",
    "kind": "company",
    "label": "Population Foundation of India",
    "keywords": "",
@@ -2384,7 +3500,7 @@
    "capped": false
   },
   {
-   "id": "C116",
+   "id": "C190",
    "kind": "company",
    "label": "Trickle Up",
    "keywords": "",
@@ -2406,7 +3522,7 @@
    "capped": false
   },
   {
-   "id": "C117",
+   "id": "C191",
    "kind": "company",
    "label": "PRADAN",
    "keywords": "",
@@ -2425,7 +3541,7 @@
    "capped": false
   },
   {
-   "id": "C118",
+   "id": "C192",
    "kind": "company",
    "label": "SEWA Bharat",
    "keywords": "",
@@ -2443,7 +3559,7 @@
    "capped": false
   },
   {
-   "id": "C119",
+   "id": "C193",
    "kind": "company",
    "label": "Grameen Foundation India",
    "keywords": "",
@@ -2461,7 +3577,7 @@
    "capped": false
   },
   {
-   "id": "C120",
+   "id": "C194",
    "kind": "company",
    "label": "Mercy Corps",
    "keywords": "",
@@ -2483,7 +3599,7 @@
    "capped": false
   },
   {
-   "id": "C121",
+   "id": "C195",
    "kind": "company",
    "label": "Teach For India",
    "keywords": "",
@@ -2505,7 +3621,7 @@
    "capped": false
   },
   {
-   "id": "C122",
+   "id": "C196",
    "kind": "company",
    "label": "Magic Bus India Foundation",
    "keywords": "",
@@ -2527,7 +3643,7 @@
    "capped": false
   },
   {
-   "id": "C123",
+   "id": "C197",
    "kind": "company",
    "label": "Aga Khan Foundation",
    "keywords": "",
@@ -2549,7 +3665,7 @@
    "capped": false
   },
   {
-   "id": "C124",
+   "id": "C198",
    "kind": "company",
    "label": "WISH Foundation",
    "keywords": "",
@@ -2571,7 +3687,7 @@
    "capped": false
   },
   {
-   "id": "C125",
+   "id": "C199",
    "kind": "company",
    "label": "Antara Foundation",
    "keywords": "",
@@ -2589,7 +3705,7 @@
    "capped": false
   },
   {
-   "id": "C126",
+   "id": "C200",
    "kind": "company",
    "label": "Transform Rural India Foundation",
    "keywords": "\"Transform Rural India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -2604,7 +3720,7 @@
    "capped": true
   },
   {
-   "id": "C127",
+   "id": "C201",
    "kind": "company",
    "label": "Smile Foundation",
    "keywords": "",
@@ -2626,7 +3742,7 @@
    "capped": false
   },
   {
-   "id": "C128",
+   "id": "C202",
    "kind": "company",
    "label": "Quest Alliance",
    "keywords": "",
@@ -2647,7 +3763,7 @@
    "capped": false
   },
   {
-   "id": "C129",
+   "id": "C203",
    "kind": "company",
    "label": "Udhyam Learning Foundation",
    "keywords": "",
@@ -2667,7 +3783,7 @@
    "capped": false
   },
   {
-   "id": "C130",
+   "id": "C204",
    "kind": "company",
    "label": "Medha",
    "keywords": "",
@@ -2685,7 +3801,7 @@
    "capped": false
   },
   {
-   "id": "C131",
+   "id": "C205",
    "kind": "company",
    "label": "Generation India",
    "keywords": "",
@@ -2697,11 +3813,13 @@
    "employer_id": "generation-india",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
-   "id": "C132",
+   "id": "C206",
    "kind": "company",
    "label": "Haqdarshak",
    "keywords": "",
@@ -2719,7 +3837,7 @@
    "capped": false
   },
   {
-   "id": "C133",
+   "id": "C207",
    "kind": "company",
    "label": "Lend A Hand India",
    "keywords": "",
@@ -2738,7 +3856,7 @@
    "capped": false
   },
   {
-   "id": "C134",
+   "id": "C208",
    "kind": "company",
    "label": "FHI 360",
    "keywords": "\"FHI 360\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -2753,7 +3871,7 @@
    "capped": true
   },
   {
-   "id": "C135",
+   "id": "C209",
    "kind": "company",
    "label": "Vital Strategies",
    "keywords": "\"Vital Strategies\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -2768,7 +3886,217 @@
    "capped": true
   },
   {
-   "id": "C136",
+   "id": "C210",
+   "kind": "company",
+   "label": "Population Council",
+   "keywords": "\"Population Council\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "population-council",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C211",
+   "kind": "company",
+   "label": "ICRW (International Center for Research on Women)",
+   "keywords": "\"ICRW India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "icrw",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C212",
+   "kind": "company",
+   "label": "CGAP",
+   "keywords": "\"CGAP\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "cgap",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C213",
+   "kind": "company",
+   "label": "Women's World Banking",
+   "keywords": "\"Women's World Banking\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "womens-world-banking",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C214",
+   "kind": "company",
+   "label": "Accion",
+   "keywords": "\"Accion\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "accion",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C215",
+   "kind": "company",
+   "label": "IDH (The Sustainable Trade Initiative)",
+   "keywords": "\"IDH India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "idh",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C216",
+   "kind": "company",
+   "label": "3ie (International Initiative for Impact Evaluation)",
+   "keywords": "\"3ie India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "3ie",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C217",
+   "kind": "company",
+   "label": "IFPRI (International Food Policy Research Institute)",
+   "keywords": "\"IFPRI India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "ifpri",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C218",
+   "kind": "company",
+   "label": "WaterAid India",
+   "keywords": "\"WaterAid India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "wateraid-india",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C219",
+   "kind": "company",
+   "label": "Sightsavers India",
+   "keywords": "\"Sightsavers India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "sightsavers-india",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C220",
+   "kind": "company",
+   "label": "Plan India",
+   "keywords": "\"Plan India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "plan-india",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C221",
+   "kind": "company",
+   "label": "World Vision India",
+   "keywords": "\"World Vision India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "world-vision-india",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C222",
+   "kind": "company",
+   "label": "Heifer International",
+   "keywords": "\"Heifer International\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "heifer-international",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C223",
+   "kind": "company",
+   "label": "WWF-India",
+   "keywords": "\"WWF-India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "wwf-india",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C224",
    "kind": "company",
    "label": "National Skill Development Corporation",
    "keywords": "",
@@ -2787,7 +4115,7 @@
    "capped": false
   },
   {
-   "id": "C137",
+   "id": "C225",
    "kind": "company",
    "label": "Quality Council of India",
    "keywords": "",
@@ -2805,7 +4133,7 @@
    "capped": false
   },
   {
-   "id": "C138",
+   "id": "C226",
    "kind": "company",
    "label": "Invest India",
    "keywords": "",
@@ -2827,7 +4155,7 @@
    "capped": false
   },
   {
-   "id": "C139",
+   "id": "C227",
    "kind": "company",
    "label": "Centre for Policy Research",
    "keywords": "",
@@ -2847,7 +4175,7 @@
    "capped": false
   },
   {
-   "id": "C140",
+   "id": "C228",
    "kind": "company",
    "label": "Council on Energy, Environment and Water",
    "keywords": "",
@@ -2866,7 +4194,7 @@
    "capped": false
   },
   {
-   "id": "C141",
+   "id": "C229",
    "kind": "company",
    "label": "Observer Research Foundation",
    "keywords": "",
@@ -2886,7 +4214,7 @@
    "capped": false
   },
   {
-   "id": "C142",
+   "id": "C230",
    "kind": "company",
    "label": "Swaniti Initiative",
    "keywords": "",
@@ -2905,7 +4233,7 @@
    "capped": false
   },
   {
-   "id": "C143",
+   "id": "C231",
    "kind": "company",
    "label": "Janaagraha",
    "keywords": "\"Janaagraha\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -2920,7 +4248,7 @@
    "capped": true
   },
   {
-   "id": "C144",
+   "id": "C232",
    "kind": "company",
    "label": "Pahle India Foundation",
    "keywords": "\"Pahle India Foundation\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -2935,7 +4263,7 @@
    "capped": true
   },
   {
-   "id": "C145",
+   "id": "C233",
    "kind": "company",
    "label": "World Resources Institute India",
    "keywords": "\"WRI India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -2950,7 +4278,127 @@
    "capped": true
   },
   {
-   "id": "C146",
+   "id": "C234",
+   "kind": "company",
+   "label": "NITI Aayog",
+   "keywords": "\"NITI Aayog\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "niti-aayog",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C235",
+   "kind": "company",
+   "label": "TERI (The Energy and Resources Institute)",
+   "keywords": "\"TERI India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "teri",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C236",
+   "kind": "company",
+   "label": "ICRIER",
+   "keywords": "\"ICRIER\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "icrier",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C237",
+   "kind": "company",
+   "label": "NCAER",
+   "keywords": "\"NCAER\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "ncaer",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C238",
+   "kind": "company",
+   "label": "Indian Institute for Human Settlements (IIHS)",
+   "keywords": "\"IIHS\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "iihs",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C239",
+   "kind": "company",
+   "label": "CSEP (Centre for Social and Economic Progress)",
+   "keywords": "\"CSEP India\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "csep",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C240",
+   "kind": "company",
+   "label": "Public Health Foundation of India (PHFI)",
+   "keywords": "\"PHFI\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "phfi",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C241",
+   "kind": "company",
+   "label": "EkStep Foundation",
+   "keywords": "\"EkStep Foundation\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "ekstep-foundation",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C242",
    "kind": "company",
    "label": "HDFC Bank",
    "keywords": "\"HDFC Bank Parivartan\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -2965,7 +4413,7 @@
    "capped": true
   },
   {
-   "id": "C147",
+   "id": "C243",
    "kind": "company",
    "label": "ICICI Foundation",
    "keywords": "\"ICICI Foundation\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -2980,7 +4428,7 @@
    "capped": true
   },
   {
-   "id": "C148",
+   "id": "C244",
    "kind": "company",
    "label": "Axis Bank Foundation",
    "keywords": "\"Axis Bank Foundation\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -2995,7 +4443,7 @@
    "capped": true
   },
   {
-   "id": "C149",
+   "id": "C245",
    "kind": "company",
    "label": "SBI Foundation",
    "keywords": "\"SBI Foundation\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -3010,7 +4458,7 @@
    "capped": true
   },
   {
-   "id": "C150",
+   "id": "C246",
    "kind": "company",
    "label": "Kotak Education Foundation",
    "keywords": "\"Kotak Education Foundation\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -3025,7 +4473,7 @@
    "capped": true
   },
   {
-   "id": "C151",
+   "id": "C247",
    "kind": "company",
    "label": "ITC Limited",
    "keywords": "\"ITC CSR\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -3040,7 +4488,7 @@
    "capped": true
   },
   {
-   "id": "C152",
+   "id": "C248",
    "kind": "company",
    "label": "Hindustan Unilever Foundation",
    "keywords": "\"Hindustan Unilever Foundation\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -3055,7 +4503,7 @@
    "capped": true
   },
   {
-   "id": "C153",
+   "id": "C249",
    "kind": "company",
    "label": "Mahindra & Mahindra",
    "keywords": "\"Mahindra CSR\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -3070,7 +4518,7 @@
    "capped": true
   },
   {
-   "id": "C154",
+   "id": "C250",
    "kind": "company",
    "label": "Anil Agarwal Foundation",
    "keywords": "\"Anil Agarwal Foundation\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -3085,7 +4533,7 @@
    "capped": true
   },
   {
-   "id": "C155",
+   "id": "C251",
    "kind": "company",
    "label": "JSW Foundation",
    "keywords": "\"JSW Foundation\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -3100,7 +4548,7 @@
    "capped": true
   },
   {
-   "id": "C156",
+   "id": "C252",
    "kind": "company",
    "label": "Adani Foundation",
    "keywords": "\"Adani Foundation\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -3115,7 +4563,7 @@
    "capped": true
   },
   {
-   "id": "C157",
+   "id": "C253",
    "kind": "company",
    "label": "Wipro Foundation",
    "keywords": "\"Wipro Foundation\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -3130,7 +4578,7 @@
    "capped": true
   },
   {
-   "id": "C158",
+   "id": "C254",
    "kind": "company",
    "label": "Tech Mahindra Foundation",
    "keywords": "\"Tech Mahindra Foundation\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -3145,7 +4593,7 @@
    "capped": true
   },
   {
-   "id": "C159",
+   "id": "C255",
    "kind": "company",
    "label": "Bajaj Finserv",
    "keywords": "\"Bajaj CSR\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
@@ -3160,13 +4608,73 @@
    "capped": true
   },
   {
-   "id": "C160",
+   "id": "C256",
    "kind": "company",
    "label": "Godrej Industries",
    "keywords": "\"Godrej CSR\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "godrej-industries",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C257",
+   "kind": "company",
+   "label": "Tata Steel Foundation",
+   "keywords": "\"Tata Steel Foundation\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "tata-steel-foundation",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C258",
+   "kind": "company",
+   "label": "Tata Power Community Development Trust",
+   "keywords": "\"Tata Power Community Development Trust\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "tata-power-cdt",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C259",
+   "kind": "company",
+   "label": "Dr. Reddy's Foundation",
+   "keywords": "\"Dr. Reddy's Foundation\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "dr-reddys-foundation",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 1,
+   "returned": 10,
+   "capped": true
+  },
+  {
+   "id": "C260",
+   "kind": "company",
+   "label": "Larsen & Toubro CSR (L&T Public Charitable Trust)",
+   "keywords": "\"Larsen & Toubro CSR\" AND (\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "larsen-and-toubro-csr",
    "set": null,
    "window_hours": 30,
    "state": "ok",
@@ -3183,8 +4691,10 @@
    "employer_id": null,
    "set": "Government Advisory, PMU & Public Policy",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S02",
@@ -3223,8 +4733,10 @@
    "employer_id": null,
    "set": "Government Advisory, PMU & Public Policy",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S05",
@@ -3235,8 +4747,10 @@
    "employer_id": null,
    "set": "Government Advisory, PMU & Public Policy",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S06",
@@ -3387,8 +4901,10 @@
    "employer_id": null,
    "set": "MEL, MIS Dashboards, AI for Social Impact & Grants/Partnerships",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S17",
@@ -3413,8 +4929,10 @@
    "employer_id": null,
    "set": "MEL, MIS Dashboards, AI for Social Impact & Grants/Partnerships",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S19",
@@ -3551,10 +5069,8 @@
    "employer_id": null,
    "set": "Policy, Research & Government Relations",
    "window_hours": 30,
-   "state": "ok",
-   "pages": 4,
-   "returned": 40,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "S29",
@@ -3579,8 +5095,10 @@
    "employer_id": null,
    "set": "Policy, Research & Government Relations",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S31",
@@ -3605,8 +5123,10 @@
    "employer_id": null,
    "set": "Capacity Building, People & Sector Programmes",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S33",
@@ -3631,8 +5151,10 @@
    "employer_id": null,
    "set": "Capacity Building, People & Sector Programmes",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S35",
@@ -3657,8 +5179,10 @@
    "employer_id": null,
    "set": "Capacity Building, People & Sector Programmes",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S37",
@@ -3685,7 +5209,7 @@
    "window_hours": 30,
    "state": "ok",
    "pages": 2,
-   "returned": 4,
+   "returned": 5,
    "capped": false
   },
   {
@@ -3699,7 +5223,7 @@
    "window_hours": 30,
    "state": "ok",
    "pages": 3,
-   "returned": 12,
+   "returned": 11,
    "capped": false
   },
   {
@@ -3713,7 +5237,7 @@
    "window_hours": 30,
    "state": "ok",
    "pages": 2,
-   "returned": 4,
+   "returned": 5,
    "capped": false
   },
   {
@@ -3753,8 +5277,10 @@
    "employer_id": null,
    "set": "Government Advisory, PMU & Public Policy",
    "window_hours": 72,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S04",
@@ -3793,8 +5319,10 @@
    "employer_id": null,
    "set": "Livelihoods, Skilling, Rural Development & Gender",
    "window_hours": 72,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S07",
@@ -3861,8 +5389,10 @@
    "employer_id": null,
    "set": "Public Health, CSR & Social Impact Programs",
    "window_hours": 72,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S12",
@@ -4239,7 +5769,7 @@
    "window_hours": 72,
    "state": "ok",
    "pages": 2,
-   "returned": 4,
+   "returned": 6,
    "capped": false
   },
   {
@@ -4253,7 +5783,7 @@
    "window_hours": 72,
    "state": "ok",
    "pages": 3,
-   "returned": 15,
+   "returned": 14,
    "capped": false
   },
   {
@@ -4267,7 +5797,7 @@
    "window_hours": 72,
    "state": "ok",
    "pages": 2,
-   "returned": 4,
+   "returned": 5,
    "capped": false
   },
   {
@@ -4444,6 +5974,91 @@
    "capped": false
   },
   {
+   "id": "C11",
+   "kind": "company",
+   "label": "Arthur D. Little",
+   "keywords": "\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Arthur D. Little",
+    "Arthur D. Little, Inc.",
+    "ARTHUR D. LITTLE BENELUX",
+    "ARTHUR D. LITTLE, INTERNATIONAL INC.",
+    "ARTHUR D.LITTLE SERVICES"
+   ],
+   "employer_id": "arthur-d-little",
+   "set": null,
+   "window_hours": 72,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C12",
+   "kind": "company",
+   "label": "Roland Berger",
+   "keywords": "\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Roland Berger",
+    "Roland Berger Stiftung",
+    "Roland Berger Strategy Consultants",
+    "ALEXEC Consulting | a Roland Berger company",
+    "Prof. Dr. h.c. Roland Berger"
+   ],
+   "employer_id": "roland-berger",
+   "set": null,
+   "window_hours": 72,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C13",
+   "kind": "company",
+   "label": "L.E.K. Consulting",
+   "keywords": "\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "L.E.K. Consulting",
+    "L.E.K CONSULTING (INTERNATIONAL) LIMITED"
+   ],
+   "employer_id": "lek-consulting",
+   "set": null,
+   "window_hours": 72,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C14",
+   "kind": "company",
+   "label": "Alvarez & Marsal",
+   "keywords": "\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Alvarez & Marsal",
+    "Alvarez & Marsal Consumer and Retail Group",
+    "Alvarez & Marsal Capital",
+    "Alvarez & Marsal Private Wealth Partners",
+    "Alvarez & Marsal | Mexico"
+   ],
+   "employer_id": "alvarez-and-marsal",
+   "set": null,
+   "window_hours": 72,
+   "state": "ok",
+   "pages": 2,
+   "returned": 4,
+   "capped": false
+  },
+  {
    "id": "C15",
    "kind": "company",
    "label": "Grant Thornton Bharat",
@@ -4478,6 +6093,165 @@
    "state": "ok",
    "pages": 2,
    "returned": 1,
+   "capped": false
+  },
+  {
+   "id": "C17",
+   "kind": "company",
+   "label": "IBM Consulting",
+   "keywords": "\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "IBM Consulting",
+    "IBM Consulting"
+   ],
+   "employer_id": "ibm-consulting",
+   "set": null,
+   "window_hours": 72,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C18",
+   "kind": "company",
+   "label": "Capgemini India",
+   "keywords": "\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Capgemini",
+    "Capgemini Invent",
+    "Capgemini",
+    "Capgemini",
+    "CAPGEMINI TECHNOLOGY SERVICES INDIA LIMITED"
+   ],
+   "employer_id": "capgemini-india",
+   "set": null,
+   "window_hours": 72,
+   "state": "ok",
+   "pages": 2,
+   "returned": 3,
+   "capped": false
+  },
+  {
+   "id": "C19",
+   "kind": "company",
+   "label": "Mercer",
+   "keywords": "\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Mercer"
+   ],
+   "employer_id": "mercer",
+   "set": null,
+   "window_hours": 72,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C20",
+   "kind": "company",
+   "label": "Aon India",
+   "keywords": "\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Aon",
+    "Aon"
+   ],
+   "employer_id": "aon-india",
+   "set": null,
+   "window_hours": 72,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C21",
+   "kind": "company",
+   "label": "Protiviti India",
+   "keywords": "\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Protiviti",
+    "Protiviti India Member Firm"
+   ],
+   "employer_id": "protiviti-india",
+   "set": null,
+   "window_hours": 72,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C22",
+   "kind": "company",
+   "label": "RSM India",
+   "keywords": "\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "RSM India"
+   ],
+   "employer_id": "rsm-india",
+   "set": null,
+   "window_hours": 72,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C23",
+   "kind": "company",
+   "label": "S&P Global",
+   "keywords": "\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "S&P Global",
+    "S&P Global LA",
+    "S&P GLOBAL FOUNDATION",
+    "S&P Global Mobility (now Mobility Global)",
+    "Horizons Clean Energy Expansion Series by S&P Global Energy"
+   ],
+   "employer_id": "sp-global",
+   "set": null,
+   "window_hours": 72,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C24",
+   "kind": "company",
+   "label": "Moody's",
+   "keywords": "\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Moody's Corporation",
+    "Moody's Analytics",
+    "Moody's Ratings",
+    "Moody's Local",
+    "Moody's Analytics Knowledge Services"
+   ],
+   "employer_id": "moodys",
+   "set": null,
+   "window_hours": 72,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
    "capped": false
   },
   {
@@ -4722,7 +6496,69 @@
    "capped": false
   },
   {
-   "id": "C61",
+   "id": "C37",
+   "kind": "company",
+   "label": "Guidehouse",
+   "keywords": "\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Guidehouse"
+   ],
+   "employer_id": "guidehouse",
+   "set": null,
+   "window_hours": 72,
+   "state": "ok",
+   "pages": 2,
+   "returned": 3,
+   "capped": false
+  },
+  {
+   "id": "C38",
+   "kind": "company",
+   "label": "FTI Consulting",
+   "keywords": "\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "FTI Consulting",
+    "FTI Consulting",
+    "FTI Consulting Nigeria",
+    "FTI Consulting",
+    "FTI CONSULTING ACUITY LLC"
+   ],
+   "employer_id": "fti-consulting",
+   "set": null,
+   "window_hours": 72,
+   "state": "ok",
+   "pages": 2,
+   "returned": 1,
+   "capped": false
+  },
+  {
+   "id": "C39",
+   "kind": "company",
+   "label": "Korn Ferry",
+   "keywords": "\"PMU\" OR \"government\" OR \"public sector\" OR \"public policy\" OR \"government affairs\" OR \"social impact\" OR \"CSR\" OR \"livelihoods\" OR \"public health\" OR \"transformation\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Korn Ferry",
+    "Korn Ferry Academy",
+    "Korn Ferry Advance",
+    "Korn Ferry Thailand",
+    "Salo, a Korn Ferry company"
+   ],
+   "employer_id": "korn-ferry",
+   "set": null,
+   "window_hours": 72,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C107",
    "kind": "company",
    "label": "World Bank Group",
    "keywords": "",
@@ -4744,7 +6580,7 @@
    "capped": false
   },
   {
-   "id": "C62",
+   "id": "C108",
    "kind": "company",
    "label": "Asian Development Bank",
    "keywords": "",
@@ -4766,7 +6602,7 @@
    "capped": false
   },
   {
-   "id": "C63",
+   "id": "C109",
    "kind": "company",
    "label": "UNDP",
    "keywords": "",
@@ -4784,7 +6620,7 @@
    "capped": false
   },
   {
-   "id": "C64",
+   "id": "C110",
    "kind": "company",
    "label": "UNICEF",
    "keywords": "",
@@ -4803,7 +6639,7 @@
    "capped": false
   },
   {
-   "id": "C65",
+   "id": "C111",
    "kind": "company",
    "label": "UNFPA",
    "keywords": "",
@@ -4821,7 +6657,7 @@
    "capped": false
   },
   {
-   "id": "C66",
+   "id": "C112",
    "kind": "company",
    "label": "UN Women",
    "keywords": "",
@@ -4843,7 +6679,7 @@
    "capped": false
   },
   {
-   "id": "C67",
+   "id": "C113",
    "kind": "company",
    "label": "World Health Organization",
    "keywords": "",
@@ -4861,7 +6697,7 @@
    "capped": false
   },
   {
-   "id": "C68",
+   "id": "C114",
    "kind": "company",
    "label": "International Labour Organization",
    "keywords": "",
@@ -4883,7 +6719,7 @@
    "capped": false
   },
   {
-   "id": "C69",
+   "id": "C115",
    "kind": "company",
    "label": "UNESCO",
    "keywords": "",
@@ -4903,7 +6739,7 @@
    "capped": false
   },
   {
-   "id": "C70",
+   "id": "C116",
    "kind": "company",
    "label": "World Food Programme",
    "keywords": "",
@@ -4925,7 +6761,7 @@
    "capped": false
   },
   {
-   "id": "C71",
+   "id": "C117",
    "kind": "company",
    "label": "UNOPS",
    "keywords": "",
@@ -4943,7 +6779,7 @@
    "capped": false
   },
   {
-   "id": "C72",
+   "id": "C118",
    "kind": "company",
    "label": "FAO",
    "keywords": "",
@@ -4962,7 +6798,7 @@
    "capped": false
   },
   {
-   "id": "C73",
+   "id": "C119",
    "kind": "company",
    "label": "GIZ India",
    "keywords": "",
@@ -4981,7 +6817,7 @@
    "capped": false
   },
   {
-   "id": "C74",
+   "id": "C120",
    "kind": "company",
    "label": "British Council",
    "keywords": "",
@@ -5003,7 +6839,7 @@
    "capped": false
   },
   {
-   "id": "C75",
+   "id": "C121",
    "kind": "company",
    "label": "Asian Infrastructure Investment Bank",
    "keywords": "",
@@ -5021,7 +6857,7 @@
    "capped": false
   },
   {
-   "id": "C76",
+   "id": "C136",
    "kind": "company",
    "label": "Gates Foundation",
    "keywords": "",
@@ -5043,7 +6879,7 @@
    "capped": false
   },
   {
-   "id": "C77",
+   "id": "C137",
    "kind": "company",
    "label": "Tata Trusts",
    "keywords": "",
@@ -5065,7 +6901,7 @@
    "capped": false
   },
   {
-   "id": "C78",
+   "id": "C138",
    "kind": "company",
    "label": "Reliance Foundation",
    "keywords": "",
@@ -5087,7 +6923,7 @@
    "capped": false
   },
   {
-   "id": "C79",
+   "id": "C139",
    "kind": "company",
    "label": "Azim Premji Foundation",
    "keywords": "",
@@ -5105,7 +6941,7 @@
    "capped": false
   },
   {
-   "id": "C80",
+   "id": "C140",
    "kind": "company",
    "label": "Piramal Foundation",
    "keywords": "",
@@ -5124,7 +6960,7 @@
    "capped": false
   },
   {
-   "id": "C81",
+   "id": "C141",
    "kind": "company",
    "label": "Michael & Susan Dell Foundation",
    "keywords": "",
@@ -5144,7 +6980,7 @@
    "capped": false
   },
   {
-   "id": "C82",
+   "id": "C142",
    "kind": "company",
    "label": "Rockefeller Foundation",
    "keywords": "",
@@ -5165,7 +7001,7 @@
    "capped": false
   },
   {
-   "id": "C83",
+   "id": "C143",
    "kind": "company",
    "label": "Ford Foundation",
    "keywords": "",
@@ -5187,7 +7023,7 @@
    "capped": false
   },
   {
-   "id": "C84",
+   "id": "C144",
    "kind": "company",
    "label": "Children's Investment Fund Foundation",
    "keywords": "",
@@ -5205,7 +7041,7 @@
    "capped": false
   },
   {
-   "id": "C85",
+   "id": "C145",
    "kind": "company",
    "label": "Omidyar Network India",
    "keywords": "",
@@ -5226,7 +7062,7 @@
    "capped": false
   },
   {
-   "id": "C86",
+   "id": "C146",
    "kind": "company",
    "label": "Central Square Foundation",
    "keywords": "",
@@ -5244,7 +7080,7 @@
    "capped": false
   },
   {
-   "id": "C87",
+   "id": "C147",
    "kind": "company",
    "label": "Wadhwani Foundation",
    "keywords": "",
@@ -5262,7 +7098,7 @@
    "capped": false
   },
   {
-   "id": "C88",
+   "id": "C148",
    "kind": "company",
    "label": "Wadhwani AI",
    "keywords": "",
@@ -5283,7 +7119,7 @@
    "capped": false
   },
   {
-   "id": "C89",
+   "id": "C149",
    "kind": "company",
    "label": "AI Access Initiative (2AI)",
    "keywords": "",
@@ -5301,7 +7137,7 @@
    "capped": false
   },
   {
-   "id": "C90",
+   "id": "C150",
    "kind": "company",
    "label": "HCLFoundation",
    "keywords": "",
@@ -5319,7 +7155,7 @@
    "capped": false
   },
   {
-   "id": "C91",
+   "id": "C151",
    "kind": "company",
    "label": "Infosys Foundation",
    "keywords": "",
@@ -5337,7 +7173,7 @@
    "capped": false
   },
   {
-   "id": "C92",
+   "id": "C152",
    "kind": "company",
    "label": "Bharti Airtel Foundation",
    "keywords": "",
@@ -5359,7 +7195,7 @@
    "capped": false
   },
   {
-   "id": "C93",
+   "id": "C153",
    "kind": "company",
    "label": "Rohini Nilekani Philanthropies",
    "keywords": "",
@@ -5377,7 +7213,7 @@
    "capped": false
   },
   {
-   "id": "C95",
+   "id": "C155",
    "kind": "company",
    "label": "Dasra",
    "keywords": "",
@@ -5395,7 +7231,7 @@
    "capped": false
   },
   {
-   "id": "C97",
+   "id": "C157",
    "kind": "company",
    "label": "Social Alpha",
    "keywords": "",
@@ -5417,7 +7253,7 @@
    "capped": false
   },
   {
-   "id": "C98",
+   "id": "C158",
    "kind": "company",
    "label": "Acumen",
    "keywords": "",
@@ -5439,7 +7275,7 @@
    "capped": false
   },
   {
-   "id": "C99",
+   "id": "C159",
    "kind": "company",
    "label": "Villgro",
    "keywords": "",
@@ -5457,7 +7293,7 @@
    "capped": false
   },
   {
-   "id": "C100",
+   "id": "C174",
    "kind": "company",
    "label": "IDinsight",
    "keywords": "",
@@ -5475,7 +7311,7 @@
    "capped": false
   },
   {
-   "id": "C101",
+   "id": "C175",
    "kind": "company",
    "label": "J-PAL South Asia",
    "keywords": "",
@@ -5493,7 +7329,7 @@
    "capped": false
   },
   {
-   "id": "C102",
+   "id": "C176",
    "kind": "company",
    "label": "Evidence Action",
    "keywords": "",
@@ -5511,7 +7347,7 @@
    "capped": false
   },
   {
-   "id": "C103",
+   "id": "C177",
    "kind": "company",
    "label": "PATH",
    "keywords": "",
@@ -5531,7 +7367,7 @@
    "capped": false
   },
   {
-   "id": "C104",
+   "id": "C178",
    "kind": "company",
    "label": "Clinton Health Access Initiative",
    "keywords": "",
@@ -5550,7 +7386,7 @@
    "capped": false
   },
   {
-   "id": "C105",
+   "id": "C179",
    "kind": "company",
    "label": "Jhpiego",
    "keywords": "",
@@ -5569,7 +7405,7 @@
    "capped": false
   },
   {
-   "id": "C106",
+   "id": "C180",
    "kind": "company",
    "label": "TechnoServe",
    "keywords": "",
@@ -5591,7 +7427,7 @@
    "capped": false
   },
   {
-   "id": "C107",
+   "id": "C181",
    "kind": "company",
    "label": "Digital Green",
    "keywords": "",
@@ -5613,7 +7449,7 @@
    "capped": false
   },
   {
-   "id": "C108",
+   "id": "C182",
    "kind": "company",
    "label": "Noora Health",
    "keywords": "",
@@ -5631,7 +7467,7 @@
    "capped": false
   },
   {
-   "id": "C109",
+   "id": "C183",
    "kind": "company",
    "label": "Educate Girls",
    "keywords": "",
@@ -5653,7 +7489,7 @@
    "capped": false
   },
   {
-   "id": "C110",
+   "id": "C184",
    "kind": "company",
    "label": "Pratham Education Foundation",
    "keywords": "",
@@ -5672,7 +7508,7 @@
    "capped": false
   },
   {
-   "id": "C111",
+   "id": "C185",
    "kind": "company",
    "label": "Room to Read",
    "keywords": "",
@@ -5694,7 +7530,7 @@
    "capped": false
   },
   {
-   "id": "C112",
+   "id": "C186",
    "kind": "company",
    "label": "CARE India",
    "keywords": "",
@@ -5716,7 +7552,7 @@
    "capped": false
   },
   {
-   "id": "C113",
+   "id": "C187",
    "kind": "company",
    "label": "Bal Raksha Bharat",
    "keywords": "",
@@ -5734,7 +7570,7 @@
    "capped": false
   },
   {
-   "id": "C114",
+   "id": "C188",
    "kind": "company",
    "label": "Population Services International",
    "keywords": "",
@@ -5756,7 +7592,7 @@
    "capped": false
   },
   {
-   "id": "C115",
+   "id": "C189",
    "kind": "company",
    "label": "Population Foundation of India",
    "keywords": "",
@@ -5774,7 +7610,7 @@
    "capped": false
   },
   {
-   "id": "C116",
+   "id": "C190",
    "kind": "company",
    "label": "Trickle Up",
    "keywords": "",
@@ -5796,7 +7632,7 @@
    "capped": false
   },
   {
-   "id": "C117",
+   "id": "C191",
    "kind": "company",
    "label": "PRADAN",
    "keywords": "",
@@ -5815,7 +7651,7 @@
    "capped": false
   },
   {
-   "id": "C118",
+   "id": "C192",
    "kind": "company",
    "label": "SEWA Bharat",
    "keywords": "",
@@ -5833,7 +7669,7 @@
    "capped": false
   },
   {
-   "id": "C119",
+   "id": "C193",
    "kind": "company",
    "label": "Grameen Foundation India",
    "keywords": "",
@@ -5851,7 +7687,7 @@
    "capped": false
   },
   {
-   "id": "C120",
+   "id": "C194",
    "kind": "company",
    "label": "Mercy Corps",
    "keywords": "",
@@ -5873,7 +7709,7 @@
    "capped": false
   },
   {
-   "id": "C121",
+   "id": "C195",
    "kind": "company",
    "label": "Teach For India",
    "keywords": "",
@@ -5895,7 +7731,7 @@
    "capped": false
   },
   {
-   "id": "C122",
+   "id": "C196",
    "kind": "company",
    "label": "Magic Bus India Foundation",
    "keywords": "",
@@ -5917,7 +7753,7 @@
    "capped": false
   },
   {
-   "id": "C123",
+   "id": "C197",
    "kind": "company",
    "label": "Aga Khan Foundation",
    "keywords": "",
@@ -5939,7 +7775,7 @@
    "capped": false
   },
   {
-   "id": "C124",
+   "id": "C198",
    "kind": "company",
    "label": "WISH Foundation",
    "keywords": "",
@@ -5961,7 +7797,7 @@
    "capped": false
   },
   {
-   "id": "C125",
+   "id": "C199",
    "kind": "company",
    "label": "Antara Foundation",
    "keywords": "",
@@ -5979,7 +7815,7 @@
    "capped": false
   },
   {
-   "id": "C127",
+   "id": "C201",
    "kind": "company",
    "label": "Smile Foundation",
    "keywords": "",
@@ -6001,7 +7837,7 @@
    "capped": false
   },
   {
-   "id": "C128",
+   "id": "C202",
    "kind": "company",
    "label": "Quest Alliance",
    "keywords": "",
@@ -6022,7 +7858,7 @@
    "capped": false
   },
   {
-   "id": "C129",
+   "id": "C203",
    "kind": "company",
    "label": "Udhyam Learning Foundation",
    "keywords": "",
@@ -6042,7 +7878,7 @@
    "capped": false
   },
   {
-   "id": "C130",
+   "id": "C204",
    "kind": "company",
    "label": "Medha",
    "keywords": "",
@@ -6060,7 +7896,7 @@
    "capped": false
   },
   {
-   "id": "C131",
+   "id": "C205",
    "kind": "company",
    "label": "Generation India",
    "keywords": "",
@@ -6078,7 +7914,7 @@
    "capped": false
   },
   {
-   "id": "C132",
+   "id": "C206",
    "kind": "company",
    "label": "Haqdarshak",
    "keywords": "",
@@ -6096,7 +7932,7 @@
    "capped": false
   },
   {
-   "id": "C133",
+   "id": "C207",
    "kind": "company",
    "label": "Lend A Hand India",
    "keywords": "",
@@ -6115,7 +7951,7 @@
    "capped": false
   },
   {
-   "id": "C136",
+   "id": "C224",
    "kind": "company",
    "label": "National Skill Development Corporation",
    "keywords": "",
@@ -6134,7 +7970,7 @@
    "capped": false
   },
   {
-   "id": "C137",
+   "id": "C225",
    "kind": "company",
    "label": "Quality Council of India",
    "keywords": "",
@@ -6152,7 +7988,7 @@
    "capped": false
   },
   {
-   "id": "C138",
+   "id": "C226",
    "kind": "company",
    "label": "Invest India",
    "keywords": "",
@@ -6174,7 +8010,7 @@
    "capped": false
   },
   {
-   "id": "C139",
+   "id": "C227",
    "kind": "company",
    "label": "Centre for Policy Research",
    "keywords": "",
@@ -6194,7 +8030,7 @@
    "capped": false
   },
   {
-   "id": "C140",
+   "id": "C228",
    "kind": "company",
    "label": "Council on Energy, Environment and Water",
    "keywords": "",
@@ -6213,7 +8049,7 @@
    "capped": false
   },
   {
-   "id": "C141",
+   "id": "C229",
    "kind": "company",
    "label": "Observer Research Foundation",
    "keywords": "",
@@ -6233,7 +8069,7 @@
    "capped": false
   },
   {
-   "id": "C142",
+   "id": "C230",
    "kind": "company",
    "label": "Swaniti Initiative",
    "keywords": "",
@@ -6258,7 +8094,7 @@
    "error": "Throttled: HTTP 429",
    "name": "PwC India",
    "type": "workday",
-   "requests": 2,
+   "requests": 3,
    "previously_verified": true
   },
   "accenture-india": {
@@ -6266,7 +8102,7 @@
    "error": "Throttled: HTTP 429",
    "name": "Accenture India",
    "type": "workday",
-   "requests": 2,
+   "requests": 6,
    "previously_verified": true
   },
   "mastercard": {
@@ -6290,13 +8126,13 @@
    "error": "Throttled: HTTP 429",
    "name": "PATH",
    "type": "workday",
-   "requests": 4,
+   "requests": 2,
    "previously_verified": true
   },
   "wri-india": {
    "state": "ok",
    "returned": 3,
-   "seconds": 30.5,
+   "seconds": 30.7,
    "name": "World Resources Institute India",
    "type": "workday",
    "requests": 11,
@@ -6305,7 +8141,7 @@
   "ai-access-initiative-2ai": {
    "state": "ok",
    "returned": 5,
-   "seconds": 0.2,
+   "seconds": 0.3,
    "name": "AI Access Initiative (2AI)",
    "type": "greenhouse",
    "requests": 1,
@@ -6314,7 +8150,7 @@
   "acumen": {
    "state": "ok",
    "returned": 4,
-   "seconds": 0.2,
+   "seconds": 0.3,
    "name": "Acumen",
    "type": "greenhouse",
    "requests": 1,
@@ -6696,7 +8532,17 @@
    "linkedin_queries": 340,
    "ats_ok": 3,
    "observations": 3197
+  },
+  {
+   "started": "2026-12-29T10:03:10Z",
+   "duration_seconds": 1652,
+   "trigger": "manual",
+   "qualified_primary": 5,
+   "qualified_secondary": 11,
+   "linkedin_ok": 451,
+   "linkedin_queries": 455,
+   "ats_ok": 3,
+   "observations": 4622
   }
- ],
- "rescored_at": "2026-12-29T09:18:10Z"
+ ]
 }
