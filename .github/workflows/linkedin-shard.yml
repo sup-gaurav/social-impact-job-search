@@ -36,7 +36,7 @@ jobs:
           BOUNDS: ${{ inputs.bounds }}
           SHARD: shard-${{ inputs.slice }}.json
           LINKEDIN_PRIOR_GUARD: ${{ inputs.prior_guard != '{}' && inputs.prior_guard || '' }}
-          LINKEDIN_MINUTES: ${{ github.event_name == 'workflow_dispatch' && '120' || '40' }}
+          LINKEDIN_MINUTES: ${{ github.event_name == 'workflow_dispatch' && '120' || '50' }}
           LI_MIN_GAP: "2.2"
           LI_MAX_GAP: "4.2"
         run: |

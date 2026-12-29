@@ -97,6 +97,7 @@ const applyUrl = j => safeUrl(j.apply_url) || safeUrl((j.sources.find(s => s.pla
 const PLATFORM = {linkedin: 'LinkedIn', naukri: 'Naukri', reliefweb: 'ReliefWeb', workday: 'Workday', greenhouse: 'Greenhouse', lever: 'Lever', smartrecruiters: 'SmartRecruiters', oracle: 'Oracle HCM'};
 const pname = p => PLATFORM[p] || p;
 const exLabel = id => id === 'irrelevant' ? 'Not relevant' : ((S.cfg.scoring.exclusions.find(x => x.id === id) || {}).label || id);
+const expText = j => j.experience_text || (j.min_experience_years != null ? (j.min_experience_years % 1 ? '>' + Math.floor(j.min_experience_years) + ' yrs' : j.min_experience_years + '+ yrs') : 'Not stated');
 const famLabel = id => (S.cfg.scoring.families.find(x => x.id === id) || {}).label || '';
 // Same rule as the digest: at most N picks from one role family, then the best of the rest.
 function diversify(ranked, limit) {
@@ -284,7 +285,7 @@ function viewShortlist() {
   <div class="head"><h2 class="h2">Top ${top.length || 10} to apply</h2><span class="sub">${f.window ? `Last ${f.window >= 168 ? '7 days' : f.window + 'h'}` : 'All dates'}, ranked by score then freshness, at most ${sc.digest.max_per_family} per role family where possible</span></div>
   ${top.length ? `<ol class="top10">${top.map(({j, L}, i) => `<li class="pick" data-testid="pick-${i + 1}">
       <span class="rank">${i + 1}</span>
-      <div><button class="t" data-open="${esc(j.id)}" data-testid="button-open-pick-${i + 1}">${esc(j.title)}</button><div class="m"><b>${esc(j.company)}</b> · ${esc(j.city)} · ${esc(fmtAge(L.age, j.precision))}${j.applicants_text ? ' · ' + esc(j.applicants_text) : ''}</div><div class="tags" style="margin-top:6px">${freshTag(L)}${j.family ? `<span class="tag">${esc(famLabel(j.family))}</span>` : ''}${j.tier ? `<span class="tag">${esc(j.tier)}</span>` : ''}</div></div>
+      <div><button class="t" data-open="${esc(j.id)}" data-testid="button-open-pick-${i + 1}">${esc(j.title)}</button><div class="m"><b>${esc(j.company)}</b> · ${esc(j.city)} · ${esc(fmtAge(L.age, j.precision))}${j.applicants_text ? ' · ' + esc(j.applicants_text) : ''}</div><div class="tags" style="margin-top:6px">${freshTag(L)}<span class="tag">${esc('Exp: ' + expText(j))}</span>${j.family ? `<span class="tag">${esc(famLabel(j.family))}</span>` : ''}${j.tier ? `<span class="tag">${esc(j.tier)}</span>` : ''}</div></div>
       <div class="side">${scoreBox(j, L)}${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn sm primary', `link-apply-pick-${i + 1}`)}</div></li>`).join('')}</ol>`
     : `<div class="panel empty" data-testid="empty-top"><h3>Nothing cleared the threshold in this window</h3><p>Widen the window, or check coverage before treating this as a quiet day.</p></div>`}
   <div class="head"><h2 class="h2">All roles</h2><div class="links"><span class="sub" data-testid="text-count">${rows.length} shown</span><button class="btn sm" data-act="csv" data-testid="button-csv">${ico('down')} CSV</button></div></div>
@@ -311,12 +312,13 @@ function viewShortlist() {
     <button class="btn sm ghost" data-act="clear-selection" disabled>Clear selection</button>
     <span class="sub bulk-scope">Select all includes matching jobs behind “Show more”, not jobs outside your filters.</span>
   </div>
-  ${rows.length ? `<div class="tablewrap"><table data-testid="table-roles"><thead><tr><th><span class="sr">Select jobs</span></th><th>${sortBtn('score', 'Score')}</th><th>Role</th><th>Location</th><th>${sortBtn('posted', 'Posted')}</th><th>${sortBtn('applicants', 'Applicants')}</th><th>Found on</th><th>Track</th><th><span class="sr">Apply</span></th></tr></thead><tbody>
+  ${rows.length ? `<div class="tablewrap"><table data-testid="table-roles"><thead><tr><th><span class="sr">Select jobs</span></th><th>${sortBtn('score', 'Score')}</th><th>Role</th><th>Location</th><th>Experience</th><th>${sortBtn('posted', 'Posted')}</th><th>${sortBtn('applicants', 'Applicants')}</th><th>Found on</th><th>Track</th><th><span class="sr">Apply</span></th></tr></thead><tbody>
     ${shown.map(({j, L}) => `<tr class="rowlink${L.excluded ? ' dim' : ''}" tabindex="0" data-open="${esc(j.id)}" data-testid="row-role-${esc(j.id)}">
       <td class="job-selection"><input type="checkbox" data-select-job="${esc(j.id)}" data-testid="select-job-${esc(j.id)}" aria-label="Select ${esc(j.title)} at ${esc(j.company)}"></td>
       <td>${scoreBox(j, L)}</td>
       <td class="role"><div class="t">${esc(j.title)}</div><div class="c">${esc(j.company)}${j.family ? ` <span class="tag">${esc(famLabel(j.family))}</span>` : ''}${j.tier ? ` <span class="tag">${esc(j.tier)}</span>` : ''}${L.excluded ? ` <span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}${j.score.title_only ? ' <span class="tag" title="Description not read; skills estimated from the title">Title only</span>' : ''}</div></td>
       <td>${esc(j.city)}</td>
+      <td class="nowrap${expText(j) === 'Not stated' ? ' muted' : ''}">${esc(expText(j))}</td>
       <td class="nowrap">${esc(fmtAge(L.age, j.precision))}<div style="margin-top:4px">${freshTag(L)}</div></td>
       <td class="muted">${esc(j.applicants_text || j.badge || '—')}</td>
       <td><div class="tags">${srcTags(j)}</div></td>
@@ -330,7 +332,7 @@ function viewShortlist() {
 function openDrawer(id) {
   const j = S.jobs.find(x => x.id === id); if (!j) return;
   const L = live(j), w = S.cfg.scoring.weights, s = j.score, e = j.employer_id && emp(j.employer_id);
-  const parts = [['Role fit', s.role, w.role, s.role_class], ['Skills match', s.skills, w.skills, s.title_only ? 'Estimated from title; description not read' : ''], ['Employer', s.employer, w.employer, e ? `${S.cfg.categories[e.category]} · ${S.cfg.tiers[e.tier]}` : j.dev_sector ? 'Development-sector employer, outside the target list' : 'Outside the target list'], ['Seniority', s.seniority, w.seniority, s.seniority_label], ['Location', s.location, w.location, j.city], ['Freshness', L.fresh, w.freshness, `${fmtAge(L.age, j.precision)}${j.applicants_text ? ', ' + j.applicants_text : ''}`]];
+  const parts = [['Role fit', s.role, w.role, s.role_class], ['Skills match', s.skills, w.skills, s.title_only ? 'Estimated from title; description not read' : ''], ['Employer', s.employer, w.employer, e ? `${S.cfg.categories[e.category]} · ${S.cfg.tiers[e.tier]}` : j.dev_sector ? 'Development-sector employer, outside the target list (Tier 2/3 markdown)' : 'Outside the target list (Tier 2/3 markdown)'], ['Seniority', s.seniority, w.seniority, s.seniority_label], ['Location', s.location, w.location, j.city], ['Freshness', L.fresh, w.freshness, `${fmtAge(L.age, j.precision)}${j.applicants_text ? ', ' + j.applicants_text : ''}`]];
   const kw = Object.values(j.matched || {}).flat();
   const d = $('#drawer');
   d.innerHTML = `<div class="in" data-testid="drawer-role">
@@ -345,6 +347,7 @@ function openDrawer(id) {
       <dt>First seen</dt><dd>${esc(fmtIST(j.first_seen))} by this scanner${j.in_latest_scan ? '' : ' · not returned by the latest scan'}</dd>
       ${j.reposted ? '<dt>Repost</dt><dd>The listing shows a repost or a newer date than first recorded.</dd>' : ''}
       <dt>Sources</dt><dd>${j.sources.map(x => `${esc(pname(x.platform))} “${esc(x.posted_text || '—')}” <span class="sub">${esc(viaText(x.via))}</span>`).join('<br>')}</dd>
+      <dt>Experience</dt><dd>${esc(expText(j))}</dd>
       ${j.seniority_level ? `<dt>LinkedIn level</dt><dd>${esc(j.seniority_level)}${j.employment_type ? ' · ' + esc(j.employment_type) : ''}</dd>` : ''}
     </dl></div>
     ${kw.length ? `<div><h3 class="h3">Matched in the posting</h3><div class="tags" style="margin-top:12px">${kw.map(k => `<span class="tag good">${esc(k)}</span>`).join('')}</div></div>` : ''}
@@ -547,8 +550,8 @@ async function dispatch(token) {
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(S._toast); S._toast = setTimeout(() => t.classList.remove('on'), 4500); }
 function csv() {
   const rows = filtered(), q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const head = ['Score', 'Tier', 'Title', 'Company', 'Role family', 'Employer tier', 'City', 'Posted (IST)', 'Age hours', 'Freshness', 'Applicants', 'Platforms', 'Apply URL', 'Filtered out'];
-  const lines = [head.join(',')].concat(rows.map(({j, L}) => [L.total, L.band || '', j.title, j.company, famLabel(j.family), j.tier || '', j.city, j.posted_at ? fmtIST(j.posted_at) : '', L.age == null ? '' : L.age.toFixed(1), L.fs.label, j.applicants_text || '', j.platforms.join(' '), applyUrl(j), L.excluded ? exLabel(L.excluded) : ''].map(q).join(',')));
+  const head = ['Score', 'Tier', 'Title', 'Company', 'Role family', 'Employer tier', 'City', 'Experience', 'Posted (IST)', 'Age hours', 'Freshness', 'Applicants', 'Platforms', 'Apply URL', 'Filtered out'];
+  const lines = [head.join(',')].concat(rows.map(({j, L}) => [L.total, L.band || '', j.title, j.company, famLabel(j.family), j.tier || '', j.city, expText(j), j.posted_at ? fmtIST(j.posted_at) : '', L.age == null ? '' : L.age.toFixed(1), L.fs.label, j.applicants_text || '', j.platforms.join(' '), applyUrl(j), L.excluded ? exLabel(L.excluded) : ''].map(q).join(',')));
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\r\n')], {type: 'text/csv'}));
   a.download = `social-impact-roles-${new Date().toISOString().slice(0, 10)}.csv`;

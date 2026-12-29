@@ -53,10 +53,10 @@ def score(title, company, location="New Delhi, Delhi, India", age=5, **extra):
 
 class ConfigIntegrityTests(unittest.TestCase):
     def test_valid_configs_and_unique_employer_ids(self):
-        self.assertEqual(len(EMPLOYERS["employers"]), 260)
+        self.assertEqual(len(EMPLOYERS["employers"]), 360)
         ids = [e["id"] for e in EMPLOYERS["employers"]]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(len(EMPLOYERS["categories"]), 7)
+        self.assertEqual(len(EMPLOYERS["categories"]), 8)
         # Ensure employer names resolve back to their own id (catches alias collisions across the universe)
         known_preexisting = {"hindustan-unilever-foundation"}
         for e in EMPLOYERS["employers"]:
@@ -154,12 +154,12 @@ class ScoringTests(unittest.TestCase):
         self.assertLessEqual(cons["score"]["total"], 74)
 
         unknown_assoc = score("Associate — Social Impact", "Unknown Small Co", "New Delhi, Delhi, India", age=6, description=RICH_GOV_JD)
-        self.assertEqual(unknown_assoc["excluded"], "non_target_employer")
+        self.assertEqual(unknown_assoc["excluded"], "junior_grade")
 
-    def test_non_target_employers_excluded_and_premier_firms_prioritized(self):
-        for bad_co in ("Weekday (YC W21)", "Public Health Career", "Pravi", "Aikyam Foundation", "Motive8 Group"):
+    def test_staffing_excluded_and_foundations_kept_marked_down(self):
+        for bad_co in ("Weekday (YC W21)", "Public Health Career", "HIREKARMA"):
             with self.subTest(company=bad_co):
-                self.assertEqual(score("Program Manager", bad_co, description=RICH_GOV_JD)["excluded"], "non_target_employer")
+                self.assertEqual(score("Program Manager", bad_co, description=RICH_GOV_JD)["excluded"], "staffing_agency")
         pwc = score("PMU Lead — Rural Development", "PwC India", age=4, description=RICH_GOV_JD, applicants_n=10, easy_apply=False)
         deloitte = score("PMU Lead — Rural Development", "Deloitte India", age=4, description=RICH_GOV_JD, applicants_n=10, easy_apply=False)
         accenture = score("PMU Lead — Rural Development", "Accenture India", age=4, description=RICH_GOV_JD, applicants_n=10, easy_apply=False)
@@ -171,6 +171,18 @@ class ScoringTests(unittest.TestCase):
             self.assertGreater(job["score"]["total"], t2_ingo["score"]["total"])
             self.assertGreaterEqual(job["score"]["total"], 90)
         self.assertLessEqual(t2_ingo["score"]["total"], 78)
+
+        # Curated T2-FOUNDATION & unlisted foundations are kept marked down strictly below PwC-equivalent Tier 1 firms.
+        for co in ("Mann Deshi Foundation", "Watershed Organisation Trust (WOTR)", "Frontier Markets"):
+            with self.subTest(foundation=co):
+                fj = score("Program Manager — Livelihoods", co, age=4, description=RICH_GOV_JD, applicants_n=10, easy_apply=False)
+                self.assertIsNone(fj["excluded"])
+                self.assertLessEqual(fj["score"]["total"], 78)
+                self.assertLess(fj["score"]["total"], pwc["score"]["total"])
+        unlisted = score("Program Manager — Livelihoods", "Aikyam Foundation", age=4, description=RICH_GOV_JD, applicants_n=10, easy_apply=False)
+        self.assertIsNone(unlisted["excluded"])
+        self.assertLessEqual(unlisted["score"]["total"], 76)
+        self.assertLess(unlisted["score"]["total"], pwc["score"]["total"])
 
     def test_easy_apply_salary_and_technical_profile_exclusions(self):
         # Easy Apply excluded completely
@@ -210,9 +222,11 @@ class ScoringTests(unittest.TestCase):
             with self.subTest(jd=tech_jd.strip()):
                 self.assertEqual(score("PMU Lead — Rural Development", "PwC India", description=tech_jd + RICH_GOV_JD)["excluded"], "technical_profile")
 
-    def test_programme_roles_at_unlisted_ngos_are_rejected_in_v3(self):
+    def test_programme_roles_at_unlisted_foundations_kept_marked_down_in_v31(self):
         jd = "Manage our community development projects with the state government. Track budgets, partnerships and reporting. " * 3
-        self.assertEqual(score("Program Manager", "Aikyam Foundation", description=jd)["excluded"], "non_target_employer")
+        aikyam = score("Program Manager", "Aikyam Foundation", description=jd)
+        self.assertIsNone(aikyam["excluded"])
+        self.assertLessEqual(aikyam["score"]["total"], 76)
         self.assertIsNone(score("Program Manager", "Room to Read", description=jd)["excluded"])
         self.assertEqual(score("Consultant - Education", "CARE India", description="Requires 1-2 years of experience.\n" + jd)["excluded"], "junior_grade")
 
@@ -307,6 +321,59 @@ class ScoringTests(unittest.TestCase):
                 job = score("PMU Lead — Rural Development", "PwC India", description=jd, applicants_n=10)
                 self.assertIsNone(job["excluded"], f"Unexpectedly excluded for JD: {jd[:60]}")
 
+    def test_stored_qual_check_merge_and_experience_display(self):
+        # Legacy archive record with qual_check missing technical_tools/foreign_market must STILL enforce >9 yr exclusion.
+        legacy = score(
+            "Practice Manager, Digital, SAR",
+            "World Bank Group",
+            excerpt="World Bank Group works on digital development in South Asia.",
+            skill_hits={"core": ["Government advisory / public sector"], "methods": ["Governance"], "tech": []},
+            qual_check={"required_degree": False, "min_experience_years": 12.0},
+        )
+        self.assertEqual(legacy["excluded"], "experience_over_limit")
+        self.assertEqual(legacy["experience_text"], "12+ yrs")
+        self.assertEqual(legacy["min_experience_years"], 12.0)
+
+        # Experience display labels and stronger JD extraction (written words + bullets under Qualifications heading).
+        r1 = score("PMU Lead — Rural Development", "PwC India", description="Requires 5-8 years of experience.\n" + RICH_GOV_JD)
+        self.assertIsNone(r1["excluded"])
+        self.assertEqual(r1["experience_text"], "5–8 yrs")
+
+        r2 = score("PMU Lead — Rural Development", "PwC India", description="Twelve (12) years of relevant experience.\n" + RICH_GOV_JD)
+        self.assertEqual(r2["excluded"], "experience_over_limit")
+        self.assertEqual(r2["experience_text"], "12+ yrs")
+
+        r3 = score("PMU Lead — Rural Development", "PwC India", description="Qualifications:\n- 12+ years in public health programmes\n" + RICH_GOV_JD)
+        self.assertEqual(r3["excluded"], "experience_over_limit")
+        self.assertEqual(r3["experience_text"], "12+ yrs")
+
+        r4 = score("PMU Lead — Rural Development", "PwC India", description="More than 9 years of experience.\n" + RICH_GOV_JD)
+        self.assertEqual(r4["excluded"], "experience_over_limit")
+        self.assertEqual(r4["experience_text"], ">9 yrs")
+
+    def test_foreign_market_experience_exclusion(self):
+        must_exclude = [
+            "Mandatory: 5+ years of experience in the North American market.\n" + RICH_GOV_JD,
+            "Must have experience working with US federal and state government agencies.\n" + RICH_GOV_JD,
+            "Requires proven track record in European and UK markets.\n" + RICH_GOV_JD,
+            "Minimum 4 years of overseas market experience outside India required.\n" + RICH_GOV_JD,
+        ]
+        for jd in must_exclude:
+            with self.subTest(jd=jd[:55]):
+                job = score("PMU Lead — Rural Development", "PwC India", description=jd, applicants_n=10)
+                self.assertEqual(job["excluded"], "foreign_market_experience")
+
+        must_keep = [
+            "Preferred: exposure to North American or European markets.\n" + RICH_GOV_JD,
+            "Collaborate with global and US stakeholders while leading India state PMUs.\n" + RICH_GOV_JD,
+            "Experience in India or international markets.\n" + RICH_GOV_JD,
+            "Headquartered in the US, operating across India.\n" + RICH_GOV_JD,
+        ]
+        for jd in must_keep:
+            with self.subTest(jd=jd[:55]):
+                job = score("PMU Lead — Rural Development", "PwC India", description=jd, applicants_n=10)
+                self.assertIsNone(job["excluded"], f"Unexpectedly excluded for JD: {jd[:60]}")
+
     def test_experience_over_9_years_exclusion(self):
         # Should EXCLUDE when minimum required experience > 9 years.
         must_exclude = [
@@ -333,6 +400,59 @@ class ScoringTests(unittest.TestCase):
         ]
         for jd in must_keep:
             with self.subTest(jd=jd[:50]):
+                job = score("PMU Lead — Rural Development", "PwC India", description=jd, applicants_n=10)
+                self.assertIsNone(job["excluded"], f"Unexpectedly excluded for JD: {jd[:60]}")
+
+    def test_stored_qual_check_merge_and_experience_display(self):
+        # Legacy archive record with qual_check missing technical_tools/foreign_market must STILL enforce >9 yr exclusion.
+        legacy = score(
+            "Practice Manager, Digital, SAR",
+            "World Bank Group",
+            excerpt="World Bank Group works on digital development in South Asia.",
+            skill_hits={"core": ["Government advisory / public sector"], "methods": ["Governance"], "tech": []},
+            qual_check={"required_degree": False, "min_experience_years": 12.0},
+        )
+        self.assertEqual(legacy["excluded"], "experience_over_limit")
+        self.assertEqual(legacy["experience_text"], "12+ yrs")
+        self.assertEqual(legacy["min_experience_years"], 12.0)
+
+        # Experience display labels and stronger JD extraction (written words + bullets under Qualifications heading).
+        r1 = score("PMU Lead — Rural Development", "PwC India", description="Requires 5-8 years of experience.\n" + RICH_GOV_JD)
+        self.assertIsNone(r1["excluded"])
+        self.assertEqual(r1["experience_text"], "5–8 yrs")
+
+        r2 = score("PMU Lead — Rural Development", "PwC India", description="Twelve (12) years of relevant experience.\n" + RICH_GOV_JD)
+        self.assertEqual(r2["excluded"], "experience_over_limit")
+        self.assertEqual(r2["experience_text"], "12+ yrs")
+
+        r3 = score("PMU Lead — Rural Development", "PwC India", description="Qualifications:\n- 12+ years in public health programmes\n" + RICH_GOV_JD)
+        self.assertEqual(r3["excluded"], "experience_over_limit")
+        self.assertEqual(r3["experience_text"], "12+ yrs")
+
+        r4 = score("PMU Lead — Rural Development", "PwC India", description="More than 9 years of experience.\n" + RICH_GOV_JD)
+        self.assertEqual(r4["excluded"], "experience_over_limit")
+        self.assertEqual(r4["experience_text"], ">9 yrs")
+
+    def test_foreign_market_experience_exclusion(self):
+        must_exclude = [
+            "Mandatory: 5+ years of experience in the North American market.\n" + RICH_GOV_JD,
+            "Must have experience working with US federal and state government agencies.\n" + RICH_GOV_JD,
+            "Requires proven track record in European and UK markets.\n" + RICH_GOV_JD,
+            "Minimum 4 years of overseas market experience outside India required.\n" + RICH_GOV_JD,
+        ]
+        for jd in must_exclude:
+            with self.subTest(jd=jd[:55]):
+                job = score("PMU Lead — Rural Development", "PwC India", description=jd, applicants_n=10)
+                self.assertEqual(job["excluded"], "foreign_market_experience")
+
+        must_keep = [
+            "Preferred: exposure to North American or European markets.\n" + RICH_GOV_JD,
+            "Collaborate with global and US stakeholders while leading India state PMUs.\n" + RICH_GOV_JD,
+            "Experience in India or international markets.\n" + RICH_GOV_JD,
+            "Headquartered in the US, operating across India.\n" + RICH_GOV_JD,
+        ]
+        for jd in must_keep:
+            with self.subTest(jd=jd[:55]):
                 job = score("PMU Lead — Rural Development", "PwC India", description=jd, applicants_n=10)
                 self.assertIsNone(job["excluded"], f"Unexpectedly excluded for JD: {jd[:60]}")
 
@@ -421,7 +541,7 @@ class PipelineTests(unittest.TestCase):
         titles = {j["title"] for j in jobs}
         self.assertIn("PMU Lead — Rural Development & Livelihoods", titles)
         self.assertIn("Manager", titles)  # Phase 1 generic title rescued
-        self.assertNotIn("Program Manager", titles)  # unlisted NGO excluded in v3.0
+        self.assertIn("Program Manager", titles)  # unlisted foundation kept in v3.1 with Tier 2/3 markdown
         self.assertNotIn("Senior Manager", titles)  # bare grade at an unknown corporate is skipped before reading
         status = json.loads((data / "status.json").read_text(encoding="utf-8"))
         self.assertIn("Senior Manager · Acme Corp", status["skipped_titles"])

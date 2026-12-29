@@ -1,36 +1,36 @@
 # Top 10 public-sector, programme & development roles
 
-Scan finished 29 Dec 2026, 16:00 IST. Window: last 72 hours. 5 roles cleared the threshold in the last 30 hours. Tier 1: 0 · Tier 2: 3 · Tier 3: 2.
+Scan finished 29 Dec 2026, 18:06 IST. Window: last 30 hours. 31 roles cleared the threshold in the last 30 hours. Tier 1: 0 · Tier 2: 8 · Tier 3: 23.
 
 1. **Program Manager - Energy** · World Resources Institute India · Other India
-   Score 86 · Tier 2 · 1h ago · verified fresh · Climate, ESG & urban · Be among the first 25 applicants
+   Score 86 · Tier 2 · Exp: 7+ yrs · 3h ago · verified fresh · Climate, ESG & urban · Be among the first 25 applicants
    [Apply](https://wri.wd501.myworkdayjobs.com/WRI_India/job/India---Visakhapatnam/Program-Manager---Energy_2026-JR100599-1) · [Listing](https://www.linkedin.com/jobs/view/4505080271)
 2. **Access Field Manager** · Novartis India · Mumbai
-   Score 85 · Tier 2 · 24h ago · fresh, single source · General management · 124 applicants
+   Score 85 · Tier 2 · Exp: 8+ yrs · 26h ago · fresh, single source · General management · 124 applicants
    [Apply](https://www.linkedin.com/jobs/view/4458006393) · [Listing](https://www.linkedin.com/jobs/view/4458006393)
-3. **Deputy Director, Family Health** · Gates Foundation · Delhi NCR
-   Score 84 · Tier 2 · 2d ago · recent · Public health & nutrition · Over 200 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4490788330) · [Listing](https://www.linkedin.com/jobs/view/4490788330)
-4. **Manager - Business Consulting PI - GOV - CNS - BC - Transformation Delivery - New Delhi** · EY India · Delhi NCR
-   Score 81 · Tier 2 · 1d ago · recent · Government consulting & PMU · Over 200 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4472942062) · [Listing](https://www.linkedin.com/jobs/view/4472942062)
-5. **Managing Consultant, Socioeconomic** · ERM · Bengaluru
-   Score 81 · Tier 2 · 2d ago · recent · Policy & government relations · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4504729205) · [Listing](https://www.linkedin.com/jobs/view/4504729205)
-6. **Managing Consultant, Socioeconomic** · ERM · Delhi NCR
-   Score 81 · Tier 2 · 2d ago · recent · Policy & government relations · 49 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4504711990) · [Listing](https://www.linkedin.com/jobs/view/4504711990)
-7. **Managing Consultant, Socioeconomic** · ERM · Delhi NCR
-   Score 81 · Tier 2 · 2d ago · recent · Policy & government relations · 49 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4504711990) · [Listing](https://www.linkedin.com/jobs/view/4504711990)
-8. **Sustainability Expert- Freelance- Nagaland** · ICF · Delhi NCR
-   Score 76 · Tier 2 · 17h ago · fresh, single source · Climate, ESG & urban · Be among the first 25 applicants
+3. **Lead – FPC Accelerator & Market Linkage** · SwitchON Foundation (Environment Conservation Society) · Kolkata
+   Score 78 · Tier 2 · Exp: 8+ yrs · 23h ago · fresh, single source · Livelihoods, skilling & enterprise · Be among the first 25 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4505585404) · [Listing](https://www.linkedin.com/jobs/view/4505585404)
+4. **State Program Manager (Two Vacancies)** · Pure Earth India · Guwahati
+   Score 78 · Tier 2 · 26h ago · fresh, single source · Programme & project delivery · 71 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4506694735) · [Listing](https://www.linkedin.com/jobs/view/4506694735)
+5. **Project Manager (Pantnagar CSR Skilling)** · Telecom Sector Skill Council (TSSC) · Dehradun
+   Score 76 · Tier 2 · 8h ago · verified fresh · CSR, partnerships & fundraising
+   [Apply](https://www.linkedin.com/jobs/view/4505841384) · [Listing](https://www.linkedin.com/jobs/view/4505841384)
+6. **Sustainability Expert- Freelance- Nagaland** · ICF · Delhi NCR
+   Score 76 · Tier 2 · Exp: 3–5 yrs · 19h ago · fresh, single source · Climate, ESG & urban · Be among the first 25 applicants
    [Apply](https://www.linkedin.com/jobs/view/4506837310) · [Listing](https://www.linkedin.com/jobs/view/4506837310)
-9. **Executive - Proposals & Mktg - RF Products (CUAS, EW)** · Larsen & Toubro · Other India
-   Score 62 · Tier 3 · 16h ago · fresh, single source · Bids, proposals & procurement · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4499270509) · [Listing](https://www.linkedin.com/jobs/view/4499270509)
-10. **Executive - Proposals & Mktg - RF Products (CUAS, EW)** · Larsen & Toubro CSR (L&T Public Charitable Trust) · Other India
-   Score 62 · Tier 3 · 17h ago · fresh, single source · Bids, proposals & procurement · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4499270509) · [Listing](https://www.linkedin.com/jobs/view/4499270509)
+7. **Programme Manager, Punjab** · Nexus3P Foundation · Delhi NCR
+   Score 76 · Tier 2 · Exp: 7+ yrs · 29h ago · fresh, single source · Programme & project delivery · Be among the first 25 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4505564109) · [Listing](https://www.linkedin.com/jobs/view/4505564109)
+8. **Deputy Director – Skilling, Innovation & Partnerships** · Shri Khushal Das University-Official · Delhi NCR
+   Score 76 · Tier 2 · Exp: 4+ yrs · 30h ago · fresh, single source · CSR, partnerships & fundraising · 27 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4505557479) · [Listing](https://www.linkedin.com/jobs/view/4505557479)
+9. **Senior Executive, Resource Mobilisation &#038; Partnerships** · Protsahan India Foundation · Delhi NCR
+   Score 74 · Tier 3 · Exp: 3+ yrs · 18h ago · fresh, single source · CSR, partnerships & fundraising · Be among the first 25 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4505598684) · [Listing](https://www.linkedin.com/jobs/view/4505598684)
+10. **General Manager - Sustainability** · Swiggy · Bengaluru
+   Score 69 · Tier 3 · 5h ago · verified fresh · Climate, ESG & urban
+   [Apply](https://www.linkedin.com/jobs/view/4505850804) · [Listing](https://www.linkedin.com/jobs/view/4505850804)
 
 Coverage: LinkedIn 451/455 queries answered, career portals 3/8, ReliefWeb not_configured, Naukri error.

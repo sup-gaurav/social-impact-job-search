@@ -61,9 +61,10 @@ def write_digest(jobs, status, scoring, now):
         listing = next((s["url"] for s in job["sources"] if s["platform"] == "linkedin"), job["sources"][0]["url"])
         band_label = f" · {job['band']}" if job.get("band") else ""
         family = f" · {families[job['family']]}" if job.get("family") in families else ""
+        exp_note = f" · Exp: {job['experience_text']}" if job.get("experience_text") else ""
         lines += [
             f"{rank}. **{job['title']}** · {job['company']} · {job['city']}",
-            f"   Score {job['score']['total']}{band_label} · {_age(job['_age'], job.get('precision'))} · {fresh}{family}"
+            f"   Score {job['score']['total']}{band_label}{exp_note} · {_age(job['_age'], job.get('precision'))} · {fresh}{family}"
             + (f" · {job['applicants_text']}" if job.get("applicants_text") else ""),
             f"   [Apply]({link}) · [Listing]({listing})",
         ]

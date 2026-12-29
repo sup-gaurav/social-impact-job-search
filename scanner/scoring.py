@@ -78,6 +78,9 @@ class Scorer:
         self.tier1_tiers = set(emp_cfg.get("tier1_tiers", []))
         self.tier_caps = emp_cfg.get("tier_caps") or {}
         self.require_target_employer = bool(emp_cfg.get("require_target_employer", False))
+        self.unlisted_sector_cap = int(emp_cfg.get("unlisted_sector_cap", 100))
+        self.unlisted_other_cap = int(emp_cfg.get("unlisted_other_cap", 100))
+        self.staffing_rx = _rx(emp_cfg["staffing_agency_pattern"]) if emp_cfg.get("staffing_agency_pattern") else None
 
         qr = scoring.get("qualification_rules") or {}
         self.max_exp_years = float(qr.get("max_min_experience_years", 9)) if qr else None
@@ -92,6 +95,15 @@ class Scorer:
         self.tech_r_rx = _rx(qr["technical_r_context"]) if qr.get("technical_r_context") else None
         self.tech_bi_rx = _rx(qr["technical_bi_required"]) if qr.get("technical_bi_required") else None
         self.risk_jd_rx = _rx(qr["risk_jd_pattern"]) if qr.get("risk_jd_pattern") else None
+        self.foreign_mkt_rx = _rx(qr["foreign_market_regions"]) if qr.get("foreign_market_regions") else None
+        self.foreign_mkt_exp_rx = _rx(qr["foreign_market_exp_cues"]) if qr.get("foreign_market_exp_cues") else None
+        self.foreign_mkt_ignore_rx = _rx(qr["foreign_market_ignore"]) if qr.get("foreign_market_ignore") else None
+        self._foreign_mkt_strict_rx = _rx(r"\b(?:mandatory|must[\s-]?have|minimum\s+\d+\+?\s*(?:years?|yrs?))\b")
+        self._foreign_mkt_explicit_rx = _rx(
+            r"(?:mandatory|must\s+have|required|essential|minimum\s+\d+\+?\s*(?:years?|yrs?))[^.;\n]{0,35}"
+            r"experience\s+(?:in|with|across)\s+(?:the\s+)?"
+            r"(us|usa|united\s+states|north\s+america|canada|uk|united\s+kingdom|europe|emea|australia|middle\s+east|africa|overseas|abroad|outside\s+india)\b"
+        )
 
         self._sal_ignore_rx = _rx(
             r"\b(?:grants?|fundrais\w*|funding|project\s+budget|program(?:me)?\s+budget|csr\s+budget|csr\s+spend|"
@@ -121,20 +133,33 @@ class Scorer:
 
         self._sec_preferred_rx = _rx(r"\b(?:preferred|desirable|good[\s-]?to[\s-]?have|nice[\s-]?to[\s-]?have)\b")
         self._sec_essential_rx = _rx(r"\b(?:essential|must[\s-]?have|mandatory|qualifications?|education|eligibility|requirements?)\b")
+        self._sec_exp_rx = _rx(r"\b(?:experience|qualifications?|requirements?|eligibility|who\s+you\s+are|what\s+you\s+bring|skills?)\b")
         self._sec_other_rx = _rx(r"\b(?:responsibilit|about\s+(?:the\s+)?(?:role|us|company|organization)|deliverables?|what\s+you\s+will)\b")
         self._org_history_rx = _rx(
             r"\b(?:our\s+(?:organization|firm|foundation|company|team)|we\s+have\s+been|founded|established|"
-            r"years?\s+of\s+(?:legacy|heritage|history|existence|presence|impact|excellence|operations))\b"
+            r"three\s+decades|years?\s+of\s+(?:legacy|heritage|history|existence|presence|impact|excellence|operations))\b"
+        )
+        self._exp_words = {
+            "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+            "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14,
+            "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20,
+        }
+        self._exp_word_rx = _rx(
+            r"\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|"
+            r"fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\s*(?:\(\s*(\d+)\s*\))?\s*(?:\+)?\s*(?:years?|yrs?)\b"
         )
         self._exp_ctx_rx = _rx(r"\b(?:experience|exp\.?|post[\s-]?qualification|working|work\s+history|track\s+record)\b")
         self._exp_gt_rx = _rx(r"(?:more\s+than|over|above|>)\s*(\d+(?:\.\d+)?)\s*(?:\+)?\s*(?:years?|yrs?)")
         self._exp_range_rx = _rx(r"(?<!\d)(\d+)\s*(?:-|–|—|to)\s*(\d+)\s*(?:\+)?\s*(?:years?|yrs?)")
         self._exp_min_rx = _rx(
-            r"(?:minimum(?:\s+of)?|min\.?|at\s+least)?\s*(?<!\d)(\d+)\s*(?:\+)?\s*(?:years?|yrs?)\s*"
-            r"(?:or\s+more\s+)?(?:of\s+)?(?:[\w/,&-]+\s+){0,4}(?:experience|exp\b)"
+            r"(?:minimum(?:\s+of)?|min\.?|at\s+least)?\s*(?<!\d)(\d+)\s*(?:\+)?\s*(?:years?|yrs?)'?\s*"
+            r"(?:or\s+more\s+)?(?:of\s+)?(?:[\w/,&-]+\s+){0,6}(?:experience|exp\b)"
         )
         self._exp_label_rx = _rx(
-            r"(?:experience|exp\.?)\s*[:\-–]\s*(?:minimum\s+|min\.?\s+|at\s+least\s+)?(\d+)\s*(?:\+)?\s*(?:years?|yrs?)"
+            r"(?:experience|exp\.?)\s*(?:of\s+|[:\-–]\s*)(?:minimum\s+(?:of\s+)?|min\.?\s+|at\s+least\s+)?(\d+)\s*(?:\+)?\s*(?:years?|yrs?)"
+        )
+        self._exp_bare_rx = _rx(
+            r"(?:minimum(?:\s+of)?|min\.?|at\s+least)?\s*(?<!\d)(\d+)\s*(?:\+)?\s*(?:years?|yrs?)\b"
         )
         self._exp_masters_tier_rx = _rx(
             r"(?:(\d+)\s*(?:\+)?\s*(?:years?|yrs?)[^.;\n]{0,30}master'?s|master'?s[^.;\n]{0,30}(\d+)\s*(?:\+)?\s*(?:years?|yrs?))"
@@ -286,24 +311,34 @@ class Scorer:
                     return True
         return False
 
-    def min_required_experience(self, text: str) -> float | None:
-        """Return the highest required minimum experience (in years), or None if unstated."""
-        found: list[float] = []
+    def extract_experience(self, text: str) -> tuple[float | None, float | None, str | None]:
+        """Return (min_years, max_years, display_label) for the binding experience requirement."""
+        found: list[tuple[float, float | None, str]] = []
+        section = "other"
         for raw_line in (text or "").splitlines():
             line = raw_line.strip()
             if not line:
                 continue
+            low_line = line.lower()
+            is_heading = len(line) <= 90 and (line.endswith(":") or len(line.split()) <= 6)
+            if is_heading:
+                if self._sec_preferred_rx.search(low_line):
+                    section = "preferred"
+                elif self._sec_exp_rx.search(low_line):
+                    section = "experience"
+                elif self._sec_other_rx.search(low_line):
+                    section = "other"
             for clause in re.split(r";|\.\s+", line):
                 c = clause.strip()
-                if not c:
-                    continue
-                if self._org_history_rx.search(c):
+                if not c or self._org_history_rx.search(c):
                     continue
                 has_essential = bool(self.essential_cue_rx and self.essential_cue_rx.search(c))
                 has_preferred = bool(self.preferred_cue_rx and self.preferred_cue_rx.search(c))
-                if has_preferred and not has_essential:
+                if (has_preferred or section == "preferred") and not has_essential:
                     continue
-                if not self._exp_ctx_rx.search(c):
+                has_ctx = bool(self._exp_ctx_rx.search(c))
+                in_exp_section = section == "experience"
+                if not has_ctx and not in_exp_section:
                     continue
 
                 # Handle degree-tiered alternatives like "7 years with a Master's, or 10 years with a Bachelor's".
@@ -311,35 +346,91 @@ class Scorer:
                 if m_tier and self._exp_bachelors_tier_rx.search(c):
                     m_val = float(m_tier.group(1) or m_tier.group(2))
                     if 0 < m_val <= 30:
-                        found.append(m_val)
+                        found.append((m_val, None, f"{m_val:g}+ yrs"))
                         continue
 
-                clause_vals: list[float] = []
-                # Track spans matched by strict greater-than and range patterns to avoid double-matching.
+                # Convert written numbers ("twelve (12) years", "fifteen years") into numeric text.
+                c_norm = self._exp_word_rx.sub(
+                    lambda m: f"{m.group(2) or self._exp_words[m.group(1).lower()]} years", c
+                )
+
+                clause_vals: list[tuple[float, float | None, str]] = []
                 consumed: list[tuple[int, int]] = []
-                for m in self._exp_gt_rx.finditer(c):
+                for m in self._exp_gt_rx.finditer(c_norm):
                     val = float(m.group(1))
                     if 0 < val <= 30:
-                        clause_vals.append(val + 0.1)
+                        clause_vals.append((val + 0.1, None, f">{val:g} yrs"))
                         consumed.append(m.span())
-                for m in self._exp_range_rx.finditer(c):
+                for m in self._exp_range_rx.finditer(c_norm):
                     if any(not (m.end() <= s or m.start() >= e) for s, e in consumed):
                         continue
                     lo, hi = float(m.group(1)), float(m.group(2))
                     if 0 < lo <= hi <= 30:
-                        clause_vals.append(lo)
+                        clause_vals.append((lo, hi, f"{lo:g}–{hi:g} yrs"))
                         consumed.append(m.span())
                 for rx in (self._exp_min_rx, self._exp_label_rx):
-                    for m in rx.finditer(c):
+                    for m in rx.finditer(c_norm):
                         if any(not (m.end() <= s or m.start() >= e) for s, e in consumed):
                             continue
                         val = float(m.group(1))
                         if 0 < val <= 30:
-                            clause_vals.append(val)
+                            clause_vals.append((val, None, f"{val:g}+ yrs"))
+                            consumed.append(m.span())
+                if not clause_vals and in_exp_section and not has_ctx:
+                    for m in self._exp_bare_rx.finditer(c_norm):
+                        if any(not (m.end() <= s or m.start() >= e) for s, e in consumed):
+                            continue
+                        val = float(m.group(1))
+                        if 0 < val <= 30:
+                            clause_vals.append((val, None, f"{val:g}+ yrs"))
                             consumed.append(m.span())
                 if clause_vals:
                     found.extend(clause_vals)
-        return max(found) if found else None
+        if not found:
+            return None, None, None
+        return max(found, key=lambda x: x[0])
+
+    def min_required_experience(self, text: str) -> float | None:
+        """Return the highest required minimum experience (in years), or None if unstated."""
+        return self.extract_experience(text)[0]
+
+    def check_foreign_market_experience(self, text: str) -> str | None:
+        """Return matched foreign market phrase if JD requires mandatory outside-India market experience."""
+        if not self.foreign_mkt_rx:
+            return None
+        section = "other"
+        for raw_line in (text or "").splitlines():
+            line = raw_line.strip()
+            if not line:
+                continue
+            low_line = line.lower()
+            is_heading = len(line) <= 90 and (line.endswith(":") or len(line.split()) <= 6)
+            if is_heading:
+                if self._sec_preferred_rx.search(low_line):
+                    section = "preferred"
+                elif self._sec_essential_rx.search(low_line):
+                    section = "essential"
+                elif self._sec_other_rx.search(low_line):
+                    section = "other"
+            for clause in re.split(r";|\.\s+", line):
+                c = clause.strip()
+                if not c:
+                    continue
+                has_essential = bool(self.essential_cue_rx and self.essential_cue_rx.search(c))
+                has_preferred = bool(self.preferred_cue_rx and self.preferred_cue_rx.search(c))
+                if (has_preferred or section == "preferred") and not has_essential:
+                    continue
+                m_explicit = self._foreign_mkt_explicit_rx.search(c)
+                if m_explicit and not (self.foreign_mkt_ignore_rx and self.foreign_mkt_ignore_rx.search(c) and not self._foreign_mkt_strict_rx.search(c)):
+                    return re.sub(r"\s+", " ", m_explicit.group(0).strip().lower())
+                m_reg = self.foreign_mkt_rx.search(c)
+                if not m_reg:
+                    continue
+                if self.foreign_mkt_ignore_rx and self.foreign_mkt_ignore_rx.search(c) and not self._foreign_mkt_strict_rx.search(c):
+                    continue
+                if self.foreign_mkt_exp_rx and self.foreign_mkt_exp_rx.search(c):
+                    return re.sub(r"\s+", " ", m_reg.group(0).strip().lower())
+        return None
 
     def max_stated_salary_lpa(self, text: str) -> float | None:
         """Return the highest stated annual compensation upper bound in INR LPA, or None if unstated."""
@@ -397,11 +488,15 @@ class Scorer:
         return hits[:8]
 
     def jd_qualification_checks(self, text: str) -> dict:
+        min_exp, max_exp, exp_label = self.extract_experience(text)
         return {
             "required_degree": self.check_required_degree(text),
-            "min_experience_years": self.min_required_experience(text),
+            "min_experience_years": min_exp,
+            "max_experience_years": max_exp,
+            "experience_text": exp_label,
             "max_salary_lpa": self.max_stated_salary_lpa(text),
             "technical_tools": self.check_technical_profile(text),
+            "foreign_market": self.check_foreign_market_experience(text),
         }
 
     def seniority(self, title: str):
@@ -469,9 +564,12 @@ class Scorer:
             matched = {name: [label for label, _ in terms if label in stored.get(name, [])] for name, _, terms in self.skill_groups}
             skill_pts = sum(min(grp["cap"], len(matched[name]) * grp["each"]) for name, grp, _ in self.skill_groups)
             gen_check = job.get("generic_check") or {}
-            qual_check = job.get("qual_check")
-            if qual_check is None or "technical_tools" not in qual_check:
-                qual_check = self.jd_qualification_checks(title + "\n" + (job.get("excerpt") or ""))
+            stored_qc = job.get("qual_check") or {}
+            fallback_qc = self.jd_qualification_checks(title + "\n" + (job.get("excerpt") or ""))
+            qual_check = {k: (stored_qc[k] if k in stored_qc else fallback_qc[k]) for k in fallback_qc}
+            if qual_check.get("experience_text") is None and qual_check.get("min_experience_years") is not None:
+                mv = qual_check["min_experience_years"]
+                qual_check["experience_text"] = f">{int(mv)} yrs" if (mv % 1) > 0 else f"{mv:g}+ yrs"
         else:
             full_text = title + "\n" + desc
             skill_pts, matched = self.skills(full_text)
@@ -519,7 +617,12 @@ class Scorer:
             sen_pts, sen_label, sen_cap = level["points"], level["label"], level.get("cap", 100)
         else:
             sen_pts, sen_label, sen_cap = cfg["seniority"]["unknown_points"], "Not stated", cfg["seniority"]["unknown_cap"]
-        tier_cap = self.tier_caps.get(emp["tier"], 100) if emp else 100
+        if emp:
+            tier_cap = self.tier_caps.get(emp["tier"], 100)
+        elif sector or self.sector_rx.search(job.get("company", "") + " " + (job.get("industries") or "")):
+            tier_cap = self.unlisted_sector_cap
+        else:
+            tier_cap = self.unlisted_other_cap
         cap = min(cap, sen_cap, tier_cap)
 
         base = role_pts + skill_pts + emp_pts + sen_pts + place["points"]
@@ -529,6 +632,8 @@ class Scorer:
         excluded = None
         if job.get("easy_apply") is True:
             excluded = "easy_apply"
+        if not excluded and not emp and self.staffing_rx and self.staffing_rx.search(job.get("company", "")):
+            excluded = "staffing_agency"
         if not excluded and self.require_target_employer and not emp:
             excluded = "non_target_employer"
         if not excluded and not place["india"]:
@@ -537,6 +642,8 @@ class Scorer:
             excluded = title_excl
         if not excluded and qual_check.get("technical_tools"):
             excluded = "technical_profile"
+        if not excluded and qual_check.get("foreign_market"):
+            excluded = "foreign_market_experience"
         if (
             not excluded
             and self.min_salary_lpa is not None
@@ -582,6 +689,8 @@ class Scorer:
         job["matched"] = matched
         job["excluded"] = excluded
         job["band"] = self.band(total) if not excluded else None
+        job["experience_text"] = qual_check.get("experience_text")
+        job["min_experience_years"] = qual_check.get("min_experience_years")
         return job
 
     @staticmethod

@@ -465,6 +465,7 @@ class Scan:
                 "desc_chars": job.get("desc_chars") or len(job.get("description") or ""),
                 "score": scored["score"], "matched": scored["matched"], "excluded": scored["excluded"], "band": scored["band"],
                 "family": scored["family"], "dev_sector": scored["dev_sector"], "easy_apply": job.get("easy_apply"),
+                "experience_text": scored.get("experience_text"), "min_experience_years": scored.get("min_experience_years"),
             })
         out.sort(key=lambda j: (j["excluded"] is not None, -(j["score"]["total"]), -(j["score"]["employer"]), j["posted_at"] or ""))
         primary, secondary = self.windows["primary_hours"], self.windows["secondary_hours"]

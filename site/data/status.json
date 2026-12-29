@@ -288,23 +288,27 @@
   "irrelevant_titles": 1568,
   "qualified_primary_before_supplement": 3,
   "families_secondary": {
+   "csr_partnerships": 12,
+   "programme_delivery": 9,
+   "climate_esg": 7,
+   "health": 6,
+   "general_management": 4,
    "policy_govt": 4,
-   "climate_esg": 2,
+   "gov_consulting": 3,
    "proposals_procurement": 2,
-   "general_management": 1,
-   "health": 1,
-   "gov_consulting": 1
+   "livelihoods_enterprise": 1,
+   "mel_research": 1
   },
   "observations": 4622,
   "roles_in_archive": 1804,
-  "published": 244,
-  "dropped_low_relevance": 1560,
-  "qualified_total": 59,
-  "qualified_primary": 5,
-  "qualified_secondary": 11,
+  "published": 280,
+  "dropped_low_relevance": 1524,
+  "qualified_total": 150,
+  "qualified_primary": 31,
+  "qualified_secondary": 49,
   "tier1_primary": 0,
-  "tier2_primary": 3,
-  "tier3_primary": 2
+  "tier2_primary": 8,
+  "tier3_primary": 23
  },
  "queries": [
   {
@@ -8544,5 +8548,6 @@
    "ats_ok": 3,
    "observations": 4622
   }
- ]
+ ],
+ "rescored_at": "2026-12-29T12:36:45Z"
 }

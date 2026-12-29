@@ -1,6 +1,6 @@
 {
-  "version": "3.0",
-  "note": "Transparent 100-point rule-based score prioritizing PwC-equivalent Big 4, MBB, Global Advisory and Premier MNCs in India, plus Multilaterals, Philanthropies, and Tier-1 Development Consultancies. Excludes Easy Apply listings, stated salaries below ₹20 LPA, technical/coding/risk-management profiles, and unlisted low-tier firms.",
+  "version": "3.1",
+  "note": "Transparent 100-point rule-based score prioritizing PwC-equivalent Big 4, MBB, Global Advisory and Premier MNCs in India, plus Multilaterals, Philanthropies, and Tier-1 Development Consultancies. Curated and unlisted foundations/social-impact startups are included at a Tier 2/3 score markdown while recruiting agencies remain excluded. Enforces <=9 years experience (displayed on every posting), zero Easy Apply listings, >=₹20 LPA when salary is stated, no technical/coding/risk-management profiles, and no mandatory outside-India market experience.",
   "weights": {
     "role": 35,
     "skills": 25,
@@ -335,7 +335,8 @@
       "T2-POL": 11,
       "T2-CSR": 11,
       "T3-CSR": 10,
-      "T2-INGO": 9
+      "T2-INGO": 9,
+      "T2-FOUNDATION": 8
     },
     "tier_caps": {
       "T1-PREMIER": 100,
@@ -347,11 +348,15 @@
       "T2-POL": 86,
       "T2-CSR": 86,
       "T3-CSR": 84,
-      "T2-INGO": 78
+      "T2-INGO": 78,
+      "T2-FOUNDATION": 78
     },
-    "require_target_employer": true,
-    "non_target_sector": 0,
-    "non_target_other": 0,
+    "require_target_employer": false,
+    "non_target_sector": 7,
+    "non_target_other": 4,
+    "unlisted_sector_cap": 76,
+    "unlisted_other_cap": 72,
+    "staffing_agency_pattern": "weekday|hirekarma|huntingcube|staffington|mng hr|public health career|teamlease|randstad|manpower|adecco|kelly services|michael page|robert half|quess|abc consultants|ciel hr|jobs?\\s*portal|placement\\s+(?:agency|services|consultancy)|recruit(?:ing|ment|ers?)\\s+(?:agency|firm|services|solutions)|staffing\\s+(?:agency|firm|services|solutions)|hr\\s+solutions|talent\\s+solutions|manpower\\s+consultancy",
     "sector_hint": "foundation|trust|nonprofit|ngo|social|impact|development|policy|government|public sector|advisory|consulting|philanthrop|csr|health|livelihood|skill|education|research|institute|council|mission",
     "tier1_tiers": [
       "T1-PREMIER",
@@ -364,9 +369,10 @@
     "sector_company_pattern": "foundation|\\btrusts?\\b(?! bank)|\\bngo\\b|non-?profit|\\bsociety\\b|sanst?h?an\\b|\\bsamiti\\b|sangh|\\bsewa\\b|\\bseva\\b|welfare|philanthrop|united nations|unicef|undp|\\bun women\\b|\\bwwf\\b|oxfam|world vision|red cross|united way|actionaid|water ?aid|helpage|habitat for humanity|save the children|\\bplan india\\b|fhi ?360|heifer|\\bjsi\\b|john snow|vital strategies|livelihoods?\\b|ground ?zero|development wala|\\bgovernment\\b|\\bgovt\\b|ministry of|directorate of|skill (?:development|council|university)|sector skill|social (?:impact|action|welfare|responsibility|innovation)|\\bniti\\b|swasthya|institute for human settlements|avanti fellows|rocket learning|iteach|public health|british asian trust|population council|sightsavers|\\bidh\\b|chemonics|\\bdai\\b|\\brti international|\\bicrw\\b|\\bcips\\b|swayam|akshara|akanksha|leadership for equity|transform schools|project management unit|mission\\b(?! critical)",
     "sector_industries": "non-?profit|civic and social|philanthrop|government administration|government relations|public policy|international affairs|public health|think tanks|individual and family services|community services|public assistance|public safety programs|humanitarian|social advocacy",
     "sector_tiers": [
-      "T2-CSR"
+      "T2-CSR",
+      "T2-FOUNDATION"
     ],
-    "dev_sector": 10
+    "dev_sector": 7
   },
   "seniority": {
     "levels": [
@@ -503,7 +509,10 @@
     "technical_tools": "\\b(?:python|sql|mysql|postgresql|postgres|pl/?sql|t-?sql|nosql|mongodb|r\\s+programming|stata|spss|\\bsas\\b|alteryx|pyspark|apache\\s+spark|\\bspark\\b|hadoop|databricks|snowflake|bigquery|redshift|airflow|\\bdbt\\b|kafka|\\betl\\b|sql\\s+server|power\\s+query|\\bdax\\b|looker|qlik(?:view|sense)?|\\bjava\\b|javascript|typescript|c\\+\\+|c#|golang|\\bscala\\b|\\bruby\\b|\\bphp\\b|matlab|\\bvba\\b|shell\\s+scripting|\\bbash\\b|tensorflow|pytorch|scikit-?learn|machine\\s+learning\\s+models?|deep\\s+learning|\\bmlops\\b|data\\s+pipelines?|data\\s+warehous\\w*|data\\s+modell?ing|arcgis|qgis|\\baws\\b|\\bazure\\b|\\bgcp\\b|google\\s+cloud|docker|kubernetes|terraform|ci/cd|\\bgit\\b|github|jenkins|rest\\s+apis?|graphql|microservices|\\bsap\\b|\\babap\\b|salesforce|servicenow|\\bjira\\b)\\b",
     "technical_r_context": "(?:\\bpython\\b|\\bsql\\b|\\bstata\\b|\\bspss\\b|\\bsas\\b|programming|statistical|analytics|scripting|coding)[^.\\n]{0,30}\\bR\\b|\\bR\\b[^.\\n]{0,30}(?:programming|statistical|python|sql|stata|spss|sas)",
     "technical_bi_required": "(?:proficien\\w+|expertise|hands-?on|strong\\s+skills?|experience\\s+(?:in|with)|knowledge\\s+of|working\\s+knowledge\\s+of)\\s+(?:[\\w/,\\s]{0,25})?(?:power\\s*bi|tableau)|(?:power\\s*bi|tableau)\\s*(?:&|and|/|,)[^.\\n]{0,20}(?:sql|python|dax|alteryx|data\\s+model|etl)",
-    "risk_jd_pattern": "\\b(?:enterprise\\s+risk\\s+management|operational\\s+risk|market\\s+risk|credit\\s+risk|model\\s+risk|third[\\s-]?party\\s+risk|it\\s+risk|cyber\\s+risk|risk\\s+modell?ing|risk\\s+quantification|sox\\s+compliance|internal\\s+audit|grc\\s+framework)\\b"
+    "risk_jd_pattern": "\\b(?:enterprise\\s+risk\\s+management|operational\\s+risk|market\\s+risk|credit\\s+risk|model\\s+risk|third[\\s-]?party\\s+risk|it\\s+risk|cyber\\s+risk|risk\\s+modell?ing|risk\\s+quantification|sox\\s+compliance|internal\\s+audit|grc\\s+framework)\\b",
+    "foreign_market_regions": "\\b(?:(?:north\\s+american|u\\.?s\\.?a?|u\\.?k\\.?|european|eu|canadian|australian|middle\\s+eastern|african|emea|latam)\\s*(?:,|and|or|/)\\s*)+(?:north\\s+american|u\\.?s\\.?a?|u\\.?k\\.?|european|eu|canadian|australian|middle\\s+eastern|african|emea|latam)?\\s*markets?\\b|\\b(?:north\\s+americ(?:a|an)|u\\.?s\\.?a?\\.?\\s+(?:markets?|federal|state\\s+gov|government|healthcare|public\\s+sector|clients?|regulations?|compliance|policy|tax|medicaid|medicare)|united\\s+states(?:\\s+(?:markets?|federal|government|healthcare|public\\s+sector))?|canad(?:a|ian)\\s+(?:markets?|government|federal|public\\s+sector)|u\\.?k\\.?\\s+(?:markets?|government|public\\s+sector|nhs)|united\\s+kingdom(?:\\s+(?:markets?|government|public\\s+sector))?|europe(?:an)?\\s+(?:markets?|union|commission|regulations?|public\\s+sector)|\\beu\\s+(?:markets?|regulations?|policy|directives?)|\\bemea\\b(?:\\s+markets?)?|\\blatam\\b|latin\\s+americ(?:a|an)\\s+markets?|australia(?:n)?\\s+(?:markets?|government)|middle\\s+east(?:ern)?\\s+(?:markets?|government)|\\bgcc\\s+(?:markets?|region|countries)|sub-?saharan\\s+africa|african?\\s+markets?|international\\s+markets?|overseas\\s+(?:markets?|experience)|outside\\s+india|non-?indian?\\s+markets?|foreign\\s+markets?)\\b",
+    "foreign_market_exp_cues": "\\b(?:experience|exp\\.?|background|track\\s+record|exposure|familiarity|knowledge|expertise|understanding|worked\\s+(?:in|with|across|on)|working\\s+(?:in|with)\\s+(?:the\\s+)?(?:us|usa|uk|north\\s+america|europe|canada|australia|middle\\s+east|africa|emea|overseas|abroad)|prior\\s+(?:work|experience)|proven\\s+(?:experience|ability|track\\s+record)|hands-?on|mandatory|must\\s+have|required|essential|minimum\\s+\\d+\\s+years?)\\b",
+    "foreign_market_ignore": "\\b(?:headquartered|hq\\s+in|offices?\\s+in|founded\\s+in|operating\\s+(?:across|in)|presence\\s+in|our\\s+global\\s+team|collaborat\\w*\\s+with\\s+(?:global|us|uk|european|international)|work(?:ing)?\\s+with\\s+(?:global|international)\\s+(?:teams?|colleagues|stakeholders)|india\\s+(?:and|or|/)\\s+(?:global|international|us|uk|north\\s+america|europe|south\\s+asia|apac)|(?:us|uk|europe|north\\s+america|global|international)\\s+(?:or|/)\\s+india)\\b"
   },
   "exclusions": [
     {
@@ -512,9 +521,19 @@
       "kept_when": "Only external career-portal applications are shown."
     },
     {
+      "id": "staffing_agency",
+      "label": "Recruiting / staffing agency or job-aggregator listing",
+      "kept_when": "Direct employers (including unlisted foundations and social-impact startups) are kept with a Tier 2/3 score markdown."
+    },
+    {
       "id": "non_target_employer",
       "label": "Employer outside curated premier / target universe (startups, staffing agencies, small unlisted orgs)",
-      "kept_when": "Prioritizes Big 4, MBB, Global Advisory, Premier MNCs, Multilaterals, Philanthropies, and Tier-1 INGOs."
+      "kept_when": "Legacy exclusion; v3.1 keeps unlisted foundations and social-impact startups with a Tier 2/3 markdown."
+    },
+    {
+      "id": "foreign_market_experience",
+      "label": "Requires mandatory North American or outside-India market experience",
+      "kept_when": "Kept when India market experience is accepted, when international exposure is only preferred, or when the JD merely mentions collaborating with global teams."
     },
     {
       "id": "salary_below_min",

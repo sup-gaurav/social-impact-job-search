@@ -6,7 +6,8 @@
     "philanthropies_foundations": "Philanthropies & Foundations",
     "ingos_research_health_livelihoods": "INGOs, Health & Livelihoods",
     "policy_skilling_ecosystem": "Policy & Skilling Ecosystem",
-    "corporate_csr": "Corporate CSR"
+    "corporate_csr": "Corporate CSR",
+    "foundations_impact_startups": "Foundations & Social Impact Startups"
   },
   "tiers": {
     "T1-PREMIER": "Tier 1 · Big 4, MBB & Global Advisory MNCs",
@@ -18,7 +19,8 @@
     "T2-POL": "Tier 2 · Policy, Skilling & Gov Ecosystem",
     "T2-CSR": "Tier 2 · Dedicated Corporate Foundations",
     "T3-CSR": "Tier 3 · Corporate CSR Arms",
-    "T2-INGO": "Tier 2 · Implementing NGOs"
+    "T2-INGO": "Tier 2 · Implementing NGOs",
+    "T2-FOUNDATION": "Tier 2 · Foundations, Social Enterprises & Impact Startups"
   },
   "employers": [
     {
@@ -5046,6 +5048,1889 @@
         "L&T"
       ],
       "careers_url": "https://www.larsentoubro.com/corporate/sustainability/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 261,
+      "id": "wotr",
+      "name": "Watershed Organisation Trust (WOTR)",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Watershed, Rural Livelihoods & Climate Resilience",
+      "conditional": false,
+      "query": "Watershed Organisation Trust (WOTR)",
+      "aliases": [
+        "Watershed Organisation Trust",
+        "Watershed Organisation Trust (WOTR)",
+        "WOTR"
+      ],
+      "careers_url": "https://wotr.org/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 262,
+      "id": "baif",
+      "name": "BAIF Development Research Foundation",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Rural Livelihoods, Livestock & Sustainable Agriculture",
+      "conditional": false,
+      "query": "BAIF Development Research Foundation",
+      "aliases": [
+        "BAIF Development Research Foundation",
+        "BAIF"
+      ],
+      "careers_url": "https://baif.org.in/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 263,
+      "id": "fes",
+      "name": "Foundation for Ecological Security (FES)",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Commons Governance, Rural Livelihoods & Ecology",
+      "conditional": false,
+      "query": "Foundation for Ecological Security (FES)",
+      "aliases": [
+        "Foundation for Ecological Security",
+        "Foundation for Ecological Security (FES)",
+        "FES India"
+      ],
+      "careers_url": "https://fes.org.in/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 264,
+      "id": "akrsp-india",
+      "name": "Aga Khan Rural Support Programme (India) (AKRSP)",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Rural Livelihoods, Water & Women's Collectives",
+      "conditional": false,
+      "query": "Aga Khan Rural Support Programme (India) (AKRSP)",
+      "aliases": [
+        "Aga Khan Rural Support Programme",
+        "Aga Khan Rural Support Programme (India)",
+        "AKRSP",
+        "AKRSP India"
+      ],
+      "careers_url": "https://akrspindia.org.in/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 265,
+      "id": "access-development-services",
+      "name": "ACCESS Development Services",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Rural Livelihoods, FPOs & Micro-Enterprise Ecosystems",
+      "conditional": false,
+      "query": "ACCESS Development Services",
+      "aliases": [
+        "ACCESS Development Services"
+      ],
+      "careers_url": "https://accessdev.org/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 266,
+      "id": "alc-india",
+      "name": "Access Livelihoods Consulting India (ALC India)",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Livelihoods Advisory, FPOs & Enterprise Incubation",
+      "conditional": false,
+      "query": "Access Livelihoods Consulting India (ALC India)",
+      "aliases": [
+        "Access Livelihoods Consulting India",
+        "ALC India",
+        "Access Livelihoods"
+      ],
+      "careers_url": "https://alcindia.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 267,
+      "id": "industree-foundation",
+      "name": "Industree Foundation",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Women-led Creative Manufacturing & Rural Enterprises",
+      "conditional": false,
+      "query": "Industree Foundation",
+      "aliases": [
+        "Industree Foundation",
+        "Industree"
+      ],
+      "careers_url": "https://industree.org.in/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 268,
+      "id": "frontier-markets",
+      "name": "Frontier Markets",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Rural Women Entrepreneurship & Last-Mile Commerce",
+      "conditional": false,
+      "query": "Frontier Markets",
+      "aliases": [
+        "Frontier Markets"
+      ],
+      "careers_url": "https://www.frontiermarkets.co.in/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 269,
+      "id": "kheyti",
+      "name": "Kheyti",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Smallholder Farmer Resilience & Climate-Smart Agri Startup",
+      "conditional": false,
+      "query": "Kheyti",
+      "aliases": [
+        "Kheyti"
+      ],
+      "careers_url": "https://www.kheyti.com/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 270,
+      "id": "dehaat",
+      "name": "DeHaat",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Full-Stack Agri-Tech & Rural Market Linkages",
+      "conditional": false,
+      "query": "DeHaat",
+      "aliases": [
+        "DeHaat"
+      ],
+      "careers_url": "https://agrevolution.in/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 271,
+      "id": "samunnati",
+      "name": "Samunnati",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Agri Value Chains, FPO Finance & Market Linkages",
+      "conditional": false,
+      "query": "Samunnati",
+      "aliases": [
+        "Samunnati",
+        "Samunnati Financial"
+      ],
+      "careers_url": "https://www.samunnati.com/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 272,
+      "id": "rang-de",
+      "name": "Rang De",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Social Peer-to-Peer Lending & Financial Inclusion",
+      "conditional": false,
+      "query": "Rang De",
+      "aliases": [
+        "Rang De"
+      ],
+      "careers_url": "https://rangde.in/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 273,
+      "id": "upaya-social-ventures",
+      "name": "Upaya Social Ventures",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Dignified Jobs & Early-Stage Impact Enterprises",
+      "conditional": false,
+      "query": "Upaya Social Ventures",
+      "aliases": [
+        "Upaya Social Ventures",
+        "Upaya"
+      ],
+      "careers_url": "https://www.upayasv.org/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 274,
+      "id": "gram-vikas",
+      "name": "Gram Vikas",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Rural Development, WASH & Community Governance",
+      "conditional": false,
+      "query": "Gram Vikas",
+      "aliases": [
+        "Gram Vikas"
+      ],
+      "careers_url": "https://www.gramvikas.org/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 275,
+      "id": "gram-vaani",
+      "name": "Gram Vaani",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Voice Tech & Community Media for Rural India",
+      "conditional": false,
+      "query": "Gram Vaani",
+      "aliases": [
+        "Gram Vaani"
+      ],
+      "careers_url": "https://gramvaani.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 276,
+      "id": "digital-empowerment-foundation",
+      "name": "Digital Empowerment Foundation (DEF)",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Digital Inclusion, Rural Entrepreneurship & Governance",
+      "conditional": false,
+      "query": "Digital Empowerment Foundation (DEF)",
+      "aliases": [
+        "Digital Empowerment Foundation",
+        "Digital Empowerment Foundation (DEF)"
+      ],
+      "careers_url": "https://www.defindia.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 277,
+      "id": "switchon-foundation",
+      "name": "SwitchON Foundation",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Clean Energy, Climate-Smart Agri & FPO Acceleration",
+      "conditional": false,
+      "query": "SwitchON Foundation",
+      "aliases": [
+        "SwitchON Foundation",
+        "SwitchON",
+        "Environment Conservation Society"
+      ],
+      "careers_url": "https://www.switchon.org.in/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 278,
+      "id": "haritika",
+      "name": "Haritika",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Water, Rural Livelihoods & Women Empowerment",
+      "conditional": false,
+      "query": "Haritika",
+      "aliases": [
+        "Haritika"
+      ],
+      "careers_url": "https://haritika.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 279,
+      "id": "the-nudge-institute",
+      "name": "The/Nudge Institute",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Poverty Alleviation, Rural Livelihoods & Gov Partnerships",
+      "conditional": false,
+      "query": "The/Nudge Institute",
+      "aliases": [
+        "The/Nudge Institute",
+        "The Nudge Institute",
+        "Nudge Institute",
+        "The/Nudge Foundation"
+      ],
+      "careers_url": "https://www.thenudge.org/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 280,
+      "id": "end-poverty",
+      "name": "End Poverty",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Rural Development, Dairy Livelihoods & Skill Training",
+      "conditional": false,
+      "query": "End Poverty",
+      "aliases": [
+        "End Poverty"
+      ],
+      "careers_url": "https://www.endpovertyindia.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 281,
+      "id": "vrutti",
+      "name": "Vrutti (Livelihood Impact Partners)",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Smallholder Livelihoods, FPOs & Impact Systems",
+      "conditional": false,
+      "query": "Vrutti (Livelihood Impact Partners)",
+      "aliases": [
+        "Vrutti",
+        "Vrutti Livelihood Impact Partners",
+        "Livelihood Impact Partners"
+      ],
+      "careers_url": "https://vruttiimpact.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 282,
+      "id": "srijan-india",
+      "name": "Srijan (Self-Reliant Initiatives through Joint Action)",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "SHG/FPO Livelihoods, Rural Governance & Women Farmers",
+      "conditional": false,
+      "query": "Srijan (Self-Reliant Initiatives through Joint Action)",
+      "aliases": [
+        "Srijan India",
+        "Self-Reliant Initiatives through Joint Action",
+        "SRIJAN"
+      ],
+      "careers_url": "https://srijanindia.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 283,
+      "id": "mann-deshi-foundation",
+      "name": "Mann Deshi Foundation",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Rural Women Entrepreneurship, Chambers & Micro-Finance",
+      "conditional": false,
+      "query": "Mann Deshi Foundation",
+      "aliases": [
+        "Mann Deshi Foundation",
+        "Mann Deshi"
+      ],
+      "careers_url": "https://manndeshifoundation.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 284,
+      "id": "azad-foundation",
+      "name": "Azad Foundation",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Women's Livelihoods with Dignity & Gender Equity",
+      "conditional": false,
+      "query": "Azad Foundation",
+      "aliases": [
+        "Azad Foundation"
+      ],
+      "careers_url": "https://www.azadfoundation.com/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 285,
+      "id": "swayam-shikshan-prayog",
+      "name": "Swayam Shikshan Prayog (SSP)",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Women-led Climate-Resilient Agri & Rural Enterprises",
+      "conditional": false,
+      "query": "Swayam Shikshan Prayog (SSP)",
+      "aliases": [
+        "Swayam Shikshan Prayog",
+        "Swayam Shikshan Prayog (SSP)"
+      ],
+      "careers_url": "https://sspindia.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 286,
+      "id": "mahila-housing-trust",
+      "name": "Mahila Housing Trust (MHT)",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Urban Informal Women, Climate Resilience & Habitat",
+      "conditional": false,
+      "query": "Mahila Housing Trust (MHT)",
+      "aliases": [
+        "Mahila Housing Trust",
+        "Mahila Housing Trust (MHT)"
+      ],
+      "careers_url": "https://www.mahilahousingtrust.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 287,
+      "id": "centre-for-catalyzing-change",
+      "name": "Centre for Catalyzing Change (C3)",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Gender Equity, Adolescent Girls & Public Health",
+      "conditional": false,
+      "query": "Centre for Catalyzing Change (C3)",
+      "aliases": [
+        "Centre for Catalyzing Change",
+        "Centre for Catalyzing Change (C3)",
+        "C3 India"
+      ],
+      "careers_url": "https://www.c3india.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 288,
+      "id": "breakthrough-india",
+      "name": "Breakthrough India",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Gender-Based Violence Prevention & Social Norms",
+      "conditional": false,
+      "query": "Breakthrough India",
+      "aliases": [
+        "Breakthrough India",
+        "Breakthrough Trust"
+      ],
+      "careers_url": "https://inbreakthrough.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 289,
+      "id": "buzz-women",
+      "name": "Buzz Women",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Women's Financial Literacy, Entrepreneurship & Self-Reliance",
+      "conditional": false,
+      "query": "Buzz Women",
+      "aliases": [
+        "Buzz Women"
+      ],
+      "careers_url": "https://buzzwomen.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 290,
+      "id": "crea-world",
+      "name": "CREA",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Gender Rights, Feminist Leadership & Policy Advocacy",
+      "conditional": false,
+      "query": "CREA",
+      "aliases": [
+        "CREA",
+        "CREA World",
+        "Creating Resources for Empowerment in Action"
+      ],
+      "careers_url": "https://creaworld.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 291,
+      "id": "chaitanya-india",
+      "name": "Chaitanya",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "SHG Federations, Women Empowerment & Micro-Enterprise",
+      "conditional": false,
+      "query": "Chaitanya SHG",
+      "aliases": [
+        "Chaitanya",
+        "Chaitanya India"
+      ],
+      "careers_url": "https://chaitanyaindia.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 292,
+      "id": "sa-dhan",
+      "name": "Sa-Dhan",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Microfinance & Financial Inclusion Association",
+      "conditional": false,
+      "query": "Sa-Dhan",
+      "aliases": [
+        "Sa-Dhan",
+        "Sa Dhan"
+      ],
+      "careers_url": "https://www.sa-dhan.net/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 293,
+      "id": "dvara-research",
+      "name": "Dvara Research",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Financial Inclusion, Social Protection & Policy Research",
+      "conditional": false,
+      "query": "Dvara Research",
+      "aliases": [
+        "Dvara Research",
+        "Dvara"
+      ],
+      "careers_url": "https://dvara.com/research/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 294,
+      "id": "iwwage",
+      "name": "IWWAGE",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Women's Economic Empowerment Evidence & Policy",
+      "conditional": false,
+      "query": "IWWAGE",
+      "aliases": [
+        "IWWAGE",
+        "Initiative for What Works to Advance Women and Girls in the Economy"
+      ],
+      "careers_url": "https://iwwage.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 295,
+      "id": "swasti",
+      "name": "Swasti (The Health Catalyst)",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Public Health Systems, Community Health & Social Protection",
+      "conditional": false,
+      "query": "Swasti (The Health Catalyst)",
+      "aliases": [
+        "Swasti",
+        "Swasti Health Catalyst",
+        "The Health Catalyst"
+      ],
+      "careers_url": "https://swasti.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 296,
+      "id": "catalyst-management-services",
+      "name": "Catalyst Management Services",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Social Impact Advisory, MEL & Health/Livelihoods PMUs",
+      "conditional": false,
+      "query": "Catalyst Management Services",
+      "aliases": [
+        "Catalyst Management Services",
+        "CMS Social"
+      ],
+      "careers_url": "https://cms.org.in/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 297,
+      "id": "khpt",
+      "name": "KHPT (Karnataka Health Promotion Trust)",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Public Health Delivery, Maternal Health & TB Programs",
+      "conditional": false,
+      "query": "KHPT (Karnataka Health Promotion Trust)",
+      "aliases": [
+        "KHPT",
+        "Karnataka Health Promotion Trust"
+      ],
+      "careers_url": "https://www.khpt.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 298,
+      "id": "sangath",
+      "name": "Sangath",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Public Health, Mental Health & Community Care Research",
+      "conditional": false,
+      "query": "Sangath",
+      "aliases": [
+        "Sangath"
+      ],
+      "careers_url": "https://sangath.in/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 299,
+      "id": "armman",
+      "name": "ARMMAN",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Maternal & Child Health Tech (mHealth) at Scale",
+      "conditional": false,
+      "query": "ARMMAN",
+      "aliases": [
+        "ARMMAN"
+      ],
+      "careers_url": "https://armman.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 300,
+      "id": "khushi-baby",
+      "name": "Khushi Baby",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Digital Public Health & State Gov Health Systems",
+      "conditional": false,
+      "query": "Khushi Baby",
+      "aliases": [
+        "Khushi Baby"
+      ],
+      "careers_url": "https://www.khushibaby.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 301,
+      "id": "intelehealth",
+      "name": "Intelehealth",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Telemedicine & Rural Primary Healthcare Startup",
+      "conditional": false,
+      "query": "Intelehealth",
+      "aliases": [
+        "Intelehealth"
+      ],
+      "careers_url": "https://www.intelehealth.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 302,
+      "id": "basic-healthcare-services",
+      "name": "Basic HealthCare Services",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Tribal & Rural Primary Healthcare Delivery",
+      "conditional": false,
+      "query": "Basic HealthCare Services",
+      "aliases": [
+        "Basic HealthCare Services",
+        "BHS India"
+      ],
+      "careers_url": "https://bhs.org.in/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 303,
+      "id": "karuna-trust",
+      "name": "Karuna Trust",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Public-Private Primary Health Centres & Rural Health",
+      "conditional": false,
+      "query": "Karuna Trust",
+      "aliases": [
+        "Karuna Trust"
+      ],
+      "careers_url": "https://www.karunatrust.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 304,
+      "id": "mamta-himc",
+      "name": "MAMTA Health Institute for Mother and Child",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Maternal, Adolescent & Community Public Health",
+      "conditional": false,
+      "query": "MAMTA Health Institute for Mother and Child",
+      "aliases": [
+        "MAMTA Health Institute for Mother and Child",
+        "MAMTA HIMC"
+      ],
+      "careers_url": "https://www.mamta-himc.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 305,
+      "id": "deepak-foundation",
+      "name": "Deepak Foundation",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Public Health, Livelihoods & CSR Implementation",
+      "conditional": false,
+      "query": "Deepak Foundation",
+      "aliases": [
+        "Deepak Foundation"
+      ],
+      "careers_url": "https://www.deepakfoundation.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 306,
+      "id": "sneha-mumbai",
+      "name": "SNEHA (Society for Nutrition, Education and Health Action)",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Urban Maternal, Child Health & Gender Equity",
+      "conditional": false,
+      "query": "SNEHA Mumbai",
+      "aliases": [
+        "SNEHA Mumbai",
+        "Society for Nutrition, Education and Health Action"
+      ],
+      "careers_url": "https://www.snehamumbai.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 307,
+      "id": "echo-india",
+      "name": "ECHO India",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Capacity Building & Virtual Telementoring for Health/Education",
+      "conditional": false,
+      "query": "ECHO India",
+      "aliases": [
+        "ECHO India",
+        "Project ECHO India"
+      ],
+      "careers_url": "https://www.echoindia.in/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 308,
+      "id": "americares-india",
+      "name": "Americares India Foundation",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Mobile Medical Units, Primary Care & Disaster Health",
+      "conditional": false,
+      "query": "Americares India Foundation",
+      "aliases": [
+        "Americares India Foundation",
+        "Americares India"
+      ],
+      "careers_url": "https://www.americaresindia.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 309,
+      "id": "doctors-for-you",
+      "name": "Doctors For You",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Public Health, Mobile Medical Units & Humanitarian Care",
+      "conditional": false,
+      "query": "Doctors For You",
+      "aliases": [
+        "Doctors For You"
+      ],
+      "careers_url": "https://doctorsforyou.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 310,
+      "id": "smile-train-india",
+      "name": "Smile Train India",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Healthcare Capacity Building & Partnerships",
+      "conditional": false,
+      "query": "Smile Train India",
+      "aliases": [
+        "Smile Train India",
+        "Smile Train"
+      ],
+      "careers_url": "https://www.smiletrainindia.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 311,
+      "id": "pure-earth-india",
+      "name": "Pure Earth India",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Environmental Health, Policy & State Partnerships",
+      "conditional": false,
+      "query": "Pure Earth India",
+      "aliases": [
+        "Pure Earth India",
+        "Pure Earth"
+      ],
+      "careers_url": "https://www.pureearth.org/india/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 312,
+      "id": "george-institute-india",
+      "name": "The George Institute for Global Health India",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Health Systems Research & Public Policy",
+      "conditional": false,
+      "query": "The George Institute for Global Health India",
+      "aliases": [
+        "The George Institute for Global Health India",
+        "George Institute for Global Health",
+        "The George Institute India"
+      ],
+      "careers_url": "https://www.georgeinstitute.org/india",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 313,
+      "id": "tata-strive",
+      "name": "Tata STRIVE",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Skill Development, Youth Employability & Industry Linkages",
+      "conditional": false,
+      "query": "Tata STRIVE",
+      "aliases": [
+        "Tata STRIVE"
+      ],
+      "careers_url": "https://www.tatastrive.com/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 314,
+      "id": "lighthouse-communities-foundation",
+      "name": "Lighthouse Communities Foundation",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Youth Skilling, Urban Livelihoods & Public Partnerships",
+      "conditional": false,
+      "query": "Lighthouse Communities Foundation",
+      "aliases": [
+        "Lighthouse Communities Foundation",
+        "Lighthouse Communities"
+      ],
+      "careers_url": "https://lighthousecommunities.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 315,
+      "id": "labournet",
+      "name": "LabourNet",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Vocational Skilling, Livelihoods & Social Enterprise",
+      "conditional": false,
+      "query": "LabourNet",
+      "aliases": [
+        "LabourNet",
+        "LabourNet Services"
+      ],
+      "careers_url": "https://www.labournet.in/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 316,
+      "id": "centum-foundation",
+      "name": "Centum Foundation",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Skill Development, CSR Implementation & Employability",
+      "conditional": false,
+      "query": "Centum Foundation",
+      "aliases": [
+        "Centum Foundation",
+        "Centum WorkSkills"
+      ],
+      "careers_url": "https://www.centumfoundation.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 317,
+      "id": "antarang-foundation",
+      "name": "Antarang Foundation",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Youth Career Readiness & Employability Programs",
+      "conditional": false,
+      "query": "Antarang Foundation",
+      "aliases": [
+        "Antarang Foundation"
+      ],
+      "careers_url": "https://antarangfoundation.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 318,
+      "id": "yuva-parivartan",
+      "name": "Yuva Parivartan",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Rural & Urban Youth Livelihood Skilling",
+      "conditional": false,
+      "query": "Yuva Parivartan",
+      "aliases": [
+        "Yuva Parivartan"
+      ],
+      "careers_url": "https://yuvaparivartan.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 319,
+      "id": "anudip-foundation",
+      "name": "Anudip Foundation",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Digital Livelihoods & Women/Youth Skilling",
+      "conditional": false,
+      "query": "Anudip Foundation",
+      "aliases": [
+        "Anudip Foundation",
+        "Anudip"
+      ],
+      "careers_url": "https://www.anudip.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 320,
+      "id": "sambhav-foundation",
+      "name": "Sambhav Foundation",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Inclusion, Skilling & Sustainable Livelihoods",
+      "conditional": false,
+      "query": "Sambhav Foundation",
+      "aliases": [
+        "Sambhav Foundation"
+      ],
+      "careers_url": "https://sambhavfoundation.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 321,
+      "id": "niit-foundation",
+      "name": "NIIT Foundation",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Digital Literacy, Skilling & Employability",
+      "conditional": false,
+      "query": "NIIT Foundation",
+      "aliases": [
+        "NIIT Foundation"
+      ],
+      "careers_url": "https://niitfoundation.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 322,
+      "id": "tns-india-foundation",
+      "name": "TNS India Foundation",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Youth Career Programs, Women Entrepreneurship & Skilling",
+      "conditional": false,
+      "query": "TNS India Foundation",
+      "aliases": [
+        "TNS India Foundation",
+        "TNSIF"
+      ],
+      "careers_url": "https://www.tnsindiafoundation.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 323,
+      "id": "skill-council-for-green-jobs",
+      "name": "Skill Council for Green Jobs",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Sector Skill Council, Green Skilling & NSDC Ecosystem",
+      "conditional": false,
+      "query": "Skill Council for Green Jobs",
+      "aliases": [
+        "Skill Council for Green Jobs",
+        "SCGJ"
+      ],
+      "careers_url": "https://sscgj.in/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 324,
+      "id": "head-held-high-foundation",
+      "name": "Head Held High Foundation",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Rural Youth Transformation, Skilling & Enterprises",
+      "conditional": false,
+      "query": "Head Held High Foundation",
+      "aliases": [
+        "Head Held High Foundation",
+        "Head Held High"
+      ],
+      "careers_url": "https://head-held-high.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 325,
+      "id": "yuva-unstoppable",
+      "name": "Yuva Unstoppable",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "CSR Partnerships, School Infrastructure & Youth",
+      "conditional": false,
+      "query": "Yuva Unstoppable",
+      "aliases": [
+        "Yuva Unstoppable"
+      ],
+      "careers_url": "https://yuvaunstoppable.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 326,
+      "id": "american-india-foundation",
+      "name": "American India Foundation (AIF)",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Livelihoods, Public Health, Education & Gov Partnerships",
+      "conditional": false,
+      "query": "American India Foundation (AIF)",
+      "aliases": [
+        "American India Foundation",
+        "American India Foundation (AIF)",
+        "AIF India"
+      ],
+      "careers_url": "https://aif.org/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 327,
+      "id": "convegenius",
+      "name": "ConveGenius",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "AI EdTech, GovTech & State Education PMUs",
+      "conditional": false,
+      "query": "ConveGenius",
+      "aliases": [
+        "ConveGenius",
+        "ConveGenius.AI"
+      ],
+      "careers_url": "https://convegenius.com/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 328,
+      "id": "rocket-learning",
+      "name": "Rocket Learning",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Early Childhood EdTech & State Anganwadi Systems",
+      "conditional": false,
+      "query": "Rocket Learning",
+      "aliases": [
+        "Rocket Learning"
+      ],
+      "careers_url": "https://rocketlearning.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 329,
+      "id": "madhi-foundation",
+      "name": "Madhi Foundation",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Public Education Reform & State Government PMUs",
+      "conditional": false,
+      "query": "Madhi Foundation",
+      "aliases": [
+        "Madhi Foundation"
+      ],
+      "careers_url": "https://www.madhifoundation.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 330,
+      "id": "leadership-for-equity",
+      "name": "Leadership for Equity",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Education Systems Strengthening & State PMUs",
+      "conditional": false,
+      "query": "Leadership for Equity",
+      "aliases": [
+        "Leadership for Equity",
+        "LFE"
+      ],
+      "careers_url": "https://www.leadershipforequity.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 331,
+      "id": "peepul-india",
+      "name": "Peepul",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Public School System Reform & Teacher Capacity Building",
+      "conditional": false,
+      "query": "Peepul",
+      "aliases": [
+        "Peepul",
+        "Peepul India"
+      ],
+      "careers_url": "https://peepulindia.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 332,
+      "id": "language-and-learning-foundation",
+      "name": "Language and Learning Foundation",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Foundational Literacy & State Education Systems",
+      "conditional": false,
+      "query": "Language and Learning Foundation",
+      "aliases": [
+        "Language and Learning Foundation",
+        "LLF India"
+      ],
+      "careers_url": "https://languageandlearningfoundation.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 333,
+      "id": "stir-education",
+      "name": "STiR Education",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Teacher Motivation & Government Education Systems",
+      "conditional": false,
+      "query": "STiR Education",
+      "aliases": [
+        "STiR Education"
+      ],
+      "careers_url": "https://stireducation.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 334,
+      "id": "shikshalokam",
+      "name": "ShikshaLokam",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Education Leadership & Digital Public Infrastructure",
+      "conditional": false,
+      "query": "ShikshaLokam",
+      "aliases": [
+        "ShikshaLokam"
+      ],
+      "careers_url": "https://shikshalokam.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 335,
+      "id": "kaivalya-education-foundation",
+      "name": "Kaivalya Education Foundation",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Public Education System Transformation & Fellowships",
+      "conditional": false,
+      "query": "Kaivalya Education Foundation",
+      "aliases": [
+        "Kaivalya Education Foundation",
+        "KEF"
+      ],
+      "careers_url": "https://kefindia.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 336,
+      "id": "akanksha-foundation",
+      "name": "The Akanksha Foundation",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Public-Private Schools & Education Leadership",
+      "conditional": false,
+      "query": "The Akanksha Foundation",
+      "aliases": [
+        "The Akanksha Foundation",
+        "Akanksha Foundation"
+      ],
+      "careers_url": "https://www.akanksha.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 337,
+      "id": "avanti-fellows",
+      "name": "Avanti Fellows",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "STEM Public Education & State Gov Partnerships",
+      "conditional": false,
+      "query": "Avanti Fellows",
+      "aliases": [
+        "Avanti Fellows"
+      ],
+      "careers_url": "https://www.avantifellows.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 338,
+      "id": "dream-a-dream",
+      "name": "Dream a Dream",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Life Skills Education & Policy Integration",
+      "conditional": false,
+      "query": "Dream a Dream",
+      "aliases": [
+        "Dream a Dream"
+      ],
+      "careers_url": "https://dreamadream.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 339,
+      "id": "mantra4change",
+      "name": "Mantra4Change",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "School Transformation & Public Education Ecosystems",
+      "conditional": false,
+      "query": "Mantra4Change",
+      "aliases": [
+        "Mantra4Change",
+        "Mantra Social Services"
+      ],
+      "careers_url": "https://mantra4change.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 340,
+      "id": "meghshala",
+      "name": "Meghshala",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "EdTech for Teachers & Government School Partnerships",
+      "conditional": false,
+      "query": "Meghshala",
+      "aliases": [
+        "Meghshala",
+        "Meghshala Trust"
+      ],
+      "careers_url": "https://meghshala.online/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 341,
+      "id": "simple-education-foundation",
+      "name": "Simple Education Foundation",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Systemic Education Reform & State Collaborations",
+      "conditional": false,
+      "query": "Simple Education Foundation",
+      "aliases": [
+        "Simple Education Foundation"
+      ],
+      "careers_url": "https://www.simpleeducationfoundation.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 342,
+      "id": "egov-foundation",
+      "name": "eGov Foundation",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Digital Public Infrastructure (DPI) & Civic Governance",
+      "conditional": false,
+      "query": "eGov Foundation",
+      "aliases": [
+        "eGov Foundation",
+        "eGovernments Foundation"
+      ],
+      "careers_url": "https://egov.org.in/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 343,
+      "id": "civicdatalab",
+      "name": "CivicDataLab",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Open Data, GovTech & Public Finance Research",
+      "conditional": false,
+      "query": "CivicDataLab",
+      "aliases": [
+        "CivicDataLab"
+      ],
+      "careers_url": "https://civicdatalab.in/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 344,
+      "id": "reap-benefit",
+      "name": "Reap Benefit",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Civic Participation, Youth Leadership & Solve Ninja",
+      "conditional": false,
+      "query": "Reap Benefit",
+      "aliases": [
+        "Reap Benefit"
+      ],
+      "careers_url": "https://reapbenefit.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 345,
+      "id": "selco-foundation",
+      "name": "SELCO Foundation",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Decentralized Renewable Energy, Livelihoods & Health",
+      "conditional": false,
+      "query": "SELCO Foundation",
+      "aliases": [
+        "SELCO Foundation",
+        "SELCO India"
+      ],
+      "careers_url": "https://selcofoundation.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 346,
+      "id": "barefoot-college",
+      "name": "Barefoot College International",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Rural Women Solar Engineers & Community Livelihoods",
+      "conditional": false,
+      "query": "Barefoot College International",
+      "aliases": [
+        "Barefoot College International",
+        "Barefoot College"
+      ],
+      "careers_url": "https://www.barefootcollege.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 347,
+      "id": "cee-india",
+      "name": "Centre for Environment Education (CEE)",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Environmental Education, Climate Policy & Sustainability",
+      "conditional": false,
+      "query": "Centre for Environment Education (CEE)",
+      "aliases": [
+        "Centre for Environment Education",
+        "Centre for Environment Education (CEE)",
+        "CEE India"
+      ],
+      "careers_url": "https://www.ceeindia.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 348,
+      "id": "atree",
+      "name": "ATREE (Ashoka Trust for Research in Ecology and the Environment)",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Ecology, Climate & Rural Livelihoods Research",
+      "conditional": false,
+      "query": "ATREE (Ashoka Trust for Research in Ecology and the Environment)",
+      "aliases": [
+        "ATREE",
+        "Ashoka Trust for Research in Ecology and the Environment"
+      ],
+      "careers_url": "https://www.atree.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 349,
+      "id": "ashoka-india",
+      "name": "Ashoka India",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Social Entrepreneurship Fellowship & Systems Change",
+      "conditional": false,
+      "query": "Ashoka India",
+      "aliases": [
+        "Ashoka India",
+        "Ashoka Innovators for the Public"
+      ],
+      "careers_url": "https://www.ashoka.org/en-in",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 350,
+      "id": "goodera",
+      "name": "Goodera",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Corporate Volunteering, CSR & Social Impact Platform",
+      "conditional": false,
+      "query": "Goodera",
+      "aliases": [
+        "Goodera"
+      ],
+      "careers_url": "https://www.goodera.com/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 351,
+      "id": "samhita-social-ventures",
+      "name": "Samhita Social Ventures",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "CSR Advisory, Collective Action & Social Impact",
+      "conditional": false,
+      "query": "Samhita Social Ventures",
+      "aliases": [
+        "Samhita Social Ventures",
+        "Samhita",
+        "Collective Good Foundation"
+      ],
+      "careers_url": "https://www.samhita.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 352,
+      "id": "csrbox",
+      "name": "CSRBOX",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "CSR Intelligence, Impact Assessment & Partnerships",
+      "conditional": false,
+      "query": "CSRBOX",
+      "aliases": [
+        "CSRBOX",
+        "NGOBOX",
+        "One Purpos"
+      ],
+      "careers_url": "https://csrbox.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 353,
+      "id": "nusocia",
+      "name": "NuSocia",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "ESG, CSR Strategy & Social Impact Assessment",
+      "conditional": false,
+      "query": "NuSocia",
+      "aliases": [
+        "NuSocia"
+      ],
+      "careers_url": "https://nusocia.com/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 354,
+      "id": "atma-india",
+      "name": "Atma",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "NGO Capacity Building & Education Accelerator",
+      "conditional": false,
+      "query": "Atma NGO India",
+      "aliases": [
+        "Atma",
+        "Atma Education",
+        "Atma India"
+      ],
+      "careers_url": "https://atma.org.in/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 355,
+      "id": "ilss",
+      "name": "India Leaders for Social Sector (ILSS)",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Social Sector Leadership & Capacity Building",
+      "conditional": false,
+      "query": "India Leaders for Social Sector (ILSS)",
+      "aliases": [
+        "India Leaders for Social Sector",
+        "ILSS"
+      ],
+      "careers_url": "https://indialeadersforsocialsector.com/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 356,
+      "id": "prs-legislative-research",
+      "name": "PRS Legislative Research",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Legislative Policy Research & Governance",
+      "conditional": false,
+      "query": "PRS Legislative Research",
+      "aliases": [
+        "PRS Legislative Research"
+      ],
+      "careers_url": "https://prsindia.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 357,
+      "id": "vidhi-centre-for-legal-policy",
+      "name": "Vidhi Centre for Legal Policy",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Legal Policy Research & Government Advisory",
+      "conditional": false,
+      "query": "Vidhi Centre for Legal Policy",
+      "aliases": [
+        "Vidhi Centre for Legal Policy",
+        "Vidhi"
+      ],
+      "careers_url": "https://vidhilegalpolicy.in/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 358,
+      "id": "takshashila-institution",
+      "name": "The Takshashila Institution",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Public Policy Think Tank & Governance Education",
+      "conditional": false,
+      "query": "The Takshashila Institution",
+      "aliases": [
+        "The Takshashila Institution",
+        "Takshashila Institution"
+      ],
+      "careers_url": "https://takshashila.org.in/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 359,
+      "id": "safe-water-network",
+      "name": "Safe Water Network India",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Community Water Enterprises, WASH & Women Operators",
+      "conditional": false,
+      "query": "Safe Water Network India",
+      "aliases": [
+        "Safe Water Network India",
+        "Safe Water Network"
+      ],
+      "careers_url": "https://www.safewaternetwork.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 360,
+      "id": "hasiru-dala",
+      "name": "Hasiru Dala",
+      "category": "foundations_impact_startups",
+      "tier": "T2-FOUNDATION",
+      "focus": "Waste Pickers' Livelihoods, Circular Economy & Advocacy",
+      "conditional": false,
+      "query": "Hasiru Dala",
+      "aliases": [
+        "Hasiru Dala",
+        "Hasiru Dala Innovations"
+      ],
+      "careers_url": "https://hasirudala.in/",
       "ats": null,
       "same_as": null,
       "points": null,
