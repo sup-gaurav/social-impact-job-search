@@ -740,6 +740,471 @@
     },
     {
       "n": 37,
+      "id": "guidehouse",
+      "name": "Guidehouse",
+      "category": "big4_mbb_consulting",
+      "tier": "T1-PREMIER",
+      "focus": "Public Sector, Healthcare & Sustainability Consulting",
+      "conditional": false,
+      "query": "Guidehouse",
+      "aliases": [
+        "Guidehouse",
+        "Guidehouse India"
+      ],
+      "careers_url": "https://guidehouse.com/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 38,
+      "id": "fti-consulting",
+      "name": "FTI Consulting",
+      "category": "big4_mbb_consulting",
+      "tier": "T1-PREMIER",
+      "focus": "Public Affairs, Strategic Comms & Advisory",
+      "conditional": false,
+      "query": "FTI Consulting",
+      "aliases": [
+        "FTI Consulting",
+        "FTI Consulting India"
+      ],
+      "careers_url": "https://www.fticonsulting.com/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 39,
+      "id": "korn-ferry",
+      "name": "Korn Ferry",
+      "category": "big4_mbb_consulting",
+      "tier": "T1-PREMIER",
+      "focus": "Org Transformation & Public Sector Leadership",
+      "conditional": false,
+      "query": "Korn Ferry",
+      "aliases": [
+        "Korn Ferry",
+        "Korn Ferry India"
+      ],
+      "careers_url": "https://careers.kornferry.com/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 40,
+      "id": "wtw",
+      "name": "WTW (Willis Towers Watson)",
+      "category": "big4_mbb_consulting",
+      "tier": "T1-PREMIER",
+      "focus": "People Advisory, Org Change & Benefits",
+      "conditional": false,
+      "query": "Willis Towers Watson India",
+      "aliases": [
+        "WTW",
+        "Willis Towers Watson",
+        "Willis Towers Watson India"
+      ],
+      "careers_url": "https://careers.wtwco.com/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 41,
+      "id": "forvis-mazars",
+      "name": "Forvis Mazars",
+      "category": "big4_mbb_consulting",
+      "tier": "T1-PREMIER",
+      "focus": "Global Assurance & Public Sector Advisory",
+      "conditional": false,
+      "query": "Forvis Mazars",
+      "aliases": [
+        "Forvis Mazars",
+        "Forvis Mazars in India",
+        "Mazars India",
+        "Mazars"
+      ],
+      "careers_url": "https://www.forvismazars.com/in/en/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 42,
+      "id": "publicis-sapient",
+      "name": "Publicis Sapient",
+      "category": "big4_mbb_consulting",
+      "tier": "T1-PREMIER",
+      "focus": "Digital Public Transformation Consulting",
+      "conditional": false,
+      "query": "Publicis Sapient",
+      "aliases": [
+        "Publicis Sapient",
+        "Sapient"
+      ],
+      "careers_url": "https://careers.publicissapient.com/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 43,
+      "id": "zs-associates",
+      "name": "ZS Associates",
+      "category": "big4_mbb_consulting",
+      "tier": "T1-PREMIER",
+      "focus": "Healthcare & Life Sciences Advisory",
+      "conditional": false,
+      "query": "ZS Associates",
+      "aliases": [
+        "ZS Associates",
+        "ZS",
+        "ZS India"
+      ],
+      "careers_url": "https://www.zs.com/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 44,
+      "id": "simon-kucher",
+      "name": "Simon-Kucher",
+      "category": "big4_mbb_consulting",
+      "tier": "T1-PREMIER",
+      "focus": "Global Strategy Consulting",
+      "conditional": false,
+      "query": "Simon-Kucher",
+      "aliases": [
+        "Simon-Kucher",
+        "Simon-Kucher & Partners"
+      ],
+      "careers_url": "https://www.simon-kucher.com/en/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 45,
+      "id": "baringa",
+      "name": "Baringa",
+      "category": "big4_mbb_consulting",
+      "tier": "T1-PREMIER",
+      "focus": "Energy, Climate, Public Sector & Sustainability Consulting",
+      "conditional": false,
+      "query": "Baringa",
+      "aliases": [
+        "Baringa",
+        "Baringa Partners"
+      ],
+      "careers_url": "https://www.baringa.com/en/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 46,
+      "id": "erm",
+      "name": "ERM (Environmental Resources Management)",
+      "category": "big4_mbb_consulting",
+      "tier": "T1-PREMIER",
+      "focus": "Sustainability, Climate & Social Impact Consulting",
+      "conditional": false,
+      "query": "ERM India",
+      "aliases": [
+        "ERM",
+        "Environmental Resources Management",
+        "ERM India"
+      ],
+      "careers_url": "https://www.erm.com/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 47,
+      "id": "rti-international",
+      "name": "RTI International",
+      "category": "big4_mbb_consulting",
+      "tier": "T1-DEV",
+      "focus": "Global Policy Research, Health & Governance",
+      "conditional": false,
+      "query": "RTI International",
+      "aliases": [
+        "RTI International",
+        "RTI International India"
+      ],
+      "careers_url": "https://www.rti.org/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 48,
+      "id": "dai-global",
+      "name": "DAI",
+      "category": "big4_mbb_consulting",
+      "tier": "T1-DEV",
+      "focus": "International Development & Governance Advisory",
+      "conditional": false,
+      "query": "DAI",
+      "aliases": [
+        "DAI",
+        "DAI Global"
+      ],
+      "careers_url": "https://www.dai.com/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 49,
+      "id": "chemonics",
+      "name": "Chemonics International",
+      "category": "big4_mbb_consulting",
+      "tier": "T1-DEV",
+      "focus": "Global Health, Livelihoods & Governance",
+      "conditional": false,
+      "query": "Chemonics International",
+      "aliases": [
+        "Chemonics",
+        "Chemonics International"
+      ],
+      "careers_url": "https://chemonics.com/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 50,
+      "id": "tetra-tech",
+      "name": "Tetra Tech",
+      "category": "big4_mbb_consulting",
+      "tier": "T1-DEV",
+      "focus": "Climate, Water & Governance Advisory",
+      "conditional": false,
+      "query": "Tetra Tech",
+      "aliases": [
+        "Tetra Tech",
+        "Tetra Tech India",
+        "Tetra Tech International Development"
+      ],
+      "careers_url": "https://www.tetratech.com/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 51,
+      "id": "mott-macdonald",
+      "name": "Mott MacDonald",
+      "category": "big4_mbb_consulting",
+      "tier": "T1-DEV",
+      "focus": "Infrastructure, Health & Education PMUs",
+      "conditional": false,
+      "query": "Mott MacDonald",
+      "aliases": [
+        "Mott MacDonald",
+        "Mott MacDonald India"
+      ],
+      "careers_url": "https://www.mottmac.com/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 52,
+      "id": "aecom",
+      "name": "AECOM",
+      "category": "big4_mbb_consulting",
+      "tier": "T1-DEV",
+      "focus": "Urban/Infrastructure PMUs & Sustainability Advisory",
+      "conditional": false,
+      "query": "AECOM",
+      "aliases": [
+        "AECOM",
+        "AECOM India"
+      ],
+      "careers_url": "https://aecom.com/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 53,
+      "id": "arup",
+      "name": "Arup",
+      "category": "big4_mbb_consulting",
+      "tier": "T1-DEV",
+      "focus": "Urban Resilience, Climate & Sustainable Development",
+      "conditional": false,
+      "query": "Arup",
+      "aliases": [
+        "Arup",
+        "Arup India"
+      ],
+      "careers_url": "https://www.arup.com/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 54,
+      "id": "icf",
+      "name": "ICF",
+      "category": "big4_mbb_consulting",
+      "tier": "T1-DEV",
+      "focus": "Public Health, Climate, Gov Advisory & MEL",
+      "conditional": false,
+      "query": "ICF",
+      "aliases": [
+        "ICF",
+        "ICF International",
+        "ICF Consulting India"
+      ],
+      "careers_url": "https://careers.icf.com/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 55,
+      "id": "mathematica",
+      "name": "Mathematica",
+      "category": "big4_mbb_consulting",
+      "tier": "T1-DEV",
+      "focus": "Policy Research, MEL & Evidence Advisory",
+      "conditional": false,
+      "query": "Mathematica",
+      "aliases": [
+        "Mathematica",
+        "Mathematica Policy Research"
+      ],
+      "careers_url": "https://www.mathematica.org/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 56,
+      "id": "fsg",
+      "name": "FSG",
+      "category": "big4_mbb_consulting",
+      "tier": "T1-DEV",
+      "focus": "Global Social Impact Strategy Consulting",
+      "conditional": false,
+      "query": "FSG",
+      "aliases": [
+        "FSG",
+        "FSG Social Impact Advisors"
+      ],
+      "careers_url": "https://www.fsg.org/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 57,
+      "id": "technopolis-group",
+      "name": "Technopolis Group",
+      "category": "big4_mbb_consulting",
+      "tier": "T1-DEV",
+      "focus": "Innovation, Science & Public Policy Consulting",
+      "conditional": false,
+      "query": "Technopolis Group",
+      "aliases": [
+        "Technopolis Group",
+        "Technopolis"
+      ],
+      "careers_url": "https://www.technopolis-group.com/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 58,
+      "id": "ecorys",
+      "name": "Ecorys",
+      "category": "big4_mbb_consulting",
+      "tier": "T1-DEV",
+      "focus": "Economic/Social Policy Research & PMUs",
+      "conditional": false,
+      "query": "Ecorys",
+      "aliases": [
+        "Ecorys",
+        "Ecorys India"
+      ],
+      "careers_url": "https://www.ecorys.com/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 59,
+      "id": "niras",
+      "name": "NIRAS",
+      "category": "big4_mbb_consulting",
+      "tier": "T1-DEV",
+      "focus": "Global Development, Climate & Governance",
+      "conditional": false,
+      "query": "NIRAS",
+      "aliases": [
+        "NIRAS",
+        "NIRAS International Consulting"
+      ],
+      "careers_url": "https://www.niras.com/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 60,
+      "id": "verian",
+      "name": "Verian",
+      "category": "big4_mbb_consulting",
+      "tier": "T1-DEV",
+      "focus": "Public Policy & Government Social Research",
+      "conditional": false,
+      "query": "Verian",
+      "aliases": [
+        "Verian",
+        "Verian Group",
+        "Kantar Public",
+        "Kantar Public India"
+      ],
+      "careers_url": "https://veriangroup.com/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 61,
       "id": "tcs",
       "name": "Tata Consultancy Services",
       "category": "premier_mncs_india",
@@ -758,7 +1223,7 @@
       "note": ""
     },
     {
-      "n": 38,
+      "n": 62,
       "id": "infosys",
       "name": "Infosys",
       "category": "premier_mncs_india",
@@ -777,7 +1242,7 @@
       "note": ""
     },
     {
-      "n": 39,
+      "n": 63,
       "id": "wipro",
       "name": "Wipro",
       "category": "premier_mncs_india",
@@ -796,7 +1261,7 @@
       "note": ""
     },
     {
-      "n": 40,
+      "n": 64,
       "id": "cognizant",
       "name": "Cognizant",
       "category": "premier_mncs_india",
@@ -815,7 +1280,7 @@
       "note": ""
     },
     {
-      "n": 41,
+      "n": 65,
       "id": "hcltech",
       "name": "HCLTech",
       "category": "premier_mncs_india",
@@ -834,7 +1299,7 @@
       "note": ""
     },
     {
-      "n": 42,
+      "n": 66,
       "id": "google-india",
       "name": "Google India",
       "category": "premier_mncs_india",
@@ -853,7 +1318,7 @@
       "note": ""
     },
     {
-      "n": 43,
+      "n": 67,
       "id": "microsoft-india",
       "name": "Microsoft India",
       "category": "premier_mncs_india",
@@ -872,7 +1337,7 @@
       "note": ""
     },
     {
-      "n": 44,
+      "n": 68,
       "id": "amazon-india",
       "name": "Amazon India",
       "category": "premier_mncs_india",
@@ -891,7 +1356,7 @@
       "note": ""
     },
     {
-      "n": 45,
+      "n": 69,
       "id": "meta-india",
       "name": "Meta India",
       "category": "premier_mncs_india",
@@ -910,7 +1375,7 @@
       "note": ""
     },
     {
-      "n": 46,
+      "n": 70,
       "id": "mastercard",
       "name": "Mastercard",
       "category": "premier_mncs_india",
@@ -935,7 +1400,7 @@
       "note": ""
     },
     {
-      "n": 47,
+      "n": 71,
       "id": "visa-india",
       "name": "Visa",
       "category": "premier_mncs_india",
@@ -954,7 +1419,7 @@
       "note": ""
     },
     {
-      "n": 48,
+      "n": 72,
       "id": "jpmorgan-chase",
       "name": "JPMorganChase",
       "category": "premier_mncs_india",
@@ -975,7 +1440,7 @@
       "note": ""
     },
     {
-      "n": 49,
+      "n": 73,
       "id": "citi-india",
       "name": "Citi India",
       "category": "premier_mncs_india",
@@ -996,7 +1461,7 @@
       "note": ""
     },
     {
-      "n": 50,
+      "n": 74,
       "id": "hsbc-india",
       "name": "HSBC India",
       "category": "premier_mncs_india",
@@ -1015,7 +1480,7 @@
       "note": ""
     },
     {
-      "n": 51,
+      "n": 75,
       "id": "standard-chartered",
       "name": "Standard Chartered",
       "category": "premier_mncs_india",
@@ -1034,7 +1499,7 @@
       "note": ""
     },
     {
-      "n": 52,
+      "n": 76,
       "id": "barclays-india",
       "name": "Barclays India",
       "category": "premier_mncs_india",
@@ -1053,7 +1518,7 @@
       "note": ""
     },
     {
-      "n": 53,
+      "n": 77,
       "id": "shell-india",
       "name": "Shell India",
       "category": "premier_mncs_india",
@@ -1072,7 +1537,7 @@
       "note": ""
     },
     {
-      "n": 54,
+      "n": 78,
       "id": "siemens-india",
       "name": "Siemens India",
       "category": "premier_mncs_india",
@@ -1091,7 +1556,7 @@
       "note": ""
     },
     {
-      "n": 55,
+      "n": 79,
       "id": "schneider-electric",
       "name": "Schneider Electric India",
       "category": "premier_mncs_india",
@@ -1110,7 +1575,7 @@
       "note": ""
     },
     {
-      "n": 56,
+      "n": 80,
       "id": "hindustan-unilever",
       "name": "Hindustan Unilever (HUL)",
       "category": "premier_mncs_india",
@@ -1131,7 +1596,7 @@
       "note": ""
     },
     {
-      "n": 57,
+      "n": 81,
       "id": "nestle-india",
       "name": "Nestlé India",
       "category": "premier_mncs_india",
@@ -1151,7 +1616,7 @@
       "note": ""
     },
     {
-      "n": 58,
+      "n": 82,
       "id": "coca-cola-india",
       "name": "Coca-Cola India",
       "category": "premier_mncs_india",
@@ -1170,7 +1635,7 @@
       "note": ""
     },
     {
-      "n": 59,
+      "n": 83,
       "id": "pepsico-india",
       "name": "PepsiCo India",
       "category": "premier_mncs_india",
@@ -1189,7 +1654,7 @@
       "note": ""
     },
     {
-      "n": 60,
+      "n": 84,
       "id": "bosch-india",
       "name": "Bosch India",
       "category": "premier_mncs_india",
@@ -1208,7 +1673,433 @@
       "note": ""
     },
     {
-      "n": 61,
+      "n": 85,
+      "id": "apple-india",
+      "name": "Apple India",
+      "category": "premier_mncs_india",
+      "tier": "T1-MNC",
+      "focus": "Public Policy, Gov Affairs, Education & Sustainability",
+      "conditional": false,
+      "query": "Apple India",
+      "aliases": [
+        "Apple",
+        "Apple India"
+      ],
+      "careers_url": "https://www.apple.com/careers/in/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 86,
+      "id": "cisco-india",
+      "name": "Cisco India",
+      "category": "premier_mncs_india",
+      "tier": "T1-MNC",
+      "focus": "CSR, Gov Affairs, Skilling & Social Impact",
+      "conditional": false,
+      "query": "Cisco India",
+      "aliases": [
+        "Cisco",
+        "Cisco Systems",
+        "Cisco India"
+      ],
+      "careers_url": "https://jobs.cisco.com/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 87,
+      "id": "adobe-india",
+      "name": "Adobe India",
+      "category": "premier_mncs_india",
+      "tier": "T1-MNC",
+      "focus": "Public Policy, CSR, Education & Sustainability",
+      "conditional": false,
+      "query": "Adobe India",
+      "aliases": [
+        "Adobe",
+        "Adobe India"
+      ],
+      "careers_url": "https://www.adobe.com/careers.html",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 88,
+      "id": "intel-india",
+      "name": "Intel India",
+      "category": "premier_mncs_india",
+      "tier": "T1-MNC",
+      "focus": "Public Policy, Skilling, AI Education & CSR",
+      "conditional": false,
+      "query": "Intel India",
+      "aliases": [
+        "Intel",
+        "Intel Corporation",
+        "Intel India"
+      ],
+      "careers_url": "https://jobs.intel.com/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 89,
+      "id": "qualcomm-india",
+      "name": "Qualcomm India",
+      "category": "premier_mncs_india",
+      "tier": "T1-MNC",
+      "focus": "Gov Affairs, Wireless Reach & CSR",
+      "conditional": false,
+      "query": "Qualcomm India",
+      "aliases": [
+        "Qualcomm",
+        "Qualcomm India"
+      ],
+      "careers_url": "https://www.qualcomm.com/company/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 90,
+      "id": "uber-india",
+      "name": "Uber India",
+      "category": "premier_mncs_india",
+      "tier": "T1-MNC",
+      "focus": "Public Policy, Gov Relations & Social Impact",
+      "conditional": false,
+      "query": "Uber India",
+      "aliases": [
+        "Uber",
+        "Uber India"
+      ],
+      "careers_url": "https://www.uber.com/in/en/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 91,
+      "id": "goldman-sachs",
+      "name": "Goldman Sachs India",
+      "category": "premier_mncs_india",
+      "tier": "T1-MNC",
+      "focus": "Philanthropy, Sustainability & Social Impact",
+      "conditional": false,
+      "query": "Goldman Sachs India",
+      "aliases": [
+        "Goldman Sachs",
+        "Goldman Sachs India"
+      ],
+      "careers_url": "https://www.goldmansachs.com/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 92,
+      "id": "morgan-stanley",
+      "name": "Morgan Stanley India",
+      "category": "premier_mncs_india",
+      "tier": "T1-MNC",
+      "focus": "Sustainability, Philanthropy & CSR",
+      "conditional": false,
+      "query": "Morgan Stanley India",
+      "aliases": [
+        "Morgan Stanley",
+        "Morgan Stanley India"
+      ],
+      "careers_url": "https://www.morganstanley.com/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 93,
+      "id": "bank-of-america",
+      "name": "Bank of America India",
+      "category": "premier_mncs_india",
+      "tier": "T1-MNC",
+      "focus": "ESG, Community Impact & CSR",
+      "conditional": false,
+      "query": "Bank of America India",
+      "aliases": [
+        "Bank of America",
+        "Bank of America India",
+        "BofA"
+      ],
+      "careers_url": "https://careers.bankofamerica.com/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 94,
+      "id": "deutsche-bank",
+      "name": "Deutsche Bank India",
+      "category": "premier_mncs_india",
+      "tier": "T1-MNC",
+      "focus": "CSR, Sustainability & Public Affairs",
+      "conditional": false,
+      "query": "Deutsche Bank India",
+      "aliases": [
+        "Deutsche Bank",
+        "Deutsche Bank India"
+      ],
+      "careers_url": "https://careers.db.com/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 95,
+      "id": "american-express",
+      "name": "American Express India",
+      "category": "premier_mncs_india",
+      "tier": "T1-MNC",
+      "focus": "Corporate Affairs, Sustainability & CSR",
+      "conditional": false,
+      "query": "American Express India",
+      "aliases": [
+        "American Express",
+        "American Express India",
+        "Amex"
+      ],
+      "careers_url": "https://www.americanexpress.com/en-us/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 96,
+      "id": "paypal-india",
+      "name": "PayPal India",
+      "category": "premier_mncs_india",
+      "tier": "T1-MNC",
+      "focus": "Public Policy, Financial Inclusion & Social Impact",
+      "conditional": false,
+      "query": "PayPal India",
+      "aliases": [
+        "PayPal",
+        "PayPal India"
+      ],
+      "careers_url": "https://careers.pypl.com/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 97,
+      "id": "johnson-and-johnson",
+      "name": "Johnson & Johnson India",
+      "category": "premier_mncs_india",
+      "tier": "T1-MNC",
+      "focus": "Global Public Health, Gov Affairs & CSR",
+      "conditional": false,
+      "query": "Johnson & Johnson India",
+      "aliases": [
+        "Johnson & Johnson",
+        "Johnson & Johnson India",
+        "J&J"
+      ],
+      "careers_url": "https://jobs.jnj.com/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 98,
+      "id": "novartis-india",
+      "name": "Novartis India",
+      "category": "premier_mncs_india",
+      "tier": "T1-MNC",
+      "focus": "Public Affairs, Health Systems & CSR",
+      "conditional": false,
+      "query": "Novartis India",
+      "aliases": [
+        "Novartis",
+        "Novartis India"
+      ],
+      "careers_url": "https://www.novartis.com/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 99,
+      "id": "pfizer-india",
+      "name": "Pfizer India",
+      "category": "premier_mncs_india",
+      "tier": "T1-MNC",
+      "focus": "Public Health, Policy & Corporate Affairs",
+      "conditional": false,
+      "query": "Pfizer India",
+      "aliases": [
+        "Pfizer",
+        "Pfizer India"
+      ],
+      "careers_url": "https://www.pfizer.com/about/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 100,
+      "id": "astrazeneca-india",
+      "name": "AstraZeneca India",
+      "category": "premier_mncs_india",
+      "tier": "T1-MNC",
+      "focus": "Health Equity, Public Policy & Sustainability",
+      "conditional": false,
+      "query": "AstraZeneca India",
+      "aliases": [
+        "AstraZeneca",
+        "AstraZeneca India"
+      ],
+      "careers_url": "https://careers.astrazeneca.com/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 101,
+      "id": "roche-india",
+      "name": "Roche India",
+      "category": "premier_mncs_india",
+      "tier": "T1-MNC",
+      "focus": "Health Systems, Public Affairs & CSR",
+      "conditional": false,
+      "query": "Roche India",
+      "aliases": [
+        "Roche",
+        "Roche India"
+      ],
+      "careers_url": "https://careers.roche.com/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 102,
+      "id": "gsk-india",
+      "name": "GSK India",
+      "category": "premier_mncs_india",
+      "tier": "T1-MNC",
+      "focus": "Global Health, Gov Affairs & CSR",
+      "conditional": false,
+      "query": "GSK India",
+      "aliases": [
+        "GSK",
+        "GSK India",
+        "GlaxoSmithKline"
+      ],
+      "careers_url": "https://www.gsk.com/en-gb/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 103,
+      "id": "sanofi-india",
+      "name": "Sanofi India",
+      "category": "premier_mncs_india",
+      "tier": "T1-MNC",
+      "focus": "Public Health, Policy & Social Impact",
+      "conditional": false,
+      "query": "Sanofi India",
+      "aliases": [
+        "Sanofi",
+        "Sanofi India"
+      ],
+      "careers_url": "https://www.sanofi.com/en/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 104,
+      "id": "philips-india",
+      "name": "Philips India",
+      "category": "premier_mncs_india",
+      "tier": "T1-MNC",
+      "focus": "Primary Healthcare, Gov Affairs & Sustainability",
+      "conditional": false,
+      "query": "Philips India",
+      "aliases": [
+        "Philips",
+        "Philips India"
+      ],
+      "careers_url": "https://www.careers.philips.com/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 105,
+      "id": "reckitt-india",
+      "name": "Reckitt India",
+      "category": "premier_mncs_india",
+      "tier": "T1-MNC",
+      "focus": "WASH, Public Health, Purpose & CSR",
+      "conditional": false,
+      "query": "Reckitt India",
+      "aliases": [
+        "Reckitt",
+        "Reckitt India",
+        "Reckitt Benckiser"
+      ],
+      "careers_url": "https://careers.reckitt.com/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 106,
+      "id": "bp-india",
+      "name": "BP India",
+      "category": "premier_mncs_india",
+      "tier": "T1-MNC",
+      "focus": "Energy Transition, Sustainability & Social Investment",
+      "conditional": false,
+      "query": "BP India",
+      "aliases": [
+        "bp",
+        "BP India",
+        "British Petroleum India"
+      ],
+      "careers_url": "https://www.bp.com/en/global/corporate/careers.html",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 107,
       "id": "world-bank-group",
       "name": "World Bank Group",
       "category": "multilaterals_un",
@@ -1229,7 +2120,7 @@
       "note": ""
     },
     {
-      "n": 62,
+      "n": 108,
       "id": "asian-development-bank",
       "name": "Asian Development Bank",
       "category": "multilaterals_un",
@@ -1248,7 +2139,7 @@
       "note": ""
     },
     {
-      "n": 63,
+      "n": 109,
       "id": "undp",
       "name": "UNDP",
       "category": "multilaterals_un",
@@ -1267,7 +2158,7 @@
       "note": ""
     },
     {
-      "n": 64,
+      "n": 110,
       "id": "unicef",
       "name": "UNICEF",
       "category": "multilaterals_un",
@@ -1286,7 +2177,7 @@
       "note": ""
     },
     {
-      "n": 65,
+      "n": 111,
       "id": "unfpa",
       "name": "UNFPA",
       "category": "multilaterals_un",
@@ -1305,7 +2196,7 @@
       "note": ""
     },
     {
-      "n": 66,
+      "n": 112,
       "id": "un-women",
       "name": "UN Women",
       "category": "multilaterals_un",
@@ -1324,7 +2215,7 @@
       "note": ""
     },
     {
-      "n": 67,
+      "n": 113,
       "id": "world-health-organization",
       "name": "World Health Organization",
       "category": "multilaterals_un",
@@ -1344,7 +2235,7 @@
       "note": ""
     },
     {
-      "n": 68,
+      "n": 114,
       "id": "international-labour-organization",
       "name": "International Labour Organization",
       "category": "multilaterals_un",
@@ -1363,7 +2254,7 @@
       "note": ""
     },
     {
-      "n": 69,
+      "n": 115,
       "id": "unesco",
       "name": "UNESCO",
       "category": "multilaterals_un",
@@ -1382,7 +2273,7 @@
       "note": ""
     },
     {
-      "n": 70,
+      "n": 116,
       "id": "world-food-programme",
       "name": "World Food Programme",
       "category": "multilaterals_un",
@@ -1401,7 +2292,7 @@
       "note": ""
     },
     {
-      "n": 71,
+      "n": 117,
       "id": "unops",
       "name": "UNOPS",
       "category": "multilaterals_un",
@@ -1420,7 +2311,7 @@
       "note": ""
     },
     {
-      "n": 72,
+      "n": 118,
       "id": "fao",
       "name": "FAO",
       "category": "multilaterals_un",
@@ -1439,7 +2330,7 @@
       "note": ""
     },
     {
-      "n": 73,
+      "n": 119,
       "id": "giz-india",
       "name": "GIZ India",
       "category": "multilaterals_un",
@@ -1459,7 +2350,7 @@
       "note": ""
     },
     {
-      "n": 74,
+      "n": 120,
       "id": "british-council",
       "name": "British Council",
       "category": "multilaterals_un",
@@ -1478,7 +2369,7 @@
       "note": ""
     },
     {
-      "n": 75,
+      "n": 121,
       "id": "aiib",
       "name": "Asian Infrastructure Investment Bank",
       "category": "multilaterals_un",
@@ -1497,7 +2388,282 @@
       "note": ""
     },
     {
-      "n": 76,
+      "n": 122,
+      "id": "unhcr",
+      "name": "UNHCR",
+      "category": "multilaterals_un",
+      "tier": "T1-UN",
+      "focus": "Protection, Livelihoods & Humanitarian Programs",
+      "conditional": false,
+      "query": "UNHCR",
+      "aliases": [
+        "UNHCR",
+        "UNHCR India",
+        "UN Refugee Agency"
+      ],
+      "careers_url": "https://www.unhcr.org/careers.html",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 123,
+      "id": "unep",
+      "name": "UNEP",
+      "category": "multilaterals_un",
+      "tier": "T1-UN",
+      "focus": "Environment, Climate & Policy Programs",
+      "conditional": false,
+      "query": "UNEP",
+      "aliases": [
+        "UNEP",
+        "UN Environment Programme",
+        "United Nations Environment Programme"
+      ],
+      "careers_url": "https://www.unep.org/work-with-us",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 124,
+      "id": "un-habitat",
+      "name": "UN-Habitat",
+      "category": "multilaterals_un",
+      "tier": "T1-UN",
+      "focus": "Sustainable Urban Development & Governance",
+      "conditional": false,
+      "query": "UN-Habitat",
+      "aliases": [
+        "UN-Habitat",
+        "UN Habitat",
+        "United Nations Human Settlements Programme"
+      ],
+      "careers_url": "https://unhabitat.org/join-us",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 125,
+      "id": "ifad",
+      "name": "IFAD",
+      "category": "multilaterals_un",
+      "tier": "T1-UN",
+      "focus": "Rural Development, Agriculture & Livelihoods",
+      "conditional": false,
+      "query": "IFAD",
+      "aliases": [
+        "IFAD",
+        "International Fund for Agricultural Development"
+      ],
+      "careers_url": "https://www.ifad.org/en/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 126,
+      "id": "unido",
+      "name": "UNIDO",
+      "category": "multilaterals_un",
+      "tier": "T1-UN",
+      "focus": "Inclusive Industrial Development & Skilling",
+      "conditional": false,
+      "query": "UNIDO",
+      "aliases": [
+        "UNIDO",
+        "United Nations Industrial Development Organization"
+      ],
+      "careers_url": "https://www.unido.org/employment",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 127,
+      "id": "unaids",
+      "name": "UNAIDS",
+      "category": "multilaterals_un",
+      "tier": "T1-UN",
+      "focus": "Public Health, Policy & Community Systems",
+      "conditional": false,
+      "query": "UNAIDS",
+      "aliases": [
+        "UNAIDS",
+        "Joint United Nations Programme on HIV/AIDS"
+      ],
+      "careers_url": "https://www.unaids.org/en/vacancies",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 128,
+      "id": "un-global-compact",
+      "name": "UN Global Compact",
+      "category": "multilaterals_un",
+      "tier": "T1-UN",
+      "focus": "Corporate Sustainability, SDGs & Partnerships",
+      "conditional": false,
+      "query": "UN Global Compact",
+      "aliases": [
+        "UN Global Compact",
+        "Global Compact Network India",
+        "UNGC"
+      ],
+      "careers_url": "https://unglobalcompact.org/about/jobs",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 129,
+      "id": "international-solar-alliance",
+      "name": "International Solar Alliance",
+      "category": "multilaterals_un",
+      "tier": "T1-UN",
+      "focus": "Clean Energy Policy & Global Partnerships",
+      "conditional": false,
+      "query": "International Solar Alliance",
+      "aliases": [
+        "International Solar Alliance",
+        "ISA"
+      ],
+      "careers_url": "https://isolaralliance.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 130,
+      "id": "cdri",
+      "name": "Coalition for Disaster Resilient Infrastructure",
+      "category": "multilaterals_un",
+      "tier": "T1-UN",
+      "focus": "Climate Resilience & Infrastructure Policy",
+      "conditional": false,
+      "query": "Coalition for Disaster Resilient Infrastructure",
+      "aliases": [
+        "Coalition for Disaster Resilient Infrastructure",
+        "CDRI"
+      ],
+      "careers_url": "https://www.cdri.world/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 131,
+      "id": "bii",
+      "name": "British International Investment",
+      "category": "multilaterals_un",
+      "tier": "T1-UN",
+      "focus": "Development Finance & Impact Investing",
+      "conditional": false,
+      "query": "British International Investment",
+      "aliases": [
+        "British International Investment",
+        "BII",
+        "CDC Group"
+      ],
+      "careers_url": "https://www.bii.co.uk/en/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 132,
+      "id": "afd",
+      "name": "AFD (Agence Française de Développement)",
+      "category": "multilaterals_un",
+      "tier": "T1-UN",
+      "focus": "Development Finance, Climate & Urban Policy",
+      "conditional": false,
+      "query": "AFD India",
+      "aliases": [
+        "AFD",
+        "Agence Française de Développement",
+        "Agence Francaise de Developpement",
+        "Proparco"
+      ],
+      "careers_url": "https://www.afd.fr/en/join-us",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 133,
+      "id": "jica-india",
+      "name": "JICA India",
+      "category": "multilaterals_un",
+      "tier": "T1-UN",
+      "focus": "International Cooperation, Health & Infrastructure",
+      "conditional": false,
+      "query": "JICA India",
+      "aliases": [
+        "JICA",
+        "JICA India",
+        "Japan International Cooperation Agency"
+      ],
+      "careers_url": "https://www.jica.go.jp/english/overseas/india/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 134,
+      "id": "kfw",
+      "name": "KfW Development Bank",
+      "category": "multilaterals_un",
+      "tier": "T1-UN",
+      "focus": "Development Cooperation & Climate Finance",
+      "conditional": false,
+      "query": "KfW Development Bank",
+      "aliases": [
+        "KfW",
+        "KfW Development Bank",
+        "KfW India"
+      ],
+      "careers_url": "https://www.kfw.de/About-KfW/Careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 135,
+      "id": "new-development-bank",
+      "name": "New Development Bank",
+      "category": "multilaterals_un",
+      "tier": "T1-UN",
+      "focus": "Multilateral Development Banking & Sustainability",
+      "conditional": false,
+      "query": "New Development Bank",
+      "aliases": [
+        "New Development Bank",
+        "NDB"
+      ],
+      "careers_url": "https://www.ndb.int/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 136,
       "id": "gates-foundation",
       "name": "Gates Foundation",
       "category": "philanthropies_foundations",
@@ -1523,7 +2689,7 @@
       "note": ""
     },
     {
-      "n": 77,
+      "n": 137,
       "id": "tata-trusts",
       "name": "Tata Trusts",
       "category": "philanthropies_foundations",
@@ -1543,7 +2709,7 @@
       "note": ""
     },
     {
-      "n": 78,
+      "n": 138,
       "id": "reliance-foundation",
       "name": "Reliance Foundation",
       "category": "philanthropies_foundations",
@@ -1561,7 +2727,7 @@
       "note": ""
     },
     {
-      "n": 79,
+      "n": 139,
       "id": "azim-premji-foundation",
       "name": "Azim Premji Foundation",
       "category": "philanthropies_foundations",
@@ -1580,7 +2746,7 @@
       "note": ""
     },
     {
-      "n": 80,
+      "n": 140,
       "id": "piramal-foundation",
       "name": "Piramal Foundation",
       "category": "philanthropies_foundations",
@@ -1599,7 +2765,7 @@
       "note": ""
     },
     {
-      "n": 81,
+      "n": 141,
       "id": "michael-susan-dell-foundation",
       "name": "Michael & Susan Dell Foundation",
       "category": "philanthropies_foundations",
@@ -1618,7 +2784,7 @@
       "note": ""
     },
     {
-      "n": 82,
+      "n": 142,
       "id": "rockefeller-foundation",
       "name": "Rockefeller Foundation",
       "category": "philanthropies_foundations",
@@ -1637,7 +2803,7 @@
       "note": ""
     },
     {
-      "n": 83,
+      "n": 143,
       "id": "ford-foundation",
       "name": "Ford Foundation",
       "category": "philanthropies_foundations",
@@ -1655,7 +2821,7 @@
       "note": ""
     },
     {
-      "n": 84,
+      "n": 144,
       "id": "ciff",
       "name": "Children's Investment Fund Foundation",
       "category": "philanthropies_foundations",
@@ -1674,7 +2840,7 @@
       "note": ""
     },
     {
-      "n": 85,
+      "n": 145,
       "id": "omidyar-network-india",
       "name": "Omidyar Network India",
       "category": "philanthropies_foundations",
@@ -1694,7 +2860,7 @@
       "note": ""
     },
     {
-      "n": 86,
+      "n": 146,
       "id": "central-square-foundation",
       "name": "Central Square Foundation",
       "category": "philanthropies_foundations",
@@ -1713,7 +2879,7 @@
       "note": ""
     },
     {
-      "n": 87,
+      "n": 147,
       "id": "wadhwani-foundation",
       "name": "Wadhwani Foundation",
       "category": "philanthropies_foundations",
@@ -1732,7 +2898,7 @@
       "note": ""
     },
     {
-      "n": 88,
+      "n": 148,
       "id": "wadhwani-ai",
       "name": "Wadhwani AI",
       "category": "philanthropies_foundations",
@@ -1751,7 +2917,7 @@
       "note": ""
     },
     {
-      "n": 89,
+      "n": 149,
       "id": "ai-access-initiative-2ai",
       "name": "AI Access Initiative (2AI)",
       "category": "philanthropies_foundations",
@@ -1775,7 +2941,7 @@
       "note": ""
     },
     {
-      "n": 90,
+      "n": 150,
       "id": "hcl-foundation",
       "name": "HCLFoundation",
       "category": "philanthropies_foundations",
@@ -1794,7 +2960,7 @@
       "note": ""
     },
     {
-      "n": 91,
+      "n": 151,
       "id": "infosys-foundation",
       "name": "Infosys Foundation",
       "category": "philanthropies_foundations",
@@ -1812,7 +2978,7 @@
       "note": ""
     },
     {
-      "n": 92,
+      "n": 152,
       "id": "bharti-airtel-foundation",
       "name": "Bharti Airtel Foundation",
       "category": "philanthropies_foundations",
@@ -1831,7 +2997,7 @@
       "note": ""
     },
     {
-      "n": 93,
+      "n": 153,
       "id": "rohini-nilekani-philanthropies",
       "name": "Rohini Nilekani Philanthropies",
       "category": "philanthropies_foundations",
@@ -1849,7 +3015,7 @@
       "note": ""
     },
     {
-      "n": 94,
+      "n": 154,
       "id": "ate-chandra-foundation",
       "name": "ATE Chandra Foundation",
       "category": "philanthropies_foundations",
@@ -1867,7 +3033,7 @@
       "note": ""
     },
     {
-      "n": 95,
+      "n": 155,
       "id": "dasra",
       "name": "Dasra",
       "category": "philanthropies_foundations",
@@ -1886,7 +3052,7 @@
       "note": ""
     },
     {
-      "n": 96,
+      "n": 156,
       "id": "giveindia",
       "name": "GiveIndia",
       "category": "philanthropies_foundations",
@@ -1906,7 +3072,7 @@
       "note": ""
     },
     {
-      "n": 97,
+      "n": 157,
       "id": "social-alpha",
       "name": "Social Alpha",
       "category": "philanthropies_foundations",
@@ -1925,7 +3091,7 @@
       "note": ""
     },
     {
-      "n": 98,
+      "n": 158,
       "id": "acumen",
       "name": "Acumen",
       "category": "philanthropies_foundations",
@@ -1948,7 +3114,7 @@
       "note": ""
     },
     {
-      "n": 99,
+      "n": 159,
       "id": "villgro",
       "name": "Villgro",
       "category": "philanthropies_foundations",
@@ -1967,7 +3133,268 @@
       "note": ""
     },
     {
-      "n": 100,
+      "n": 160,
+      "id": "bloomberg-philanthropies",
+      "name": "Bloomberg Philanthropies",
+      "category": "philanthropies_foundations",
+      "tier": "T1-PHIL",
+      "focus": "Public Health, Gov Innovation & Climate",
+      "conditional": false,
+      "query": "Bloomberg Philanthropies",
+      "aliases": [
+        "Bloomberg Philanthropies"
+      ],
+      "careers_url": "https://www.bloomberg.org/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 161,
+      "id": "wellcome-trust",
+      "name": "Wellcome Trust",
+      "category": "philanthropies_foundations",
+      "tier": "T1-PHIL",
+      "focus": "Global Health Research & Policy Philanthropy",
+      "conditional": false,
+      "query": "Wellcome Trust",
+      "aliases": [
+        "Wellcome Trust",
+        "Wellcome",
+        "DBT/Wellcome Trust India Alliance"
+      ],
+      "careers_url": "https://wellcome.org/who-we-are/jobs",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 162,
+      "id": "open-society-foundations",
+      "name": "Open Society Foundations",
+      "category": "philanthropies_foundations",
+      "tier": "T1-PHIL",
+      "focus": "Governance, Equity & Grantmaking",
+      "conditional": false,
+      "query": "Open Society Foundations",
+      "aliases": [
+        "Open Society Foundations",
+        "Open Society Foundation"
+      ],
+      "careers_url": "https://www.opensocietyfoundations.org/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 163,
+      "id": "macarthur-foundation",
+      "name": "MacArthur Foundation",
+      "category": "philanthropies_foundations",
+      "tier": "T1-PHIL",
+      "focus": "Climate, Impact Investing & Grantmaking",
+      "conditional": false,
+      "query": "MacArthur Foundation",
+      "aliases": [
+        "MacArthur Foundation",
+        "John D. and Catherine T. MacArthur Foundation"
+      ],
+      "careers_url": "https://www.macfound.org/pages/jobs/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 164,
+      "id": "skoll-foundation",
+      "name": "Skoll Foundation",
+      "category": "philanthropies_foundations",
+      "tier": "T1-PHIL",
+      "focus": "Social Entrepreneurship & Philanthropy",
+      "conditional": false,
+      "query": "Skoll Foundation",
+      "aliases": [
+        "Skoll Foundation"
+      ],
+      "careers_url": "https://skoll.org/about/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 165,
+      "id": "ikea-foundation",
+      "name": "IKEA Foundation",
+      "category": "philanthropies_foundations",
+      "tier": "T1-PHIL",
+      "focus": "Livelihoods, Clean Energy & Climate Philanthropy",
+      "conditional": false,
+      "query": "IKEA Foundation",
+      "aliases": [
+        "IKEA Foundation"
+      ],
+      "careers_url": "https://ikeafoundation.org/about/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 166,
+      "id": "mastercard-foundation",
+      "name": "Mastercard Foundation",
+      "category": "philanthropies_foundations",
+      "tier": "T1-PHIL",
+      "focus": "Youth Skilling, Livelihoods & Financial Inclusion",
+      "conditional": false,
+      "query": "Mastercard Foundation",
+      "aliases": [
+        "Mastercard Foundation"
+      ],
+      "careers_url": "https://mastercardfdn.org/about/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 167,
+      "id": "laudes-foundation",
+      "name": "Laudes Foundation",
+      "category": "philanthropies_foundations",
+      "tier": "T1-PHIL",
+      "focus": "Climate Action, Livelihoods & Just Transition",
+      "conditional": false,
+      "query": "Laudes Foundation",
+      "aliases": [
+        "Laudes Foundation",
+        "C&A Foundation"
+      ],
+      "careers_url": "https://www.laudesfoundation.org/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 168,
+      "id": "geapp",
+      "name": "Global Energy Alliance for People and Planet (GEAPP)",
+      "category": "philanthropies_foundations",
+      "tier": "T1-PHIL",
+      "focus": "Clean Energy Access, Livelihoods & Policy",
+      "conditional": false,
+      "query": "GEAPP India",
+      "aliases": [
+        "GEAPP",
+        "Global Energy Alliance for People and Planet"
+      ],
+      "careers_url": "https://www.energyalliance.org/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 169,
+      "id": "climateworks-foundation",
+      "name": "ClimateWorks Foundation",
+      "category": "philanthropies_foundations",
+      "tier": "T1-PHIL",
+      "focus": "Climate Philanthropy & Strategy",
+      "conditional": false,
+      "query": "ClimateWorks Foundation",
+      "aliases": [
+        "ClimateWorks Foundation",
+        "ClimateWorks"
+      ],
+      "careers_url": "https://www.climateworks.org/about-us/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 170,
+      "id": "ubs-optimus-foundation",
+      "name": "UBS Optimus Foundation",
+      "category": "philanthropies_foundations",
+      "tier": "T1-PHIL",
+      "focus": "Education, Health & Social Finance Philanthropy",
+      "conditional": false,
+      "query": "UBS Optimus Foundation",
+      "aliases": [
+        "UBS Optimus Foundation"
+      ],
+      "careers_url": "https://www.ubs.com/global/en/ubs-society/philanthropy/optimus-foundation.html",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 171,
+      "id": "british-asian-trust",
+      "name": "British Asian Trust",
+      "category": "philanthropies_foundations",
+      "tier": "T1-PHIL",
+      "focus": "Education, Livelihoods, Mental Health & Impact Bonds",
+      "conditional": false,
+      "query": "British Asian Trust",
+      "aliases": [
+        "British Asian Trust"
+      ],
+      "careers_url": "https://www.britishasiantrust.org/about-us/work-with-us/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 172,
+      "id": "edelgive-foundation",
+      "name": "EdelGive Foundation",
+      "category": "philanthropies_foundations",
+      "tier": "T1-PHIL",
+      "focus": "Philanthropic Grantmaking, Education & Livelihoods",
+      "conditional": false,
+      "query": "EdelGive Foundation",
+      "aliases": [
+        "EdelGive Foundation",
+        "EdelGive"
+      ],
+      "careers_url": "https://www.edelgive.org/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 173,
+      "id": "rainmatter-foundation",
+      "name": "Rainmatter Foundation",
+      "category": "philanthropies_foundations",
+      "tier": "T1-PHIL",
+      "focus": "Climate, Ecological Restoration & Livelihoods",
+      "conditional": false,
+      "query": "Rainmatter Foundation",
+      "aliases": [
+        "Rainmatter Foundation",
+        "Rainmatter"
+      ],
+      "careers_url": "https://rainmatter.org/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 174,
       "id": "idinsight",
       "name": "IDinsight",
       "category": "ingos_research_health_livelihoods",
@@ -1985,7 +3412,7 @@
       "note": ""
     },
     {
-      "n": 101,
+      "n": 175,
       "id": "j-pal-south-asia",
       "name": "J-PAL South Asia",
       "category": "ingos_research_health_livelihoods",
@@ -2005,7 +3432,7 @@
       "note": ""
     },
     {
-      "n": 102,
+      "n": 176,
       "id": "evidence-action",
       "name": "Evidence Action",
       "category": "ingos_research_health_livelihoods",
@@ -2023,7 +3450,7 @@
       "note": ""
     },
     {
-      "n": 103,
+      "n": 177,
       "id": "path",
       "name": "PATH",
       "category": "ingos_research_health_livelihoods",
@@ -2047,7 +3474,7 @@
       "note": ""
     },
     {
-      "n": 104,
+      "n": 178,
       "id": "clinton-health-access-initiative",
       "name": "Clinton Health Access Initiative",
       "category": "ingos_research_health_livelihoods",
@@ -2066,7 +3493,7 @@
       "note": ""
     },
     {
-      "n": 105,
+      "n": 179,
       "id": "jhpiego",
       "name": "Jhpiego",
       "category": "ingos_research_health_livelihoods",
@@ -2085,7 +3512,7 @@
       "note": ""
     },
     {
-      "n": 106,
+      "n": 180,
       "id": "technoserve",
       "name": "TechnoServe",
       "category": "ingos_research_health_livelihoods",
@@ -2104,7 +3531,7 @@
       "note": ""
     },
     {
-      "n": 107,
+      "n": 181,
       "id": "digital-green",
       "name": "Digital Green",
       "category": "ingos_research_health_livelihoods",
@@ -2122,7 +3549,7 @@
       "note": ""
     },
     {
-      "n": 108,
+      "n": 182,
       "id": "noora-health",
       "name": "Noora Health",
       "category": "ingos_research_health_livelihoods",
@@ -2140,7 +3567,7 @@
       "note": ""
     },
     {
-      "n": 109,
+      "n": 183,
       "id": "educate-girls",
       "name": "Educate Girls",
       "category": "ingos_research_health_livelihoods",
@@ -2158,7 +3585,7 @@
       "note": ""
     },
     {
-      "n": 110,
+      "n": 184,
       "id": "pratham-education-foundation",
       "name": "Pratham Education Foundation",
       "category": "ingos_research_health_livelihoods",
@@ -2177,7 +3604,7 @@
       "note": ""
     },
     {
-      "n": 111,
+      "n": 185,
       "id": "room-to-read",
       "name": "Room to Read",
       "category": "ingos_research_health_livelihoods",
@@ -2196,7 +3623,7 @@
       "note": ""
     },
     {
-      "n": 112,
+      "n": 186,
       "id": "care-india",
       "name": "CARE India",
       "category": "ingos_research_health_livelihoods",
@@ -2214,7 +3641,7 @@
       "note": ""
     },
     {
-      "n": 113,
+      "n": 187,
       "id": "bal-raksha-bharat",
       "name": "Bal Raksha Bharat",
       "category": "ingos_research_health_livelihoods",
@@ -2233,7 +3660,7 @@
       "note": ""
     },
     {
-      "n": 114,
+      "n": 188,
       "id": "psi-india",
       "name": "Population Services International",
       "category": "ingos_research_health_livelihoods",
@@ -2253,7 +3680,7 @@
       "note": ""
     },
     {
-      "n": 115,
+      "n": 189,
       "id": "population-foundation-of-india",
       "name": "Population Foundation of India",
       "category": "ingos_research_health_livelihoods",
@@ -2272,7 +3699,7 @@
       "note": ""
     },
     {
-      "n": 116,
+      "n": 190,
       "id": "trickle-up",
       "name": "Trickle Up",
       "category": "ingos_research_health_livelihoods",
@@ -2290,7 +3717,7 @@
       "note": ""
     },
     {
-      "n": 117,
+      "n": 191,
       "id": "pradan",
       "name": "PRADAN",
       "category": "ingos_research_health_livelihoods",
@@ -2309,7 +3736,7 @@
       "note": ""
     },
     {
-      "n": 118,
+      "n": 192,
       "id": "sewa-bharat",
       "name": "SEWA Bharat",
       "category": "ingos_research_health_livelihoods",
@@ -2328,7 +3755,7 @@
       "note": ""
     },
     {
-      "n": 119,
+      "n": 193,
       "id": "grameen-foundation-india",
       "name": "Grameen Foundation India",
       "category": "ingos_research_health_livelihoods",
@@ -2346,7 +3773,7 @@
       "note": ""
     },
     {
-      "n": 120,
+      "n": 194,
       "id": "mercy-corps",
       "name": "Mercy Corps",
       "category": "ingos_research_health_livelihoods",
@@ -2364,7 +3791,7 @@
       "note": ""
     },
     {
-      "n": 121,
+      "n": 195,
       "id": "teach-for-india",
       "name": "Teach For India",
       "category": "ingos_research_health_livelihoods",
@@ -2382,7 +3809,7 @@
       "note": ""
     },
     {
-      "n": 122,
+      "n": 196,
       "id": "magic-bus-india-foundation",
       "name": "Magic Bus India Foundation",
       "category": "ingos_research_health_livelihoods",
@@ -2401,7 +3828,7 @@
       "note": ""
     },
     {
-      "n": 123,
+      "n": 197,
       "id": "aga-khan-foundation",
       "name": "Aga Khan Foundation",
       "category": "ingos_research_health_livelihoods",
@@ -2421,7 +3848,7 @@
       "note": ""
     },
     {
-      "n": 124,
+      "n": 198,
       "id": "wish-foundation",
       "name": "WISH Foundation",
       "category": "ingos_research_health_livelihoods",
@@ -2440,7 +3867,7 @@
       "note": ""
     },
     {
-      "n": 125,
+      "n": 199,
       "id": "antara-foundation",
       "name": "Antara Foundation",
       "category": "ingos_research_health_livelihoods",
@@ -2458,7 +3885,7 @@
       "note": ""
     },
     {
-      "n": 126,
+      "n": 200,
       "id": "transform-rural-india-foundation",
       "name": "Transform Rural India Foundation",
       "category": "ingos_research_health_livelihoods",
@@ -2477,7 +3904,7 @@
       "note": ""
     },
     {
-      "n": 127,
+      "n": 201,
       "id": "smile-foundation",
       "name": "Smile Foundation",
       "category": "ingos_research_health_livelihoods",
@@ -2495,7 +3922,7 @@
       "note": ""
     },
     {
-      "n": 128,
+      "n": 202,
       "id": "quest-alliance",
       "name": "Quest Alliance",
       "category": "ingos_research_health_livelihoods",
@@ -2513,7 +3940,7 @@
       "note": ""
     },
     {
-      "n": 129,
+      "n": 203,
       "id": "udhyam-learning-foundation",
       "name": "Udhyam Learning Foundation",
       "category": "ingos_research_health_livelihoods",
@@ -2532,7 +3959,7 @@
       "note": ""
     },
     {
-      "n": 130,
+      "n": 204,
       "id": "medha",
       "name": "Medha",
       "category": "ingos_research_health_livelihoods",
@@ -2551,7 +3978,7 @@
       "note": ""
     },
     {
-      "n": 131,
+      "n": 205,
       "id": "generation-india",
       "name": "Generation India",
       "category": "ingos_research_health_livelihoods",
@@ -2570,7 +3997,7 @@
       "note": ""
     },
     {
-      "n": 132,
+      "n": 206,
       "id": "haqdarshak",
       "name": "Haqdarshak",
       "category": "ingos_research_health_livelihoods",
@@ -2589,7 +4016,7 @@
       "note": ""
     },
     {
-      "n": 133,
+      "n": 207,
       "id": "lend-a-hand-india",
       "name": "Lend A Hand India",
       "category": "ingos_research_health_livelihoods",
@@ -2607,7 +4034,7 @@
       "note": ""
     },
     {
-      "n": 134,
+      "n": 208,
       "id": "fhi-360",
       "name": "FHI 360",
       "category": "ingos_research_health_livelihoods",
@@ -2626,7 +4053,7 @@
       "note": ""
     },
     {
-      "n": 135,
+      "n": 209,
       "id": "vital-strategies",
       "name": "Vital Strategies",
       "category": "ingos_research_health_livelihoods",
@@ -2644,7 +4071,279 @@
       "note": ""
     },
     {
-      "n": 136,
+      "n": 210,
+      "id": "population-council",
+      "name": "Population Council",
+      "category": "ingos_research_health_livelihoods",
+      "tier": "T1-INGO",
+      "focus": "Public Health, Gender & Policy Research",
+      "conditional": false,
+      "query": "Population Council",
+      "aliases": [
+        "Population Council",
+        "Population Council India",
+        "Population Council Consulting"
+      ],
+      "careers_url": "https://popcouncil.org/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 211,
+      "id": "icrw",
+      "name": "ICRW (International Center for Research on Women)",
+      "category": "ingos_research_health_livelihoods",
+      "tier": "T1-INGO",
+      "focus": "Gender Equity, Women's Empowerment & Research",
+      "conditional": false,
+      "query": "ICRW India",
+      "aliases": [
+        "ICRW",
+        "International Center for Research on Women",
+        "ICRW Asia"
+      ],
+      "careers_url": "https://www.icrw.org/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 212,
+      "id": "cgap",
+      "name": "CGAP",
+      "category": "ingos_research_health_livelihoods",
+      "tier": "T1-INGO",
+      "focus": "Financial Inclusion & Policy Advisory",
+      "conditional": false,
+      "query": "CGAP",
+      "aliases": [
+        "CGAP",
+        "Consultative Group to Assist the Poor"
+      ],
+      "careers_url": "https://www.cgap.org/about/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 213,
+      "id": "womens-world-banking",
+      "name": "Women's World Banking",
+      "category": "ingos_research_health_livelihoods",
+      "tier": "T1-INGO",
+      "focus": "Women's Financial Inclusion & Leadership",
+      "conditional": false,
+      "query": "Women's World Banking",
+      "aliases": [
+        "Women's World Banking",
+        "Womens World Banking"
+      ],
+      "careers_url": "https://www.womensworldbanking.org/about-us/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 214,
+      "id": "accion",
+      "name": "Accion",
+      "category": "ingos_research_health_livelihoods",
+      "tier": "T1-INGO",
+      "focus": "Financial Inclusion & Micro-Enterprise Advisory",
+      "conditional": false,
+      "query": "Accion",
+      "aliases": [
+        "Accion",
+        "Accion India"
+      ],
+      "careers_url": "https://www.accion.org/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 215,
+      "id": "idh",
+      "name": "IDH (The Sustainable Trade Initiative)",
+      "category": "ingos_research_health_livelihoods",
+      "tier": "T1-INGO",
+      "focus": "Sustainable Livelihoods, Agriculture & Gender",
+      "conditional": false,
+      "query": "IDH India",
+      "aliases": [
+        "IDH",
+        "IDH Sustainable Trade Initiative",
+        "IDH India",
+        "The Sustainable Trade Initiative"
+      ],
+      "careers_url": "https://www.idhsustainabletrade.com/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 216,
+      "id": "3ie",
+      "name": "3ie (International Initiative for Impact Evaluation)",
+      "category": "ingos_research_health_livelihoods",
+      "tier": "T1-INGO",
+      "focus": "Impact Evaluation, MEL & Evidence Synthesis",
+      "conditional": false,
+      "query": "3ie India",
+      "aliases": [
+        "3ie",
+        "International Initiative for Impact Evaluation"
+      ],
+      "careers_url": "https://www.3ieimpact.org/about-us/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 217,
+      "id": "ifpri",
+      "name": "IFPRI (International Food Policy Research Institute)",
+      "category": "ingos_research_health_livelihoods",
+      "tier": "T1-INGO",
+      "focus": "Agriculture, Nutrition & Food Policy Research",
+      "conditional": false,
+      "query": "IFPRI India",
+      "aliases": [
+        "IFPRI",
+        "International Food Policy Research Institute",
+        "IFPRI South Asia"
+      ],
+      "careers_url": "https://www.ifpri.org/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 218,
+      "id": "wateraid-india",
+      "name": "WaterAid India",
+      "category": "ingos_research_health_livelihoods",
+      "tier": "T2-INGO",
+      "focus": "WASH, Policy Advocacy & Public Health",
+      "conditional": false,
+      "query": "WaterAid India",
+      "aliases": [
+        "WaterAid India",
+        "WaterAid"
+      ],
+      "careers_url": "https://www.wateraidindia.in/work-with-us",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 219,
+      "id": "sightsavers-india",
+      "name": "Sightsavers India",
+      "category": "ingos_research_health_livelihoods",
+      "tier": "T2-INGO",
+      "focus": "Public Health, Inclusion & Education",
+      "conditional": false,
+      "query": "Sightsavers India",
+      "aliases": [
+        "Sightsavers India",
+        "Sightsavers"
+      ],
+      "careers_url": "https://www.sightsaversindia.org/work-with-us/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 220,
+      "id": "plan-india",
+      "name": "Plan India",
+      "category": "ingos_research_health_livelihoods",
+      "tier": "T2-INGO",
+      "focus": "Gender, Education, Health & Youth Skilling",
+      "conditional": false,
+      "query": "Plan India",
+      "aliases": [
+        "Plan India",
+        "Plan International India"
+      ],
+      "careers_url": "https://www.planindia.org/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 221,
+      "id": "world-vision-india",
+      "name": "World Vision India",
+      "category": "ingos_research_health_livelihoods",
+      "tier": "T2-INGO",
+      "focus": "Community Development, Livelihoods & Health",
+      "conditional": false,
+      "query": "World Vision India",
+      "aliases": [
+        "World Vision India",
+        "World Vision"
+      ],
+      "careers_url": "https://www.worldvision.in/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 222,
+      "id": "heifer-international",
+      "name": "Heifer International",
+      "category": "ingos_research_health_livelihoods",
+      "tier": "T2-INGO",
+      "focus": "Rural Livelihoods, FPOs & Women Farmers",
+      "conditional": false,
+      "query": "Heifer International",
+      "aliases": [
+        "Heifer International",
+        "Heifer India"
+      ],
+      "careers_url": "https://www.heifer.org/about-us/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 223,
+      "id": "wwf-india",
+      "name": "WWF-India",
+      "category": "ingos_research_health_livelihoods",
+      "tier": "T2-INGO",
+      "focus": "Conservation, Climate Policy & Sustainable Livelihoods",
+      "conditional": false,
+      "query": "WWF-India",
+      "aliases": [
+        "WWF-India",
+        "WWF India",
+        "World Wide Fund for Nature India"
+      ],
+      "careers_url": "https://www.wwfindia.org/about_wwf/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 224,
       "id": "nsdc",
       "name": "National Skill Development Corporation",
       "category": "policy_skilling_ecosystem",
@@ -2664,7 +4363,7 @@
       "note": ""
     },
     {
-      "n": 137,
+      "n": 225,
       "id": "quality-council-of-india",
       "name": "Quality Council of India",
       "category": "policy_skilling_ecosystem",
@@ -2683,7 +4382,7 @@
       "note": ""
     },
     {
-      "n": 138,
+      "n": 226,
       "id": "invest-india",
       "name": "Invest India",
       "category": "policy_skilling_ecosystem",
@@ -2701,7 +4400,7 @@
       "note": ""
     },
     {
-      "n": 139,
+      "n": 227,
       "id": "centre-for-policy-research",
       "name": "Centre for Policy Research",
       "category": "policy_skilling_ecosystem",
@@ -2720,7 +4419,7 @@
       "note": ""
     },
     {
-      "n": 140,
+      "n": 228,
       "id": "ceew",
       "name": "Council on Energy, Environment and Water",
       "category": "policy_skilling_ecosystem",
@@ -2739,7 +4438,7 @@
       "note": ""
     },
     {
-      "n": 141,
+      "n": 229,
       "id": "observer-research-foundation",
       "name": "Observer Research Foundation",
       "category": "policy_skilling_ecosystem",
@@ -2758,7 +4457,7 @@
       "note": ""
     },
     {
-      "n": 142,
+      "n": 230,
       "id": "swaniti-initiative",
       "name": "Swaniti Initiative",
       "category": "policy_skilling_ecosystem",
@@ -2777,7 +4476,7 @@
       "note": ""
     },
     {
-      "n": 143,
+      "n": 231,
       "id": "janaagraha",
       "name": "Janaagraha",
       "category": "policy_skilling_ecosystem",
@@ -2796,7 +4495,7 @@
       "note": ""
     },
     {
-      "n": 144,
+      "n": 232,
       "id": "pahle-india-foundation",
       "name": "Pahle India Foundation",
       "category": "policy_skilling_ecosystem",
@@ -2814,7 +4513,7 @@
       "note": ""
     },
     {
-      "n": 145,
+      "n": 233,
       "id": "wri-india",
       "name": "World Resources Institute India",
       "category": "policy_skilling_ecosystem",
@@ -2839,7 +4538,160 @@
       "note": ""
     },
     {
-      "n": 146,
+      "n": 234,
+      "id": "niti-aayog",
+      "name": "NITI Aayog",
+      "category": "policy_skilling_ecosystem",
+      "tier": "T2-POL",
+      "focus": "Apex Public Policy Think Tank & State Programs",
+      "conditional": false,
+      "query": "NITI Aayog",
+      "aliases": [
+        "NITI Aayog",
+        "Atal Innovation Mission"
+      ],
+      "careers_url": "https://www.niti.gov.in/career/vacancy-circular",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 235,
+      "id": "teri",
+      "name": "TERI (The Energy and Resources Institute)",
+      "category": "policy_skilling_ecosystem",
+      "tier": "T2-POL",
+      "focus": "Energy, Climate & Sustainable Development Policy",
+      "conditional": false,
+      "query": "TERI India",
+      "aliases": [
+        "TERI",
+        "The Energy and Resources Institute"
+      ],
+      "careers_url": "https://www.teriin.org/careers",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 236,
+      "id": "icrier",
+      "name": "ICRIER",
+      "category": "policy_skilling_ecosystem",
+      "tier": "T2-POL",
+      "focus": "Economic & Public Policy Research",
+      "conditional": false,
+      "query": "ICRIER",
+      "aliases": [
+        "ICRIER",
+        "Indian Council for Research on International Economic Relations"
+      ],
+      "careers_url": "https://icrier.org/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 237,
+      "id": "ncaer",
+      "name": "NCAER",
+      "category": "policy_skilling_ecosystem",
+      "tier": "T2-POL",
+      "focus": "Applied Economic & Social Policy Research",
+      "conditional": false,
+      "query": "NCAER",
+      "aliases": [
+        "NCAER",
+        "National Council of Applied Economic Research"
+      ],
+      "careers_url": "https://www.ncaer.org/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 238,
+      "id": "iihs",
+      "name": "Indian Institute for Human Settlements (IIHS)",
+      "category": "policy_skilling_ecosystem",
+      "tier": "T2-POL",
+      "focus": "Urban Governance, Climate & Capacity Building",
+      "conditional": false,
+      "query": "IIHS",
+      "aliases": [
+        "IIHS",
+        "Indian Institute for Human Settlements"
+      ],
+      "careers_url": "https://iihs.co.in/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 239,
+      "id": "csep",
+      "name": "CSEP (Centre for Social and Economic Progress)",
+      "category": "policy_skilling_ecosystem",
+      "tier": "T2-POL",
+      "focus": "Public Policy & Governance Research",
+      "conditional": false,
+      "query": "CSEP India",
+      "aliases": [
+        "CSEP",
+        "Centre for Social and Economic Progress",
+        "Brookings India"
+      ],
+      "careers_url": "https://csep.org/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 240,
+      "id": "phfi",
+      "name": "Public Health Foundation of India (PHFI)",
+      "category": "policy_skilling_ecosystem",
+      "tier": "T2-POL",
+      "focus": "Public Health Systems, Policy & Training",
+      "conditional": false,
+      "query": "PHFI",
+      "aliases": [
+        "PHFI",
+        "Public Health Foundation of India"
+      ],
+      "careers_url": "https://phfi.org/work-with-us/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 241,
+      "id": "ekstep-foundation",
+      "name": "EkStep Foundation",
+      "category": "policy_skilling_ecosystem",
+      "tier": "T2-POL",
+      "focus": "Digital Public Infrastructure & Education",
+      "conditional": false,
+      "query": "EkStep Foundation",
+      "aliases": [
+        "EkStep Foundation",
+        "EkStep"
+      ],
+      "careers_url": "https://ekstep.org/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 242,
       "id": "hdfc-bank",
       "name": "HDFC Bank",
       "category": "corporate_csr",
@@ -2858,7 +4710,7 @@
       "note": "Filter strictly via CSR / social impact terms"
     },
     {
-      "n": 147,
+      "n": 243,
       "id": "icici-foundation",
       "name": "ICICI Foundation",
       "category": "corporate_csr",
@@ -2877,7 +4729,7 @@
       "note": ""
     },
     {
-      "n": 148,
+      "n": 244,
       "id": "axis-bank-foundation",
       "name": "Axis Bank Foundation",
       "category": "corporate_csr",
@@ -2895,7 +4747,7 @@
       "note": ""
     },
     {
-      "n": 149,
+      "n": 245,
       "id": "sbi-foundation",
       "name": "SBI Foundation",
       "category": "corporate_csr",
@@ -2913,7 +4765,7 @@
       "note": ""
     },
     {
-      "n": 150,
+      "n": 246,
       "id": "kotak-education-foundation",
       "name": "Kotak Education Foundation",
       "category": "corporate_csr",
@@ -2931,7 +4783,7 @@
       "note": ""
     },
     {
-      "n": 151,
+      "n": 247,
       "id": "itc-limited",
       "name": "ITC Limited",
       "category": "corporate_csr",
@@ -2950,7 +4802,7 @@
       "note": "Filter strictly via CSR / social impact terms"
     },
     {
-      "n": 152,
+      "n": 248,
       "id": "hindustan-unilever-foundation",
       "name": "Hindustan Unilever Foundation",
       "category": "corporate_csr",
@@ -2969,7 +4821,7 @@
       "note": ""
     },
     {
-      "n": 153,
+      "n": 249,
       "id": "mahindra-and-mahindra",
       "name": "Mahindra & Mahindra",
       "category": "corporate_csr",
@@ -2989,7 +4841,7 @@
       "note": "Filter strictly via CSR / social impact terms"
     },
     {
-      "n": 154,
+      "n": 250,
       "id": "anil-agarwal-foundation",
       "name": "Anil Agarwal Foundation",
       "category": "corporate_csr",
@@ -3009,7 +4861,7 @@
       "note": ""
     },
     {
-      "n": 155,
+      "n": 251,
       "id": "jsw-foundation",
       "name": "JSW Foundation",
       "category": "corporate_csr",
@@ -3027,7 +4879,7 @@
       "note": ""
     },
     {
-      "n": 156,
+      "n": 252,
       "id": "adani-foundation",
       "name": "Adani Foundation",
       "category": "corporate_csr",
@@ -3045,7 +4897,7 @@
       "note": ""
     },
     {
-      "n": 157,
+      "n": 253,
       "id": "wipro-foundation",
       "name": "Wipro Foundation",
       "category": "corporate_csr",
@@ -3063,7 +4915,7 @@
       "note": ""
     },
     {
-      "n": 158,
+      "n": 254,
       "id": "tech-mahindra-foundation",
       "name": "Tech Mahindra Foundation",
       "category": "corporate_csr",
@@ -3081,7 +4933,7 @@
       "note": ""
     },
     {
-      "n": 159,
+      "n": 255,
       "id": "bajaj-finserv",
       "name": "Bajaj Finserv",
       "category": "corporate_csr",
@@ -3101,7 +4953,7 @@
       "note": "Filter strictly via CSR / social impact terms"
     },
     {
-      "n": 160,
+      "n": 256,
       "id": "godrej-industries",
       "name": "Godrej Industries",
       "category": "corporate_csr",
@@ -3118,6 +4970,86 @@
       "same_as": null,
       "points": null,
       "note": "Filter strictly via CSR / social impact terms"
+    },
+    {
+      "n": 257,
+      "id": "tata-steel-foundation",
+      "name": "Tata Steel Foundation",
+      "category": "corporate_csr",
+      "tier": "T2-CSR",
+      "focus": "Tribal Development, Livelihoods, Health & Skilling",
+      "conditional": false,
+      "query": "Tata Steel Foundation",
+      "aliases": [
+        "Tata Steel Foundation"
+      ],
+      "careers_url": "https://www.tatasteelfoundation.org/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 258,
+      "id": "tata-power-cdt",
+      "name": "Tata Power Community Development Trust",
+      "category": "corporate_csr",
+      "tier": "T2-CSR",
+      "focus": "Community Development, Livelihoods & CSR",
+      "conditional": false,
+      "query": "Tata Power Community Development Trust",
+      "aliases": [
+        "Tata Power Community Development Trust",
+        "TPCDT",
+        "Tata Power CSR"
+      ],
+      "careers_url": "https://www.tatapower.com/sustainability/social-initiatives.aspx",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 259,
+      "id": "dr-reddys-foundation",
+      "name": "Dr. Reddy's Foundation",
+      "category": "corporate_csr",
+      "tier": "T2-CSR",
+      "focus": "Skilling, Livelihoods & Youth Employability",
+      "conditional": false,
+      "query": "Dr. Reddy's Foundation",
+      "aliases": [
+        "Dr. Reddy's Foundation",
+        "Dr Reddys Foundation",
+        "DRF"
+      ],
+      "careers_url": "https://www.drreddysfoundation.org/careers/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 260,
+      "id": "larsen-and-toubro-csr",
+      "name": "Larsen & Toubro CSR (L&T Public Charitable Trust)",
+      "category": "corporate_csr",
+      "tier": "T2-CSR",
+      "focus": "Skilling, Education, Health & Community CSR",
+      "conditional": false,
+      "query": "Larsen & Toubro CSR",
+      "aliases": [
+        "L&T Public Charitable Trust",
+        "Larsen & Toubro CSR",
+        "L&T CSR",
+        "Larsen & Toubro",
+        "L&T"
+      ],
+      "careers_url": "https://www.larsentoubro.com/corporate/sustainability/",
+      "ats": null,
+      "same_as": null,
+      "points": null,
+      "note": ""
     }
   ]
 }

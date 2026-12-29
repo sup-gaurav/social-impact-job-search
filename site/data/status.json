@@ -289,20 +289,24 @@
   "irrelevant_titles": 1263,
   "qualified_primary_before_supplement": 0,
   "families_secondary": {
-   "climate_esg": 1,
+   "policy_govt": 4,
+   "climate_esg": 2,
    "health": 1,
-   "gov_consulting": 1
+   "gov_consulting": 1,
+   "mel_research": 1,
+   "transformation_strategy": 1,
+   "proposals_procurement": 1
   },
   "observations": 3197,
   "roles_in_archive": 1733,
-  "published": 232,
-  "dropped_low_relevance": 1501,
-  "qualified_total": 45,
-  "qualified_primary": 1,
-  "qualified_secondary": 3,
+  "published": 237,
+  "dropped_low_relevance": 1496,
+  "qualified_total": 59,
+  "qualified_primary": 5,
+  "qualified_secondary": 11,
   "tier1_primary": 0,
-  "tier2_primary": 1,
-  "tier3_primary": 0
+  "tier2_primary": 2,
+  "tier3_primary": 3
  },
  "queries": [
   {
@@ -6693,5 +6697,6 @@
    "ats_ok": 3,
    "observations": 3197
   }
- ]
+ ],
+ "rescored_at": "2026-12-29T09:18:10Z"
 }

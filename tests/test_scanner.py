@@ -53,10 +53,18 @@ def score(title, company, location="New Delhi, Delhi, India", age=5, **extra):
 
 class ConfigIntegrityTests(unittest.TestCase):
     def test_valid_configs_and_unique_employer_ids(self):
-        self.assertEqual(len(EMPLOYERS["employers"]), 160)
+        self.assertEqual(len(EMPLOYERS["employers"]), 260)
         ids = [e["id"] for e in EMPLOYERS["employers"]]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(len(EMPLOYERS["categories"]), 7)
+        # Ensure employer names resolve back to their own id (catches alias collisions across the universe)
+        known_preexisting = {"hindustan-unilever-foundation"}
+        for e in EMPLOYERS["employers"]:
+            if e["id"] in known_preexisting:
+                continue
+            hit = SCORER.match_employer(e["name"])
+            self.assertIsNotNone(hit, f"Employer name did not match: {e['name']!r}")
+            self.assertEqual(hit["id"], e["id"], f"Alias collision for {e['name']!r}: matched {hit['id']!r}")
         ids = [q["id"] for q in SEARCH["linkedin"]["skill_queries"]]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(len(SEARCH["manual_platforms"]), 9)

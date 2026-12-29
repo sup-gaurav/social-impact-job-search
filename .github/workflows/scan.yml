@@ -30,25 +30,25 @@ jobs:
     uses: ./.github/workflows/linkedin-shard.yml
     with:
       slice: '1'
-      bounds: '0 40 0 10'
+      bounds: '0 65 0 10'
   shard2:
     needs: shard1
     uses: ./.github/workflows/linkedin-shard.yml
     with:
       slice: '2'
-      bounds: '40 80 10 20'
+      bounds: '65 130 10 20'
   shard3:
     needs: shard2
     uses: ./.github/workflows/linkedin-shard.yml
     with:
       slice: '3'
-      bounds: '80 120 20 30'
+      bounds: '130 195 20 30'
   shard4:
     needs: shard3
     uses: ./.github/workflows/linkedin-shard.yml
     with:
       slice: '4'
-      bounds: '120 160 30 40'
+      bounds: '195 260 30 40'
   scan:
     needs: [shard1, shard2, shard3, shard4]
     if: >-
@@ -95,7 +95,7 @@ jobs:
           DETAIL_MINUTES: ${{ github.event_name == 'workflow_dispatch' && '60' || '25' }}
           MAX_DETAILS: ${{ github.event_name == 'workflow_dispatch' && '700' || '320' }}
           LOOKUP_MINUTES: ${{ github.event_name == 'workflow_dispatch' && '10' || '4' }}
-          MAX_LOOKUPS: ${{ github.event_name == 'workflow_dispatch' && '160' || '50' }}
+          MAX_LOOKUPS: ${{ github.event_name == 'workflow_dispatch' && '260' || '65' }}
           SCAN_TRIGGER: ${{ github.event_name == 'schedule' && 'schedule' || github.event_name == 'issues' && 'dashboard request' || 'manual' }}
           RELIEFWEB_APPNAME: ${{ vars.RELIEFWEB_APPNAME }}
         run: python -m scanner.pipeline --linkedin-shards-in 'linkedin-shards/*.json'
