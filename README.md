@@ -78,7 +78,7 @@ FINAL_SCORE = min(cap, role fit (0-35) + skills match (0-25) + employer tier (0-
 
 ## Schedule & Refreshing
 
-- **Cron (UTC):** `15 2,6,10,14,18,22 * * *` -> **07:45, 11:45, 15:45, 19:45, 23:45, and 03:45 IST**.
+- **Cron (UTC):** `37 1,4,7,10,13,16,19,22 * * *` -> **07:07, 10:07, 13:07, 16:07, 19:07, 22:07, 01:07, and 04:07 IST** (every 3 hours, staggered at an odd minute).
 - **On demand:** Use the dashboard **Refresh** button (GitHub Issue `[SCAN]` trigger or fine-grained PAT), or run **Actions → Social impact & government advisory job scan → Run workflow**.
 - **Daily top-10 alert:** Each scheduled scan updates a GitHub Issue labeled `digest` titled `Top advisory & development roles · DD Mon YYYY`. Set repository variable `DIGEST_ISSUE=off` to disable.
 - **Browser-local tracking:** Saved/Applied/Skip marks, bulk actions, and manual board check-ins use `sijs_*` `localStorage` keys so they never collide with other dashboards hosted on the same domain.
