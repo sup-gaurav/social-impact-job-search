@@ -30,27 +30,49 @@ jobs:
     uses: ./.github/workflows/linkedin-shard.yml
     with:
       slice: '1'
-      bounds: '0 90 0 10'
+      bounds: '0 60 0 7'
   shard2:
-    needs: shard1
+    if: >-
+      github.event_name != 'issues' ||
+      (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]'))
     uses: ./.github/workflows/linkedin-shard.yml
     with:
       slice: '2'
-      bounds: '90 180 10 20'
+      bounds: '60 120 7 14'
   shard3:
-    needs: shard2
+    if: >-
+      github.event_name != 'issues' ||
+      (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]'))
     uses: ./.github/workflows/linkedin-shard.yml
     with:
       slice: '3'
-      bounds: '180 270 20 30'
+      bounds: '120 180 14 21'
   shard4:
-    needs: shard3
+    if: >-
+      github.event_name != 'issues' ||
+      (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]'))
     uses: ./.github/workflows/linkedin-shard.yml
     with:
       slice: '4'
-      bounds: '270 360 30 40'
+      bounds: '180 240 21 28'
+  shard5:
+    if: >-
+      github.event_name != 'issues' ||
+      (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]'))
+    uses: ./.github/workflows/linkedin-shard.yml
+    with:
+      slice: '5'
+      bounds: '240 300 28 34'
+  shard6:
+    if: >-
+      github.event_name != 'issues' ||
+      (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]'))
+    uses: ./.github/workflows/linkedin-shard.yml
+    with:
+      slice: '6'
+      bounds: '300 360 34 40'
   scan:
-    needs: [shard1, shard2, shard3, shard4]
+    needs: [shard1, shard2, shard3, shard4, shard5, shard6]
     if: >-
       always() && !cancelled() && (github.event_name != 'issues' ||
       (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]')))

@@ -72,7 +72,8 @@ class ConfigIntegrityTests(unittest.TestCase):
     def test_shard_bounds_cover_all_employers_and_queries(self):
         yml = (ROOT / ".github" / "workflows" / "scan.yml").read_text(encoding="utf-8")
         bounds = re.findall(r"bounds:\s*'(\d+)\s+(\d+)\s+(\d+)\s+(\d+)'", yml)
-        self.assertEqual(len(bounds), 4)
+        self.assertEqual(len(bounds), 6)
+        self.assertNotIn("needs: shard", yml)
         emp_ranges = [(int(a), int(b)) for a, b, _, _ in bounds]
         sk_ranges = [(int(c), int(d)) for _, _, c, d in bounds]
         # Verify contiguous with zero gaps or overlaps

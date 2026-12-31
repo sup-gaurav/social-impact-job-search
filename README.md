@@ -8,8 +8,8 @@ A free, self-refreshing job search dashboard for mid-senior **public-sector cons
 
 | Phase | What runs | Source |
 | --- | --- | --- |
-| 1 | One query per target employer, India, last 30h. With a resolved LinkedIn company id: every opening at development-sector employers, and domain terms (`PMU`, `government`, `public sector`, `policy`, ...) elsewhere, up to 2 pages. Without one: keyword fallback, 1 page | LinkedIn public job search (4 shards) |
-| 2 | 40 skill searches (38 queries; one runs separately for Uttarakhand, Odisha and Jharkhand) across government advisory, livelihoods, health/CSR, MEL/grants, programme delivery and transformation, policy and research, capacity building and sector programmes, India, last 30h, up to 4 pages | LinkedIn public job search (4 shards) |
+| 1 | One query per target employer, India, last 30h. With a resolved LinkedIn company id: every opening at development-sector employers, and domain terms (`PMU`, `government`, `public sector`, `policy`, ...) elsewhere, up to 2 pages. Without one: keyword fallback, 1 page | LinkedIn public job search (6 parallel shards) |
+| 2 | 40 skill searches (38 queries; one runs separately for Uttarakhand, Odisha and Jharkhand) across government advisory, livelihoods, health/CSR, MEL/grants, programme delivery and transformation, policy and research, capacity building and sector programmes, India, last 30h, up to 4 pages | LinkedIn public job search (6 parallel shards) |
 | 2b | Resolve missing LinkedIn company ids, then a 72h supplement (skill searches plus id-filtered employers), run only if fewer than 10 roles clear the threshold in 30h | LinkedIn public job search |
 | 3 | Single canary probe. Naukri requires an interactive check for automated clients, so the scanner records that honestly and provides one-click launch links | Naukri.com |
 | 4 | Live-verified public job feeds filtered to India (`pwc-india`, `gates-foundation`, `path`, `ai-access-initiative-2ai`, `acumen`, `wri-india`), plus optional ReliefWeb API v2 when `RELIEFWEB_APPNAME` is configured | Workday, Greenhouse, optional ReliefWeb v2 |
